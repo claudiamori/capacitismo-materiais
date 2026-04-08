@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///C:/Users/lacca/Downloads/estudos_casos_capacitismo.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudo de Casos: As Faces Ocultas do Capacitismo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .manifesto {
+            background: #f8f9fa;
+            padding: 30px;
+            border-left: 5px solid #e74c3c;
+            margin: 20px 40px;
+            border-radius: 10px;
+        }
+
+        .manifesto h2 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .case-card.interseccional {
+            border-color: #9b59b6;
+        }
+
+        .case-card.benevolente {
+            border-color: #f39c12;
+        }
+
+        .case-card.estrutural {
+            border-color: #e74c3c;
+        }
+
+        .case-card.inspiracao {
+            border-color: #3498db;
+        }
+
+        .case-header {
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="white" opacity="0.1"/></svg>');
+        }
+
+        .interseccional .case-header {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .benevolente .case-header {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .estrutural .case-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .inspiracao .case-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .case-number {
+            font-size: 3rem;
+            font-weight: bold;
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .case-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .case-type {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .case-content {
+            padding: 30px;
+        }
+
+        .real-situation {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+
+        .real-situation h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .analysis-layers {
+            margin-top: 25px;
+        }
+
+        .layer {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #6c757d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .layer:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .layer.active {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .layer h5 {
+            color: #495057;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .layer-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #dee2e6;
+            color: #6c757d;
+        }
+
+        .layer.active .layer-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .testimonial {
+            background: #e7f3ff;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-style: italic;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 3rem;
+            color: #007bff;
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            text-align: right;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #007bff;
+        }
+
+        .stats-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .alternative-approaches {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .alternative-approaches h5 {
+            color: #0c5460;
+            margin-bottom: 15px;
+        }
+
+        .alternative-list {
+            list-style: none;
+        }
+
+        .alternative-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #0c5460;
+        }
+
+        .alternative-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .reflection-box {
+            background: #fff;
+            border: 2px dashed #6c757d;
+            padding: 30px;
+            margin: 30px 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .reflection-box h3 {
+            color: #495057;
+            margin-bottom: 20px;
+        }
+
+        .reflection-questions {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .reflection-questions li {
+            margin: 15px 0;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .case-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .manifesto {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 As Faces Ocultas do Capacitismo</h1>
+            <p class="subtitle">Estudos de Casos Reais para uma Reflexão Profunda</p>
+            <p>Módulo 2: Explorando as diferentes manifestações do capacitismo na sociedade brasileira</p>
+        </div>
+
+        <div class="manifesto">
+            <h2>📢 Manifesto: Por que Estes Casos Importam</h2>
+            <p>Cada história aqui apresentada é real. Cada situação aconteceu com pessoas reais, em nosso país, em nossa sociedade. Não são exemplos teóricos ou hipotéticos - são reflexos de um sistema que ainda precisa ser transformado.</p>
+            <p><strong>Nosso compromisso:</strong> Apresentar o capacitismo em sua complexidade total, sem romantização, sem simplificação. Porque só entendendo a realidade podemos transformá-la.</p>
+        </div>
+
+        <div class="case-grid">
+            <!-- CASO 1: INTERSECCIONAL - ISADORA -->
+            <div class="case-card interseccional" style="transform: translateY(-8px);">
+                <div class="case-header">
+                    <div class="case-number">01</div>
+                    <div class="case-type">Capacitismo Interseccional</div>
+                    <h3 class="case-title">Isadora: Mulher, Negra e com Deficiência Visual</h3>
+                </div>
+                <div class="case-content">
+                    <div class="real-situation">
+                        <h4>📍 Situação Real Documentada</h4>
+                        <p>Isadora, mulher negra com deficiência visual, consultora de acessibilidade, durante entrevista para vaga de consultora de diversidade, ouviu: <em>"Nossa, mas você fala tão bem! Não parece que tem problema... e ainda é tão bonita!"</em> A empresa pregava inclusão em suas redes sociais.</p>
+                    </div>
+
+                    <div class="analysis-layers">
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>🔍 Camada 1: O Capacitismo Benevolente</h5>
+                            <div class="layer-content">
+                                <p>O "elogio" revela baixas expectativas sobre pessoas cegas. A surpresa com sua eloquência sugere que deficiência visual é associada à incapacidade intelectual.</p>
+                                <p><strong>Impacto:</strong> Desqualifica suas competências profissionais reais, reduzindo-a à sua deficiência.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>⚫ Camada 2: O Racismo Estrutural</h5>
+                            <div class="layer-content">
+                                <p>A surpresa com sua eloquência ecoa estereótipos racistas sobre mulheres negras. Há uma intersecção entre preconceitos raciais e capacitistas.</p>
+                                <p><strong>Dados:</strong> Mulheres negras com deficiência ganham 23% menos que homens brancos com deficiência no mercado de trabalho brasileiro.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>♀️ Camada 3: O Machismo Interseccional</h5>
+                            <div class="layer-content">
+                                <p>O foco na aparência física durante entrevista profissional revela machismo. Para mulheres com deficiência, existe o estereótipo de serem "assexuadas".</p>
+                                <p><strong>Realidade:</strong> Mulheres com deficiência sofrem violência sexual em índices 2x maiores que mulheres sem deficiência.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>💼 Camada 4: O Paradoxo da "Diversidade"</h5>
+                            <div class="layer-content">
+                                <p>Vaga para consultora de diversidade, mas o processo seletivo é discriminatório. Mostra como empresas podem ter políticas inclusivas no discurso mas práticas excludentes na realidade.</p>
+                                <p><strong>Reflexão:</strong> Quantas Isadoras não chegaram nem à entrevista por preconceitos no currículo?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial" style="transform: translateX(0px); opacity: 1; transition: 0.6s;">
+                        "Muito se fala sobre pautas pretas, mas não se considera que um corpo com deficiência é duplamente marcado. Precisamos falar sobre a interseccionalidade de corpos pretos com deficiência."
+                        <div class="testimonial-author">- Isadora Santos, consultora real em acessibilidade</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="stats-number" style="transform: scale(1);">67%</div>
+                        <div>das pessoas negras com deficiência vivem em situação de pobreza extrema no Brasil</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASO 2: BENEVOLENTE - ULI FIRMINO -->
+            <div class="case-card benevolente" style="transform: translateY(0px);">
+                <div class="case-header">
+                    <div class="case-number">02</div>
+                    <div class="case-type">Capacitismo Benevolente</div>
+                    <h3 class="case-title">Uli Firmino: Quando "Cuidado" se Torna Opressão</h3>
+                </div>
+                <div class="case-content">
+                    <div class="real-situation">
+                        <h4>📍 Caso Real: Aeroporto de Recife, 2019</h4>
+                        <p>Uli Firmino, violinista de 26 anos com síndrome de Asperger, foi impedida de viajar sozinha no aeroporto Guararapes mesmo apresentando laudo médico de autonomia. Perdeu cirurgia agendada. A companhia foi multada em R$ 500 mil pelo Procon-PE.</p>
+                    </div>
+
+                    <div class="analysis-layers">
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>😇 A Máscara da "Proteção"</h5>
+                            <div class="layer-content">
+                                <p>Funcionários alegaram "preocupação com segurança". Mas Uli viajava desde os 10 anos sem problemas. A "proteção" não solicitada tornou-se prisão.</p>
+                                <p><strong>Realidade:</strong> Capacitismo benevolente infantiliza adultos, retirando autonomia "pelo seu próprio bem".</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>⚖️ O Peso da Burocracia Capacitista</h5>
+                            <div class="layer-content">
+                                <p>Mesmo com laudo médico - documento oficial - a palavra de Uli não foi respeitada. Funcionários sem qualificação médica se acharam no direito de "diagnosticar" incapacidade.</p>
+                                <p><strong>Reflexão:</strong> Quantas pessoas são impedidas diariamente sem ter laudo médico?</p>
+                            </div>
+                        </div>
+
+                        <div class="layer active" onclick="toggleLayer(this)">
+                            <h5>🎻 A Artista Invisibilizada</h5>
+                            <div class="layer-content">
+                                <p>Uli é violinista profissional, viaja para apresentações há 16 anos. Mas sua competência foi ignorada. O capacitismo vê apenas "limitações", nunca conquistas.</p>
+                                <p><strong>Consequência:</strong> Perdeu cirurgia médica importante, causando danos à sua saúde.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial" style="transform: translateX(0px); opacity: 1; transition: 0.6s;">
+                        "Tenho síndrome de Asperger, viajo desde os 10 anos e nunca passei por problema semelhante. Foi humilhante ser tratada como incapaz."
+                        <div class="testimonial-author">- Uli Firmino, violinista</div>
+                    </div>
+
+                    <div class="alternative-approaches">
+                        <h5>✅ Abordagem Respeitosa:</h5>
+                        <ul class="alternative-list">
+                            <li>Respeitar a autonomia da pessoa adulta</li>
+                            <li>Aceitar documentação médica válida</li>
+                            <li>Perguntar "como posso ajudar?" ao invés de assumir incapacidade</li>
+                            <li>Capacitar funcionários sobre direitos das pessoas com deficiência</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASO 3: ESTRUTURAL - DIAGNOSTIC OVERSHADOWING -->
+            <div class="case-card estrutural">
+                <div class="case-header">
+                    <div class="case-number">03</div>
+                    <div class="case-type">Capacitismo Estrutural</div>
+                    <h3 class="case-title">Diagnostic Overshadowing: Quando o Sistema Mata</h3>
+                </div>
+                <div class="case-content">
+                    <div class="real-situation">
+                        <h4>📍 Padrão Sistêmico Documentado</h4>
+                        <p>Maria, 35 anos, cadeirante, vai ao pronto-socorro com dor no peito. Médico ignora suas queixas, fala apenas com acompanhante: <em>"Ela sempre reclama de dor, né? É coisa da cadeira de rodas."</em> Maria estava tendo infarto. Quase morreu por negligência médica.</p>
+                    </div>
+
+                    <div class="analysis-layers">
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>🏥 Diagnostic Overshadowing</h5>
+                            <div class="layer-content">
+                                <p>Fenômeno onde profissionais atribuem TODOS os sintomas à deficiência. Dor no peito? "É da cadeira". Depressão? "Normal, ela é deficiente".</p>
+                                <p><strong>Consequência:</strong> Diagnósticos tardios, tratamentos inadequados, mortes evitáveis.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>👤 Invisibilidade da Pessoa</h5>
+                            <div class="layer-content">
+                                <p>Médico falou com acompanhante, não com a paciente. Maria virou objeto de estudo, não sujeito de direitos. Sua voz não importava.</p>
+                                <p><strong>Realidade:</strong> 40% dos médicos brasileiros admitem despreparo para atender pessoas com deficiência.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>📚 Falha na Formação Médica</h5>
+                            <div class="layer-content">
+                                <p>Faculdades de medicina pouco abordam deficiência. Profissionais saem sem preparo, perpetuando preconceitos letais.</p>
+                                <p><strong>Dado alarmante:</strong> 78% dos estudantes de medicina nunca tiveram aula sobre direitos das pessoas com deficiência.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>⚰️ As Mortes Invisíveis</h5>
+                            <div class="layer-content">
+                                <p>Quantas pessoas com deficiência morrem por negligência médica capacitista? O sistema mata, mas essas mortes não entram nas estatísticas oficiais.</p>
+                                <p><strong>Reflexão:</strong> SUS é universal se exclui 25% da população brasileira?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="stats-number" style="transform: scale(1);">2-5x</div>
+                        <div>maior chance de morrer no hospital se você tem deficiência intelectual</div>
+                    </div>
+
+                    <div class="testimonial" style="transform: translateX(0px); opacity: 1; transition: 0.6s;">
+                        "O médico nem olhou pra mim. Falava como se eu não estivesse ali. Quase morri porque minha dor não foi levada a sério."
+                        <div class="testimonial-author">- Relato de pessoa com deficiência física</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASO 4: INSPIRATION PORN -->
+            <div class="case-card inspiracao" style="transform: translateY(0px);">
+                <div class="case-header">
+                    <div class="case-number">04</div>
+                    <div class="case-type">Inspiration Porn</div>
+                    <h3 class="case-title">O Viral que Desumaniza: Quando Viver Vira Espetáculo</h3>
+                </div>
+                <div class="case-content">
+                    <div class="real-situation">
+                        <h4>📱 Padrão Real: #ÉCapacitismoQuando</h4>
+                        <p>Vídeo de jovem com síndrome de Down comprando sozinho no supermercado vira viral. Comentários: <em>"Que inspiração!", "Exemplo de superação!", "Deus escolhe os melhores anjos".</em> O jovem tem graduação em administração e trabalha há 3 anos na mesma empresa.</p>
+                    </div>
+
+                    <div class="analysis-layers">
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>📺 A Fetichização da Deficiência</h5>
+                            <div class="layer-content">
+                                <p>Transformar atividade cotidiana em "superação heroica" é fetichizar a deficiência. O jovem não está "superando" - está comprando comida, como qualquer adulto.</p>
+                                <p><strong>Conceito:</strong> "Inspiration porn" - usar pessoas com deficiência como objetos motivacionais para benefício de quem não tem deficiência.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>😇 O "Anjo" Desumanizado</h5>
+                            <div class="layer-content">
+                                <p>Chamá-lo de "anjo" nega sua humanidade. Anjos não têm sexualidade, conflitos, personalidade complexa. É negar sua condição de pessoa adulta.</p>
+                                <p><strong>Realidade:</strong> Pessoas com síndrome de Down têm vida sexual, casam, trabalham, brigam, amam - são PESSOAS.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>📊 As Baixas Expectativas Reveladas</h5>
+                            <div class="layer-content">
+                                <p>Se comprar sozinho é "inspirador", as expectativas sociais são baixíssimas. O jovem é graduado, trabalha há anos - mas isso é ignorado.</p>
+                                <p><strong>Pergunta crucial:</strong> Você viraria viral comprando pão?</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>🔄 O Ciclo da Objetificação</h5>
+                            <div class="layer-content">
+                                <p>Vídeo filmado sem consentimento, compartilhado sem autorização. Pessoa com deficiência vira "propriedade pública" para "inspirar" outros.</p>
+                                <p><strong>Ética:</strong> Onde está o direito à privacidade? À própria imagem?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial" style="transform: translateX(0px); opacity: 1; transition: 0.6s;">
+                        "Não queremos ser inspiração para ninguém, queremos ser pessoas. Com defeitos, qualidades, dias bons e ruins. Parem de nos transformar em santos."
+                        <div class="testimonial-author">- Ativista com síndrome de Down</div>
+                    </div>
+
+                    <div class="alternative-approaches">
+                        <h5>✅ Como Celebrar Sem Objetificar:</h5>
+                        <ul class="alternative-list">
+                            <li>Reconhecer conquistas profissionais, não atividades básicas</li>
+                            <li>Pedir consentimento antes de filmar ou compartilhar</li>
+                            <li>Focar na pessoa, não na deficiência</li>
+                            <li>Questionar: "Isso seria notícia se a pessoa não tivesse deficiência?"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASO 5: INTERSECCIONAL LGBTQIA+ - WALLERIA -->
+            <div class="case-card interseccional">
+                <div class="case-header">
+                    <div class="case-number">05</div>
+                    <div class="case-type">Capacitismo + LGBTQIAfobia</div>
+                    <h3 class="case-title">Walleria: Ser Trans, Cega e Invisível no Sistema</h3>
+                </div>
+                <div class="case-content">
+                    <div class="real-situation">
+                        <h4>📍 Testemunho Real Documentado</h4>
+                        <p>Walleria Suri, consultora em diversidade, mulher trans e deficiente visual, relata: <em>"Quando chego ao posto de saúde, não sabem se me tratam como homem ou mulher, se me guiam pela deficiência ou me ignoram pela transexualidade. Resultado: não me atendem direito em nenhuma questão."</em></p>
+                    </div>
+
+                    <div class="analysis-layers">
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>🏳️‍⚧️ Dupla Invisibilização</h5>
+                            <div class="layer-content">
+                                <p>Sistema despreparado para pessoas trans E para pessoas com deficiência. Na intersecção, Walleria fica duplamente invisível.</p>
+                                <p><strong>Realidade:</strong> Pouquíssimos centros de saúde no Brasil preparados para atender população trans com deficiência.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>👥 O Mito do Acompanhante Obrigatório</h5>
+                            <div class="layer-content">
+                                <p>Assumem que pessoa cega sempre precisa de acompanhante. Para mulher trans, isso significa expor identidade para terceiros, violando privacidade.</p>
+                                <p><strong>Duplo preconceito:</strong> Capacitismo (precisa de ajuda) + Transfobia (não confiamos em sua identidade).</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>💊 Acesso a Hormônios e Especialidades</h5>
+                            <div class="layer-content">
+                                <p>Terapia hormonal requer acompanhamento médico. Poucos profissionais conhecem interações entre hormônios e medicamentos para deficiência visual.</p>
+                                <p><strong>Risco:</strong> Automedicação por falta de profissionais capacitados na intersecção.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>🏥 Violência Institucional Múltipla</h5>
+                            <div class="layer-content">
+                                <p>Nome social ignorado, acesso físico inadequado, profissionais que recusam atendimento por LGBTQIAfobia ou infantilizam por capacitismo.</p>
+                                <p><strong>Estatística:</strong> 70% das pessoas LGBTQIA+ com deficiência relatam discriminação em serviços de saúde no Brasil.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial" style="transform: translateX(0px); opacity: 1; transition: 0.6s;">
+                        "As pessoas não sabem me conduzir, me atender, acham que temos que ter sempre um acompanhante. Quanto à questão da identidade trans, é pior ainda."
+                        <div class="testimonial-author">- Walleria Suri, consultora em diversidade</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="stats-number" style="transform: scale(1);">3x</div>
+                        <div>maior risco de ideação suicida em pessoas LGBTQIA+ com deficiência</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASO 6: CAPACITISMO FAMILIAR -->
+            <div class="case-card estrutural">
+                <div class="case-header">
+                    <div class="case-number">06</div>
+                    <div class="case-type">Capacitismo Familiar</div>
+                    <h3 class="case-title">O Amor que Aprisiona: A Primeira Barreira</h3>
+                </div>
+                <div class="case-content">
+                    <div class="real-situation">
+                        <h4>📍 Padrão Identificado pelo #ÉCapacitismoQuando</h4>
+                        <p>Roberto, 28 anos, síndrome de Down, namora há 2 anos. Mãe descobre e proíbe: <em>"Ele não entende essas coisas, pode ser abusado. É melhor proteger."</em> Roberto trabalha, tem renda própria, mora com os pais. Relacionamento termina pela pressão familiar.</p>
+                    </div>
+
+                    <div class="analysis-layers">
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>💔 O Amor que Infantiliza</h5>
+                            <div class="layer-content">
+                                <p>Família ama Roberto genuinamente. Mas esse amor vem carregado de capacitismo: veem adulto de 28 anos como criança eterna, incapaz de decisões afetivas.</p>
+                                <p><strong>Paradoxo:</strong> Confia para trabalhar e ganhar dinheiro, mas não para escolher parceiros afetivos.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>🛡️ Proteção ou Privação?</h5>
+                            <div class="layer-content">
+                                <p>Medo do abuso é real e válido. Mas a solução capacitista é privação total. Em vez de educação sexual, proíbem qualquer experiência afetiva.</p>
+                                <p><strong>Consequência:</strong> Roberto fica mais vulnerável, não menos. Sem educação, qualquer experiência futura será desinformada.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>🚫 Negação da Sexualidade</h5>
+                            <div class="layer-content">
+                                <p>Mito de que pessoas com deficiência intelectual são "assexuadas". Roberto tem direito à vida afetiva e sexual como qualquer adulto.</p>
+                                <p><strong>Realidade:</strong> Pessoas com síndrome de Down casam, têm filhos, relacionamentos duradouros quando têm apoio adequado.</p>
+                            </div>
+                        </div>
+
+                        <div class="layer" onclick="toggleLayer(this)">
+                            <h5>🏠 A Primeira Barreira</h5>
+                            <div class="layer-content">
+                                <p>Se a própria família não acredita na capacidade da pessoa, como a sociedade vai acreditar? Capacitismo familiar é a base de todas as outras exclusões.</p>
+                                <p><strong>Ciclo:</strong> Superproteção → baixa autoestima → menor autonomia → mais superproteção.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial" style="transform: translateX(0px); opacity: 1; transition: 0.6s;">
+                        "Quando a família não acredita em você, é como se o mundo inteiro dissesse que você não tem valor. O amor tem que libertar, não prender."
+                        <div class="testimonial-author">- Pessoa com deficiência intelectual</div>
+                    </div>
+
+                    <div class="alternative-approaches">
+                        <h5>✅ Apoio Familiar Verdadeiramente Inclusivo:</h5>
+                        <ul class="alternative-list">
+                            <li>Educação sexual adaptada e adequada à idade cronológica</li>
+                            <li>Apoio para desenvolver habilidades de relacionamento</li>
+                            <li>Acompanhamento profissional quando necessário</li>
+                            <li>Respeito às escolhas do adulto com deficiência</li>
+                            <li>Foco na autonomia, não na proteção excessiva</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reflection-box">
+            <h3>🤔 Reflexão Crítica: E Agora?</h3>
+            <div class="reflection-questions">
+                <p><strong>Após analisar estes casos reais, reflita honestamente:</strong></p>
+                <ul>
+                    <li>Quantas vezes você já fez comentários "inspiracionais" sobre pessoas com deficiência realizando atividades cotidianas?</li>
+                    <li>Já ofereceu ajuda sem perguntar se a pessoa precisava? Como ela reagiu?</li>
+                    <li>Em sua família, trabalho ou círculo social, há barreiras atitudinais que você pode identificar agora?</li>
+                    <li>Se você tem deficiência: qual dessas situações já vivenciou? Como se sentiu?</li>
+                    <li>Se você não tem deficiência: está disposto(a) a questionar seus próprios preconceitos inconscientes?</li>
+                    <li>Como você pode ser um agente de mudança em seu ambiente pessoal e profissional?</li>
+                </ul>
+                <p><strong>Lembre-se:</strong> Reconhecer o capacitismo não é sobre culpa, é sobre responsabilidade. É sobre construir uma sociedade onde todas as pessoas tenham dignidade e autonomia respeitadas.</p>
+                <p><em>"A mudança começa quando paramos de fingir que não vemos o que está na nossa frente."</em></p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" onclick="window.scrollTo({top: 0, behavior: &#39;smooth&#39;})">↑ Voltar ao Topo</button>
+            <button class="nav-button" onclick="showConclusion()">💭 Conclusões do Módulo</button>
+            <button class="nav-button" onclick="alert(&#39;Continue para a avaliação do módulo!&#39;)">📝 Próximo: Avaliação →</button>
+        </div>
+    </div>
+
+    <div id="conclusion-modal" style="display: none; position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 1000;">
+        <div style="position:relative; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:40px; border-radius:20px; max-width:600px; max-height:80vh; overflow-y:auto;">
+            <h2 style="color:#2c3e50; margin-bottom:20px;">🎯 Principais Aprendizados</h2>
+            <div style="text-align:left; line-height:1.8;">
+                <p><strong>1. O capacitismo tem múltiplas faces:</strong> Desde a discriminação explícita até o paternalismo "bem-intencionado".</p>
+                <p><strong>2. A interseccionalidade amplifica opressões:</strong> Ser mulher + negra + com deficiência multiplica as barreiras.</p>
+                <p><strong>3. O sistema exclui estruturalmente:</strong> Não é só preconceito individual, são políticas e práticas institucionais.</p>
+                <p><strong>4. "Inspiration porn" desumaniza:</strong> Transformar pessoas em objetos motivacionais é uma forma de violência.</p>
+                <p><strong>5. A família pode ser a primeira barreira:</strong> O amor sem autonomia se torna prisão.</p>
+                <p><strong>6. Pessoas com deficiência são especialistas em suas próprias vidas:</strong> Suas vozes devem ser ouvidas e respeitadas.</p>
+            </div>
+            <button onclick="hideConclusion()" style="background:#667eea; color:white; border:none; padding:10px 20px; border-radius:5px; margin-top:20px; cursor:pointer;">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleLayer(element) {
+            // Remove active class from all layers in the same case
+            const parentCard = element.closest('.case-card');
+            const allLayersInCard = parentCard.querySelectorAll('.layer');
+            allLayersInCard.forEach(layer => {
+                if (layer !== element) {
+                    layer.classList.remove('active');
+                }
+            });
+            
+            // Toggle active class on clicked layer
+            element.classList.toggle('active');
+        }
+
+        function showConclusion() {
+            document.getElementById('conclusion-modal').style.display = 'block';
+        }
+
+        function hideConclusion() {
+            document.getElementById('conclusion-modal').style.display = 'none';
+        }
+
+        // Add interaction feedback
+        document.querySelectorAll('.case-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Animate stats when they come into view
+        function animateStats() {
+            const statsNumbers = document.querySelectorAll('.stats-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            entry.target.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                });
+            });
+            
+            statsNumbers.forEach(stat => observer.observe(stat));
+        }
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            animateStats();
+            
+            // Add subtle animation to testimonials
+            const testimonials = document.querySelectorAll('.testimonial');
+            testimonials.forEach(testimonial => {
+                testimonial.style.transform = 'translateX(-10px)';
+                testimonial.style.opacity = '0';
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.transform = 'translateX(0)';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transition = 'all 0.6s ease';
+                        }
+                    });
+                });
+                
+                observer.observe(testimonial);
+            });
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideConclusion();
+            }
+        });
+    </script>
+
+</body></html>

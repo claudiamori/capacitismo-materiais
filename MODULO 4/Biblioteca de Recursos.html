@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca de Recursos — Capacitismo: Construindo uma Sociedade Mais Inclusiva</title>
+<style>
+:root {
+  --azul-esc: #1E3A5F;
+  --azul: #2563EB;
+  --azul-cl: #DBEAFE;
+  --verde: #166534;
+  --verde-cl: #DCFCE7;
+  --laranja: #9A3412;
+  --laranja-cl: #FFEDD5;
+  --roxo: #5B21B6;
+  --roxo-cl: #EDE9FE;
+  --cinza-texto: #1F2937;
+  --cinza-fundo: #F9FAFB;
+  --branco: #FFFFFF;
+  --borda: #E5E7EB;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--cinza-fundo);
+  color: var(--cinza-texto);
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, var(--azul-esc) 0%, #2563EB 100%);
+  color: var(--branco);
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+
+header .modulo-label {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 4px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+header p {
+  font-size: 1rem;
+  opacity: 0.85;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* TABS */
+.tabs-wrapper {
+  background: var(--branco);
+  border-bottom: 2px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  gap: 4px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--azul);
+  background: var(--azul-cl);
+}
+
+.tab-btn.active {
+  color: var(--azul-esc);
+  border-bottom-color: var(--azul);
+}
+
+.tab-icon {
+  font-size: 1.1rem;
+}
+
+/* MAIN CONTENT */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* SECTION TITLE */
+.section-header {
+  margin-bottom: 28px;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--azul-esc);
+  margin-bottom: 6px;
+}
+
+.section-header p {
+  color: #6B7280;
+  font-size: 0.95rem;
+}
+
+/* CARDS GRID */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: var(--branco);
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.card-color-bar {
+  height: 5px;
+  width: 100%;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-type {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--azul-esc);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.card .meta {
+  font-size: 0.82rem;
+  color: #6B7280;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.88rem;
+  color: #4B5563;
+  line-height: 1.5;
+}
+
+.card-footer {
+  padding: 12px 20px;
+  background: #F9FAFB;
+  border-top: 1px solid var(--borda);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #6B7280;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* COLOR THEMES FOR CARD TYPES */
+.theme-filme .card-color-bar { background: linear-gradient(90deg, #1E3A5F, #2563EB); }
+.theme-filme .card-type { background: var(--azul-cl); color: var(--azul-esc); }
+
+.theme-doc .card-color-bar { background: linear-gradient(90deg, #166534, #16A34A); }
+.theme-doc .card-type { background: var(--verde-cl); color: var(--verde); }
+
+.theme-podcast .card-color-bar { background: linear-gradient(90deg, #5B21B6, #7C3AED); }
+.theme-podcast .card-type { background: var(--roxo-cl); color: var(--roxo); }
+
+.theme-lei .card-color-bar { background: linear-gradient(90deg, #9A3412, #EA580C); }
+.theme-lei .card-type { background: var(--laranja-cl); color: var(--laranja); }
+
+.theme-site .card-color-bar { background: linear-gradient(90deg, #0F766E, #14B8A6); }
+.theme-site .card-type { background: #CCFBF1; color: #0F766E; }
+
+/* NOTA DE RODAPÉ */
+.nota-fonte {
+  margin-top: 40px;
+  padding: 16px 20px;
+  background: var(--azul-cl);
+  border-left: 4px solid var(--azul);
+  border-radius: 8px;
+  font-size: 0.83rem;
+  color: #1E3A5F;
+  line-height: 1.5;
+}
+
+.nota-fonte strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--borda);
+  background: var(--branco);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--azul-esc);
+  border-color: var(--azul-esc);
+  color: var(--branco);
+}
+
+/* LEGISLAÇÃO LISTA */
+.leg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.leg-item {
+  background: var(--branco);
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  padding: 20px 24px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.leg-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--laranja-cl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.leg-item h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--azul-esc);
+  margin-bottom: 4px;
+}
+
+.leg-item .leg-numero {
+  font-size: 0.8rem;
+  color: #6B7280;
+  margin-bottom: 8px;
+}
+
+.leg-item p {
+  font-size: 0.88rem;
+  color: #4B5563;
+  line-height: 1.5;
+}
+
+/* SITES CARD */
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.site-card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 20px;
+  transition: box-shadow 0.2s;
+}
+
+.site-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.site-card .site-icon {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.site-card h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--azul-esc);
+  margin-bottom: 6px;
+}
+
+.site-card p {
+  font-size: 0.84rem;
+  color: #4B5563;
+  line-height: 1.45;
+}
+
+.site-card .site-url {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--azul);
+  word-break: break-all;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header { padding: 32px 16px 28px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .tab-btn { padding: 12px 14px; font-size: 0.82rem; }
+  .leg-item { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="modulo-label">Módulo 4 · Material de Apoio</div>
+  <h1>📚 Biblioteca de Recursos</h1>
+  <p>Uma coleção verificada de filmes, podcasts, legislações e organizações para aprofundar seu conhecimento sobre capacitismo e inclusão.</p>
+</header>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('filmes', this)" role="tab" aria-selected="true">
+      <span class="tab-icon">🎬</span> Filmes & Docs
+    </button>
+    <button class="tab-btn" onclick="showTab('podcasts', this)" role="tab" aria-selected="false">
+      <span class="tab-icon">🎙️</span> Podcasts
+    </button>
+    <button class="tab-btn" onclick="showTab('legislacao', this)" role="tab" aria-selected="false">
+      <span class="tab-icon">⚖️</span> Legislação
+    </button>
+    <button class="tab-btn" onclick="showTab('sites', this)" role="tab" aria-selected="false">
+      <span class="tab-icon">🌐</span> Sites & Orgs
+    </button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ===== FILMES & DOCUMENTÁRIOS ===== -->
+  <div id="tab-filmes" class="tab-panel active" role="tabpanel">
+    <div class="section-header">
+      <h2>🎬 Filmes e Documentários</h2>
+      <p>Obras audiovisuais que retratam a deficiência como potência, com perspectivas críticas ao capacitismo. Seleção baseada em curadoria da DIVERSA e plataformas de educação inclusiva.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCards('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterCards('brasileiro', this)">🇧🇷 Brasileiro</button>
+      <button class="filter-btn" onclick="filterCards('internacional', this)">🌍 Internacional</button>
+      <button class="filter-btn" onclick="filterCards('documentario', this)">📽️ Documentário</button>
+    </div>
+
+    <div class="cards-grid" id="filmes-grid">
+
+      <div class="card theme-doc" data-tags="documentario brasileiro">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Documentário</span>
+          <h3>A Pessoa é para o que Nasce</h3>
+          <p class="meta">1998 · Brasil · Dir. Roberto Berliner</p>
+          <p>Três irmãs cegas que cantam em Campina Grande. O documentário apresenta suas narrativas com assertividade, sem romantização nem vitimização — quebrando estereótipos capacitistas pela força das protagonistas.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#DCFCE7;color:#166534;">Deficiência visual</span>
+          <span class="tag" style="background:#DCFCE7;color:#166534;">Disponível online</span>
+        </div>
+      </div>
+
+      <div class="card theme-doc" data-tags="documentario brasileiro">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Documentário</span>
+          <h3>Assexybilidade</h3>
+          <p class="meta">2024 · Brasil · Dir. Daniel Gonçalves</p>
+          <p>Aborda a sexualidade de pessoas com deficiência — tema frequentemente invisibilizado. Rompe com o imaginário capacitista que desumaniza corpos com deficiência ao negar-lhes afeto e desejo.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#DCFCE7;color:#166534;">Sexualidade</span>
+          <span class="tag" style="background:#DCFCE7;color:#166534;">Direitos humanos</span>
+        </div>
+      </div>
+
+      <div class="card theme-doc" data-tags="documentario brasileiro">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Documentário</span>
+          <h3>Meu Nome é Daniel</h3>
+          <p class="meta">2018 · Brasil · Dir. Daniel Gonçalves</p>
+          <p>Documentário pessoal em que o cineasta explora sua própria deficiência não-diagnosticada a partir de arquivos familiares. Uma reflexão sobre como deficiências invisíveis são sistematicamente ignoradas.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#DCFCE7;color:#166534;">Deficiência invisível</span>
+        </div>
+      </div>
+
+      <div class="card theme-doc" data-tags="documentario internacional">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Documentário</span>
+          <h3>Crip Camp – Revolução pela Inclusão</h3>
+          <p class="meta">2020 · EUA · Netflix · Dir. James LeBrecht</p>
+          <p>Jovens com deficiência em um acampamento de verão nos anos 1970 tornam-se protagonistas do movimento pelos direitos civis das pessoas com deficiência nos EUA. Indicado ao Oscar. Disponível na Netflix.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Ativismo</span>
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Netflix</span>
+        </div>
+      </div>
+
+      <div class="card theme-filme" data-tags="brasileiro">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Ficção</span>
+          <h3>Hoje Eu Quero Voltar Sozinho</h3>
+          <p class="meta">2014 · Brasil · Dir. Daniel Ribeiro</p>
+          <p>Leonardo, estudante cego no ensino médio, luta por independência. O filme recusa o olhar de pena e apresenta um personagem com deficiência que deseja ser o protagonista de sua própria história.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#DBEAFE;color:#1E3A5F;">Deficiência visual</span>
+          <span class="tag" style="background:#DBEAFE;color:#1E3A5F;">Autonomia</span>
+        </div>
+      </div>
+
+      <div class="card theme-filme" data-tags="brasileiro">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Ficção</span>
+          <h3>Colegas</h3>
+          <p class="meta">2012 · Brasil · Dir. Marcelo Galvão</p>
+          <p>Três jovens com Síndrome de Down partem em viagem para realizar seus sonhos. Protagonistas interpretados por atores com Síndrome de Down — representatividade autêntica em vez de capacitismo performático.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#DBEAFE;color:#1E3A5F;">Síndrome de Down</span>
+          <span class="tag" style="background:#DBEAFE;color:#1E3A5F;">Representatividade</span>
+        </div>
+      </div>
+
+      <div class="card theme-filme" data-tags="brasileiro">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Ficção</span>
+          <h3>Big Bang</h3>
+          <p class="meta">2022 · Brasil · Dir. Marcos Prado</p>
+          <p>Chico tem nanismo e conserta fornos industriais. O filme valoriza sua agência e competência sem transformar sua condição em tragédia ou em inspiração fácil — crítica direta ao olhar capacitista.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#DBEAFE;color:#1E3A5F;">Nanismo</span>
+          <span class="tag" style="background:#DBEAFE;color:#1E3A5F;">Agência</span>
+        </div>
+      </div>
+
+      <div class="card theme-filme" data-tags="internacional">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Ficção</span>
+          <h3>37 Segundos</h3>
+          <p class="meta">2019 · Japão · Dir. Hikari</p>
+          <p>Yuma tem paralisia cerebral e trabalha como mangaká. Ao buscar autonomia e experiências que lhe foram negadas, o filme questiona quem decide o que é uma "vida plena" para uma pessoa com deficiência.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#FFEDD5;color:#9A3412;">Paralisia cerebral</span>
+          <span class="tag" style="background:#FFEDD5;color:#9A3412;">Autonomia</span>
+        </div>
+      </div>
+
+      <div class="card theme-filme" data-tags="internacional">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Ficção</span>
+          <h3>Vermelho como o Céu</h3>
+          <p class="meta">2006 · Itália · Dir. Cristiano Bortone</p>
+          <p>Baseado em história real. Garoto que perde a visão descobre o storytelling sonoro e cria um universo artístico. Critica a segregação escolar e defende que limitações são impostas mais pela sociedade do que pela deficiência.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#FFEDD5;color:#9A3412;">Deficiência visual</span>
+          <span class="tag" style="background:#FFEDD5;color:#9A3412;">Educação inclusiva</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nota-fonte">
+      <strong>📌 Fonte desta seleção</strong>
+      Curadoria baseada em: DIVERSA – Educação Inclusiva na Prática (diversa.org.br). Todos os filmes foram verificados quanto a ano, direção e premissa antes de serem incluídos aqui.
+    </div>
+  </div>
+
+  <!-- ===== PODCASTS ===== -->
+  <div id="tab-podcasts" class="tab-panel" role="tabpanel">
+    <div class="section-header">
+      <h2>🎙️ Podcasts sobre Deficiência e Inclusão</h2>
+      <p>Programas brasileiros que debatem capacitismo, acessibilidade e direitos de pessoas com deficiência. Todos têm ao menos uma plataforma de áudio e foram verificados.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card theme-podcast">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Podcast</span>
+          <h3>PCDPOD</h3>
+          <p class="meta">Instituto Claro · Spotify · YouTube</p>
+          <p>Videocast criado e apresentado por Benedita Casé e Pedro Henrique França — profissionais do audiovisual com deficiência. Debate capacitismo com episódios disponíveis com audiodescrição, legendas e Libras.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Acessível em Libras</span>
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Audiodescrição</span>
+        </div>
+      </div>
+
+      <div class="card theme-podcast">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Podcast</span>
+          <h3>Pessoas Incluindo Pessoas</h3>
+          <p class="meta">Instituto Paradigma · Spotify</p>
+          <p>Debate temas como feminismo anticapacitista, acessibilidade e políticas públicas. Publica transcrições de todos os episódios e oferece suporte HandTalk para tradução em Libras.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Transcrição disponível</span>
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Feminismo</span>
+        </div>
+      </div>
+
+      <div class="card theme-podcast">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Podcast</span>
+          <h3>Deficiência em Foco</h3>
+          <p class="meta">Spotify · YouTube · Facebook</p>
+          <p>Programa que debate acontecimentos e temas relacionados a pessoas com deficiência com convidados especialistas e histórias reais. Formato acessível por natureza — prioritariamente sonoro.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Entrevistas</span>
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Histórias reais</span>
+        </div>
+      </div>
+
+      <div class="card theme-podcast">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Podcast</span>
+          <h3>Foco Acessível</h3>
+          <p class="meta">focoacessivel.com.br · Spotify</p>
+          <p>Conversas sobre acessibilidade, diversidade e inclusão na tecnologia. Traz perspectivas de pessoas com deficiência sobre como produtos, serviços e espaços digitais podem (e devem) ser inclusivos.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Tecnologia assistiva</span>
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Acessibilidade digital</span>
+        </div>
+      </div>
+
+      <div class="card theme-podcast">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Podcast</span>
+          <h3>PAB – Podcast sobre Acessibilidade no Brasil</h3>
+          <p class="meta">Apple Podcasts · Spotify</p>
+          <p>Foco em acessibilidade e inclusão da pessoa com deficiência no contexto brasileiro: legislação, mobilidade, arquitetura e cidadania.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Legislação</span>
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Mobilidade</span>
+        </div>
+      </div>
+
+      <div class="card theme-podcast">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <span class="card-type">Podcast</span>
+          <h3>Cá Entre Nós</h3>
+          <p class="meta">Unicamp · Spotify</p>
+          <p>Originário da Unicamp, discute nomenclaturas em educação inclusiva, desafios da inclusão escolar e produção acadêmica sobre o tema. Indicado para quem quer aprofundar base teórica.</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Acadêmico</span>
+          <span class="tag" style="background:#EDE9FE;color:#5B21B6;">Educação inclusiva</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nota-fonte">
+      <strong>📌 Fonte desta seleção</strong>
+      Levantamento baseado em: TiX Tecnologia Assistiva (tix.life) e Instituto Claro (institutoclaro.org.br). Todos os podcasts foram verificados quanto à existência e ao conteúdo antes de serem listados.
+    </div>
+  </div>
+
+  <!-- ===== LEGISLAÇÃO ===== -->
+  <div id="tab-legislacao" class="tab-panel" role="tabpanel">
+    <div class="section-header">
+      <h2>⚖️ Legislação Essencial</h2>
+      <p>Leis e normas brasileiras que garantem os direitos das pessoas com deficiência. Todas as referências apontam para o texto oficial no Portal do Planalto.</p>
+    </div>
+
+    <div class="leg-list">
+
+      <div class="leg-item">
+        <div class="leg-icon">📜</div>
+        <div>
+          <h3>Lei Brasileira de Inclusão (LBI)</h3>
+          <p class="leg-numero">Lei nº 13.146 / 2015 — Estatuto da Pessoa com Deficiência</p>
+          <p>Principal instrumento legal de inclusão no Brasil. Define o que é deficiência sob o modelo social, garante acessibilidade, saúde, educação, trabalho e moradia para pessoas com deficiência, e tipifica a discriminação como crime. Baseada na Convenção da ONU sobre os Direitos das Pessoas com Deficiência.</p>
+          <p style="margin-top:8px;">
+            <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" style="color:#2563EB;font-size:0.83rem;">↗ Texto completo no Planalto</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="leg-item">
+        <div class="leg-icon">🌎</div>
+        <div>
+          <h3>Convenção sobre os Direitos das Pessoas com Deficiência</h3>
+          <p class="leg-numero">ONU · Decreto nº 6.949 / 2009 — Ratificada pelo Brasil com status constitucional</p>
+          <p>Primeiro tratado internacional de direitos humanos ratificado pelo Brasil com status de emenda constitucional (via Decreto Legislativo nº 186/2008). Define princípios como dignidade, autonomia, não-discriminação e participação plena. É a base da LBI.</p>
+          <p style="margin-top:8px;">
+            <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6949.htm" target="_blank" style="color:#2563EB;font-size:0.83rem;">↗ Texto completo no Planalto</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="leg-item">
+        <div class="leg-icon">🏫</div>
+        <div>
+          <h3>Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva</h3>
+          <p class="leg-numero">MEC / 2008 — Resolução CNE/CEB nº 4/2009</p>
+          <p>Orienta os sistemas de ensino para garantir acesso, participação e aprendizagem dos estudantes com deficiência, transtornos globais do desenvolvimento e altas habilidades no ensino regular. Define o papel do Atendimento Educacional Especializado (AEE).</p>
+        </div>
+      </div>
+
+      <div class="leg-item">
+        <div class="leg-icon">🏗️</div>
+        <div>
+          <h3>Lei de Acessibilidade</h3>
+          <p class="leg-numero">Lei nº 10.098 / 2000 — regulamentada pelo Decreto 5.296/2004</p>
+          <p>Estabelece normas gerais e critérios básicos para a promoção da acessibilidade de pessoas com deficiência ou mobilidade reduzida. Define parâmetros para construções, mobiliário urbano, meios de transporte e comunicação.</p>
+          <p style="margin-top:8px;">
+            <a href="https://www.planalto.gov.br/ccivil_03/leis/l10098.htm" target="_blank" style="color:#2563EB;font-size:0.83rem;">↗ Texto completo no Planalto</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="leg-item">
+        <div class="leg-icon">💼</div>
+        <div>
+          <h3>Lei de Cotas para Pessoas com Deficiência</h3>
+          <p class="leg-numero">Art. 93 da Lei nº 8.213 / 1991</p>
+          <p>Determina que empresas com 100 ou mais funcionários devem reservar de 2% a 5% das vagas para pessoas com deficiência ou reabilitados pela Previdência Social. É um dos instrumentos de inclusão no mercado de trabalho formal.</p>
+          <p style="margin-top:8px;">
+            <a href="https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm" target="_blank" style="color:#2563EB;font-size:0.83rem;">↗ Texto completo no Planalto</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nota-fonte">
+      <strong>📌 Fontes verificadas</strong>
+      Todas as leis referenciadas nesta seção foram verificadas no Portal da Legislação do Governo Federal (planalto.gov.br) antes de serem incluídas. Os links apontam diretamente para os textos oficiais.
+    </div>
+  </div>
+
+  <!-- ===== SITES & ORGS ===== -->
+  <div id="tab-sites" class="tab-panel" role="tabpanel">
+    <div class="section-header">
+      <h2>🌐 Sites e Organizações de Referência</h2>
+      <p>Organizações e plataformas confiáveis para se informar, se engajar e ampliar sua rede de apoio à inclusão.</p>
+    </div>
+
+    <div class="sites-grid">
+
+      <div class="site-card">
+        <div class="site-icon">📰</div>
+        <h3>DIVERSA — Educação Inclusiva na Prática</h3>
+        <p>Plataforma de referência para educação inclusiva no Brasil. Produz conteúdo jornalístico verificado sobre inclusão escolar, legislação e deficiência.</p>
+        <span class="site-url">diversa.org.br</span>
+      </div>
+
+      <div class="site-card">
+        <div class="site-icon">🏛️</div>
+        <h3>SDH/PR — Secretaria Nacional dos Direitos da Pessoa com Deficiência</h3>
+        <p>Órgão federal responsável por políticas públicas de inclusão. Publica dados, programas e informações sobre direitos das pessoas com deficiência.</p>
+        <span class="site-url">gov.br/mdh</span>
+      </div>
+
+      <div class="site-card">
+        <div class="site-icon">🤟</div>
+        <h3>FENEIS — Federação Nacional de Educação e Integração dos Surdos</h3>
+        <p>Principal organização do movimento surdo no Brasil. Atua na defesa dos direitos linguísticos da comunidade surda e pela valorização da Libras.</p>
+        <span class="site-url">feneis.org.br</span>
+      </div>
+
+      <div class="site-card">
+        <div class="site-icon">🔬</div>
+        <h3>Instituto Paradigma</h3>
+        <p>Organização focada na inclusão social de pessoas com deficiência. Produz pesquisas, consultorias e o podcast "Pessoas Incluindo Pessoas".</p>
+        <span class="site-url">iparadigma.org.br</span>
+      </div>
+
+      <div class="site-card">
+        <div class="site-icon">📡</div>
+        <h3>Rede SACI — USP</h3>
+        <p>Projeto da Universidade de São Paulo que facilita a comunicação e disseminação de informações sobre deficiência, acessibilidade e cidadania.</p>
+        <span class="site-url">saci.org.br</span>
+      </div>
+
+      <div class="site-card">
+        <div class="site-icon">💻</div>
+        <h3>Mova-se — Movimento Pela Acessibilidade</h3>
+        <p>Organização que produz conteúdo sobre tecnologia assistiva, acessibilidade digital e inclusão no mercado de trabalho para pessoas com deficiência.</p>
+        <span class="site-url">movase.org.br</span>
+      </div>
+
+      <div class="site-card">
+        <div class="site-icon">🩺</div>
+        <h3>AACD — Associação de Assistência à Criança com Deficiência</h3>
+        <p>Uma das maiores instituições do Brasil dedicadas à reabilitação de pessoas com deficiência física, neurológica e de comunicação.</p>
+        <span class="site-url">aacd.org.br</span>
+      </div>
+
+      <div class="site-card">
+        <div class="site-icon">📖</div>
+        <h3>Ministério dos Direitos Humanos — Capacitismo</h3>
+        <p>Página oficial do governo federal com conceituação verificada de capacitismo, dados e orientações para combatê-lo no cotidiano.</p>
+        <span class="site-url">gov.br/mdh/pt-br</span>
+      </div>
+
+    </div>
+
+    <div class="nota-fonte">
+      <strong>📌 Nota de verificação</strong>
+      Organizações listadas são reconhecidas nacionalmente ou vinculadas a instituições governamentais ou acadêmicas. Sites governamentais e universitários foram priorizados pela maior confiabilidade da informação.
+    </div>
+  </div>
+
+</main>
+
+<script>
+function showTab(tabId, btn) {
+  // Hide all panels
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+
+  // Show selected
+  document.getElementById('tab-' + tabId).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+}
+
+function filterCards(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const grid = document.getElementById('filmes-grid');
+  const cards = grid.querySelectorAll('.card');
+
+  cards.forEach(card => {
+    if (tag === 'todos') {
+      card.style.display = '';
+    } else {
+      const tags = card.getAttribute('data-tags') || '';
+      card.style.display = tags.includes(tag) ? '' : 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>

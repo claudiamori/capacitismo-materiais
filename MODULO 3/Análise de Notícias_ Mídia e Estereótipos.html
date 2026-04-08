@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/lacca/Downloads/atividade-midia-estereotipos.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Notícias: Mídia e Estereótipos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .header .description {
+            background: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #4299e1;
+            text-align: left;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .headline-card {
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .headline-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .problematic {
+            background: linear-gradient(135deg, #fed7d7, #feb2b2);
+            border-left: 5px solid #e53e3e;
+        }
+
+        .inclusive {
+            background: linear-gradient(135deg, #c6f6d5, #9ae6b4);
+            border-left: 5px solid #38a169;
+        }
+
+        .headline-type {
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .problematic .headline-type {
+            color: #c53030;
+        }
+
+        .inclusive .headline-type {
+            color: #2f855a;
+        }
+
+        .headline {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .source {
+            font-size: 0.9em;
+            color: #718096;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .analysis {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+
+        .reflection-questions {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #805ad5;
+        }
+
+        .reflection-questions h3 {
+            color: #553c9a;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .question {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #9f7aea;
+            font-weight: 500;
+        }
+
+        .glossary {
+            background: #edf2f7;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .glossary-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #cbd5e0;
+        }
+
+        .glossary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .term {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .definition {
+            color: #4a5568;
+            font-size: 0.95em;
+        }
+
+        .icon {
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        .problematic-icon {
+            color: #e53e3e;
+        }
+
+        .inclusive-icon {
+            color: #38a169;
+        }
+
+        .alert {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #e53e3e;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            color: #c53030;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: #4299e1;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📰 Análise de Notícias: "Mídia e Estereótipos"</h1>
+            <p class="subtitle">Módulo 3: Capacitismo Estrutural e Institucional</p>
+            <div class="description">
+                <strong>Objetivo:</strong> Identificar e analisar criticamente como a mídia pode perpetuar estereótipos capacitistas através da linguagem jornalística, comparando manchetes problemáticas com versões inclusivas.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">🔍</span>Comparação 1: Narrativa de "Superação"
+            </div>
+            <div class="section-content">
+                <div class="comparison-container">
+                    <div class="headline-card problematic">
+                        <div class="headline-type">
+                            <span class="icon problematic-icon">❌</span>Manchete Capacitista
+                        </div>
+                        <div class="headline">"Menino especial realiza sonho de ser PM por um dia"</div>
+                        <div class="source">Baseado em padrões reais identificados na mídia brasileira</div>
+                        <div class="analysis">
+                            <strong>Por que é problemático:</strong>
+                            <ul>
+                                <li>O termo "especial" infantiliza a pessoa</li>
+                                <li>Sugere que é extraordinário uma pessoa com deficiência ter sonhos</li>
+                                <li>Foca na deficiência como característica principal</li>
+                                <li>Perpetua baixas expectativas sociais</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Capacitismo Benevolente</span>
+                            <span class="tag">Infantilização</span>
+                            <span class="tag">Inspiration Porn</span>
+                        </div>
+                    </div>
+
+                    <div class="headline-card inclusive">
+                        <div class="headline-type">
+                            <span class="icon inclusive-icon">✅</span>Versão Inclusiva
+                        </div>
+                        <div class="headline">"Estudante com síndrome de Down conhece rotina da Polícia Militar"</div>
+                        <div class="source">Reescrita com linguagem inclusiva</div>
+                        <div class="analysis">
+                            <strong>Por que é melhor:</strong>
+                            <ul>
+                                <li>Identifica a pessoa primeiro ("estudante")</li>
+                                <li>Usa terminologia adequada e respeitosa</li>
+                                <li>Trata como notícia normal, não excepcional</li>
+                                <li>Foca na atividade, não na deficiência</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Pessoa em Primeiro Lugar</span>
+                            <span class="tag">Linguagem Adequada</span>
+                            <span class="tag">Normalização</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">🔍</span>Comparação 2: Discurso do "Herói"
+            </div>
+            <div class="section-content">
+                <div class="comparison-container">
+                    <div class="headline-card problematic">
+                        <div class="headline-type">
+                            <span class="icon problematic-icon">❌</span>Manchete Capacitista
+                        </div>
+                        <div class="headline">"Deficiente visual é exemplo de superação ao se formar em Direito"</div>
+                        <div class="source">Padrão comum em reportagens brasileiras</div>
+                        <div class="analysis">
+                            <strong>Por que é problemático:</strong>
+                            <ul>
+                                <li>Usa terminologia inadequada ("deficiente visual")</li>
+                                <li>Transforma conquista normal em "superação"</li>
+                                <li>Sugere que não seria esperado essa pessoa se formar</li>
+                                <li>Reduz a pessoa à sua deficiência</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Heroificação</span>
+                            <span class="tag">Terminologia Inadequada</span>
+                            <span class="tag">Baixas Expectativas</span>
+                        </div>
+                    </div>
+
+                    <div class="headline-card inclusive">
+                        <div class="headline-type">
+                            <span class="icon inclusive-icon">✅</span>Versão Inclusiva
+                        </div>
+                        <div class="headline">"Advogado cego destaca importância da acessibilidade no ensino superior"</div>
+                        <div class="source">Abordagem inclusiva focada em questões estruturais</div>
+                        <div class="analysis">
+                            <strong>Por que é melhor:</strong>
+                            <ul>
+                                <li>Reconhece a profissão da pessoa</li>
+                                <li>Usa terminologia adequada ("cego")</li>
+                                <li>Foca em questões estruturais importantes</li>
+                                <li>Dá voz ativa à pessoa com deficiência</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Foco Estrutural</span>
+                            <span class="tag">Voz Ativa</span>
+                            <span class="tag">Questões Sociais</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">🔍</span>Comparação 3: Representação no Esporte
+            </div>
+            <div class="section-content">
+                <div class="comparison-container">
+                    <div class="headline-card problematic">
+                        <div class="headline-type">
+                            <span class="icon problematic-icon">❌</span>Manchete Capacitista
+                        </div>
+                        <div class="headline">"Atleta cadeirante supera limitações e conquista medalha de ouro"</div>
+                        <div class="source">Estilo comum na cobertura paraolímpica</div>
+                        <div class="analysis">
+                            <strong>Por que é problemático:</strong>
+                            <ul>
+                                <li>Foca em "superar limitações" ao invés da competência</li>
+                                <li>Usa "cadeirante" como definição principal</li>
+                                <li>Implica que a medalha é surpreendente</li>
+                                <li>Ignora o treinamento e habilidade técnica</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Superação</span>
+                            <span class="tag">Foco na Deficiência</span>
+                            <span class="tag">Desvalorização</span>
+                        </div>
+                    </div>
+
+                    <div class="headline-card inclusive">
+                        <div class="headline-type">
+                            <span class="icon inclusive-icon">✅</span>Versão Inclusiva
+                        </div>
+                        <div class="headline">"Velocista brasileira conquista ouro e quebra recorde mundial nos 100m"</div>
+                        <div class="source">Foco na performance esportiva</div>
+                        <div class="analysis">
+                            <strong>Por que é melhor:</strong>
+                            <ul>
+                                <li>Destaca a competência atlética</li>
+                                <li>Trata como notícia esportiva normal</li>
+                                <li>Foca no desempenho, não na deficiência</li>
+                                <li>Reconhece o mérito técnico da conquista</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Mérito Esportivo</span>
+                            <span class="tag">Igualdade</span>
+                            <span class="tag">Performance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">🔍</span>Comparação 4: Inclusão no Mercado de Trabalho
+            </div>
+            <div class="section-content">
+                <div class="comparison-container">
+                    <div class="headline-card problematic">
+                        <div class="headline-type">
+                            <span class="icon problematic-icon">❌</span>Manchete Capacitista
+                        </div>
+                        <div class="headline">"Empresa contrata portador de necessidades especiais e emociona funcionários"</div>
+                        <div class="source">Abordagem paternalista comum na mídia corporativa</div>
+                        <div class="analysis">
+                            <strong>Por que é problemático:</strong>
+                            <ul>
+                                <li>Usa terminologia ultrapassada ("portador", "necessidades especiais")</li>
+                                <li>Transforma contratação em ato de caridade</li>
+                                <li>Foca na emoção dos outros, não na competência da pessoa</li>
+                                <li>Perpetua visão paternalista da inclusão</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Paternalismo</span>
+                            <span class="tag">Terminologia Inadequada</span>
+                            <span class="tag">Caridade</span>
+                        </div>
+                    </div>
+
+                    <div class="headline-card inclusive">
+                        <div class="headline-type">
+                            <span class="icon inclusive-icon">✅</span>Versão Inclusiva
+                        </div>
+                        <div class="headline">"Programadora com deficiência auditiva lidera equipe de desenvolvimento em startup"</div>
+                        <div class="source">Foco na competência profissional</div>
+                        <div class="analysis">
+                            <strong>Por que é melhor:</strong>
+                            <ul>
+                                <li>Destaca a função e competência profissional</li>
+                                <li>Usa terminologia adequada</li>
+                                <li>Mostra liderança e responsabilidade</li>
+                                <li>Normaliza a presença de pessoas com deficiência em cargos importantes</li>
+                            </ul>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Competência</span>
+                            <span class="tag">Liderança</span>
+                            <span class="tag">Profissionalismo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">💭</span>Reflexão e Identificação
+            </div>
+            <div class="section-content">
+                <div class="reflection-questions">
+                    <h3>Questões para Reflexão:</h3>
+                    
+                    <div class="question">
+                        1. Qual é a diferença fundamental entre as abordagens capacitistas e inclusivas apresentadas?
+                    </div>
+                    
+                    <div class="question">
+                        2. Como as manchetes capacitistas podem afetar a percepção social sobre pessoas com deficiência?
+                    </div>
+                    
+                    <div class="question">
+                        3. Por que o termo "inspiração" pode ser problemático quando aplicado automaticamente a pessoas com deficiência?
+                    </div>
+                    
+                    <div class="question">
+                        4. Que tipos de barreiras atitudinais as manchetes capacitistas podem reforçar?
+                    </div>
+                    
+                    <div class="question">
+                        5. Como a mídia poderia contribuir para quebrar estereótipos ao invés de perpetuá-los?
+                    </div>
+                </div>
+
+                <div class="alert">
+                    <div class="alert-title">💡 Para Refletir:</div>
+                    <p>Observe que as versões inclusivas não evitam mencionar a deficiência, mas a contextualizam de forma adequada, focando na pessoa, suas competências e nas questões estruturais que realmente importam para a inclusão.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">📖</span>Glossário de Termos
+            </div>
+            <div class="section-content">
+                <div class="glossary">
+                    <div class="glossary-item">
+                        <div class="term">Inspiration Porn (Pornografia Inspiracional)</div>
+                        <div class="definition">Termo cunhado por Stella Young para descrever a objetificação de pessoas com deficiência para motivar pessoas sem deficiência, tratando atividades cotidianas como extraordinárias.</div>
+                    </div>
+                    
+                    <div class="glossary-item">
+                        <div class="term">Capacitismo Benevolente</div>
+                        <div class="definition">Forma sutil de capacitismo que, mesmo com boas intenções, perpetua estereótipos através de superproteção, infantilização ou heroificação.</div>
+                    </div>
+                    
+                    <div class="glossary-item">
+                        <div class="term">Pessoa em Primeiro Lugar</div>
+                        <div class="definition">Princípio linguístico que coloca a pessoa antes da deficiência (ex: "pessoa com deficiência" ao invés de "deficiente").</div>
+                    </div>
+                    
+                    <div class="glossary-item">
+                        <div class="term">Heroificação</div>
+                        <div class="definition">Processo de transformar pessoas com deficiência em "heróis" por realizarem atividades normais, criando expectativas irreais e isolamento social.</div>
+                    </div>
+                    
+                    <div class="glossary-item">
+                        <div class="term">Baixas Expectativas</div>
+                        <div class="definition">Pressuposto social de que pessoas com deficiência têm capacidades limitadas, resultando em surpresa quando demonstram competência normal.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">🎯</span>Síntese da Atividade
+            </div>
+            <div class="section-content">
+                <p><strong>O que aprendemos:</strong></p>
+                <ul style="margin: 20px 0; padding-left: 20px;">
+                    <li>A linguagem midiática pode perpetuar ou combater o capacitismo estrutural</li>
+                    <li>Termos como "superação" e "herói" podem ser problemáticos quando aplicados automaticamente</li>
+                    <li>A mídia inclusiva foca na pessoa, suas competências e questões estruturais</li>
+                    <li>É possível abordar questões de deficiência de forma respeitosa e informativa</li>
+                    <li>A terminologia adequada reflete e promove mudanças sociais</li>
+                </ul>
+                
+                <div class="alert">
+                    <div class="alert-title">🔑 Ponto-chave para lembrar:</div>
+                    <p>A mídia tem poder de moldar percepções sociais. Quando usa linguagem inclusiva e foca em questões estruturais ao invés de narrativas de superação, contribui para uma sociedade mais acessível e igualitária.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body></html>

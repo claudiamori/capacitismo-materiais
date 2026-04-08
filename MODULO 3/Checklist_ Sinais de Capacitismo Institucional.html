@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/lacca/Downloads/checklist_capacitismo_visual.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist: Sinais de Capacitismo Institucional</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 5px solid #28a745;
+        }
+        
+        .score-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .score-item {
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .verde { background: #d4edda; color: #155724; }
+        .amarelo { background: #fff3cd; color: #856404; }
+        .vermelho { background: #f8d7da; color: #721c24; }
+        .preto { background: #d1ecf1; color: #0c5460; }
+        
+        .category {
+            margin: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .category-content {
+            padding: 20px;
+            display: none;
+        }
+        
+        .category-content.active {
+            display: block;
+        }
+        
+        .question-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        
+        .question {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .example {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 3px solid #ccc;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .option {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .option.selected {
+            border-width: 3px;
+        }
+        
+        .option.verde { background: #d4edda; color: #155724; }
+        .option.verde.selected { border-color: #28a745; }
+        
+        .option.amarelo { background: #fff3cd; color: #856404; }
+        .option.amarelo.selected { border-color: #ffc107; }
+        
+        .option.vermelho { background: #f8d7da; color: #721c24; }
+        .option.vermelho.selected { border-color: #dc3545; }
+        
+        .option.preto { background: #d1ecf1; color: #0c5460; }
+        .option.preto.selected { border-color: #17a2b8; }
+        
+        .suggestion {
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+        }
+        
+        .suggestion.show {
+            display: block;
+        }
+        
+        .suggestion.verde { background: #d4edda; color: #155724; }
+        .suggestion.amarelo { background: #fff3cd; color: #856404; }
+        .suggestion.vermelho { background: #f8d7da; color: #721c24; }
+        .suggestion.preto { background: #d1ecf1; color: #0c5460; }
+        
+        .results {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            border-top: 3px solid #4facfe;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .results-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .score-display {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #4facfe;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 25px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 0 15px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #dc3545 0%, #ffc107 33%, #28a745 100%);
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+        
+        .assessment {
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            max-width: 300px;
+        }
+        
+        .footer-tips {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .buttons {
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary { background: #4facfe; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+    </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🔍 Checklist: Sinais de Capacitismo Institucional</h1>
+            <p>Ferramenta para identificar práticas capacitistas em organizações</p>
+        </div>
+
+        <!-- INSTRUÇÕES -->
+        <div class="instructions">
+            <h2>📋 Como usar este checklist</h2>
+            <p>Este checklist foi desenvolvido para ajudar você a identificar sinais de capacitismo em instituições (trabalho, escola, saúde, etc.). Para cada item, escolha a opção que melhor descreve a situação atual.</p>
+            
+            <div class="score-legend">
+                <div class="score-item verde">✅ Verde (3 pontos): Prática inclusiva</div>
+                <div class="score-item amarelo">⚠️ Amarelo (2 pontos): Parcialmente implementada</div>
+                <div class="score-item vermelho">❌ Vermelho (1 ponto): Capacitista ou ausente</div>
+                <div class="score-item preto">🚫 Preto (0 pontos): Violação grave</div>
+            </div>
+        </div>
+
+        <!-- CATEGORIA 1: RECURSOS HUMANOS -->
+        <div class="category">
+            <div class="category-header" onclick="toggleCategory(&#39;rh&#39;)">
+                <span>👥 Recursos Humanos: Processos Seletivos e Desenvolvimento</span>
+                <span id="arrow-rh">▼</span>
+            </div>
+            <div class="category-content" id="content-rh">
+                <div class="question-item">
+                    <div class="question">A organização possui processos seletivos acessíveis?</div>
+                    <div class="example">Exemplo: Prova em Braille, intérprete de Libras, local físico acessível, tempo adicional quando necessário.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;rh1&#39;, 3, &#39;verde&#39;)">✅ Sim, todos os processos são totalmente acessíveis</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;rh1&#39;, 2, &#39;amarelo&#39;)">⚠️ Parcialmente, algumas adaptações são feitas</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;rh1&#39;, 1, &#39;vermelho&#39;)">❌ Não, não há adaptações nos processos</div>
+                        <div class="option preto" onclick="selectOption(&#39;rh1&#39;, 0, &#39;preto&#39;)">🚫 Há recusa explícita de candidatos PcD</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-rh1-verde">
+                        <strong>Excelente!</strong> Manter essas práticas e avaliar regularmente se novas necessidades surgem.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-rh1-amarelo">
+                        <strong>Melhoria necessária:</strong> Expandir adaptações para todos os processos e treinar equipe de RH sobre inclusão.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-rh1-vermelho">
+                        <strong>Ação urgente:</strong> Implementar protocolo de acessibilidade em processos seletivos e capacitar equipe.
+                    </div>
+                    <div class="suggestion preto" id="suggestion-rh1-preto">
+                        <strong>Situação grave:</strong> Esta prática é ilegal. Revisar políticas imediatamente e buscar orientação jurídica.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">Há pessoas com deficiência em cargos de liderança?</div>
+                    <div class="example">Exemplo: Gerentes, coordenadores, diretores com deficiência, não apenas em cargos operacionais.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;rh2&#39;, 3, &#39;verde&#39;)">✅ Sim, PcD ocupam diversos níveis hierárquicos</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;rh2&#39;, 2, &#39;amarelo&#39;)">⚠️ Algumas em cargos intermediários</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;rh2&#39;, 1, &#39;vermelho&#39;)">❌ Apenas em cargos operacionais</div>
+                        <div class="option preto" onclick="selectOption(&#39;rh2&#39;, 0, &#39;preto&#39;)">🚫 PcD são desencorajadas de promoções</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-rh2-verde">
+                        <strong>Parabéns!</strong> A organização demonstra verdadeiro compromisso com a inclusão em todos os níveis.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-rh2-amarelo">
+                        <strong>Progresso positivo:</strong> Expandir oportunidades de liderança e criar programas de desenvolvimento.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-rh2-vermelho">
+                        <strong>Melhoria necessária:</strong> Revisar critérios de promoção e eliminar barreiras para crescimento profissional.
+                    </div>
+                    <div class="suggestion preto" id="suggestion-rh2-preto">
+                        <strong>Discriminação grave:</strong> Esta prática configura discriminação no trabalho. Ação corretiva urgente necessária.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">A organização oferece treinamentos sobre inclusão e capacitismo?</div>
+                    <div class="example">Exemplo: Palestras, workshops, cursos online sobre diversidade, linguagem inclusiva e direitos das PcD.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;rh3&#39;, 3, &#39;verde&#39;)">✅ Sim, treinamentos regulares e obrigatórios</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;rh3&#39;, 2, &#39;amarelo&#39;)">⚠️ Ocasionalmente, mas não sistemático</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;rh3&#39;, 1, &#39;vermelho&#39;)">❌ Não oferece treinamentos sobre o tema</div>
+                        <div class="option preto" onclick="selectOption(&#39;rh3&#39;, 0, &#39;preto&#39;)">🚫 Desencoraja discussões sobre inclusão</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-rh3-verde">
+                        <strong>Excelente!</strong> Manter a regularidade e avaliar a efetividade dos treinamentos.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-rh3-amarelo">
+                        <strong>Sistematizar:</strong> Criar programa estruturado de educação continuada sobre inclusão.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-rh3-vermelho">
+                        <strong>Implementar:</strong> Desenvolver programa de conscientização sobre capacitismo para toda equipe.
+                    </div>
+                    <div class="suggestion preto" id="suggestion-rh3-preto">
+                        <strong>Mudança cultural urgente:</strong> Esta atitude perpetua discriminação e precisa ser revertida imediatamente.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIA 2: INFRAESTRUTURA -->
+        <div class="category">
+            <div class="category-header" onclick="toggleCategory(&#39;infra&#39;)">
+                <span>🏢 Infraestrutura: Acessibilidade Física e Tecnológica</span>
+                <span id="arrow-infra">▼</span>
+            </div>
+            <div class="category-content" id="content-infra">
+                <div class="question-item">
+                    <div class="question">Os banheiros são verdadeiramente acessíveis?</div>
+                    <div class="example">Exemplo: Não apenas têm barras de apoio, mas espaço adequado para cadeira de rodas, altura correta, porta que abre facilmente.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;infra1&#39;, 3, &#39;verde&#39;)">✅ Totalmente acessíveis e funcionais</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;infra1&#39;, 2, &#39;amarelo&#39;)">⚠️ Parcialmente acessíveis</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;infra1&#39;, 1, &#39;vermelho&#39;)">❌ Apenas "legalmente" adaptados</div>
+                        <div class="option preto" onclick="selectOption(&#39;infra1&#39;, 0, &#39;preto&#39;)">🚫 Sem nenhuma adaptação</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-infra1-verde">
+                        <strong>Perfeito!</strong> Manter manutenção regular e ouvir feedback dos usuários.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-infra1-amarelo">
+                        <strong>Melhorar:</strong> Identificar e corrigir limitações existentes na acessibilidade.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-infra1-vermelho">
+                        <strong>Reforma necessária:</strong> Adequar verdadeiramente às necessidades, não apenas às normas mínimas.
+                    </div>
+                    <div class="suggestion preto" id="suggestion-infra1-preto">
+                        <strong>Violação grave:</strong> Situação ilegal que impede direitos básicos. Correção urgente necessária.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">Os sistemas digitais (site, intranet, softwares) são acessíveis?</div>
+                    <div class="example">Exemplo: Compatíveis com leitores de tela, com alto contraste, navegação por teclado, legendas em vídeos.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;infra2&#39;, 3, &#39;verde&#39;)">✅ Totalmente acessíveis e testados</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;infra2&#39;, 2, &#39;amarelo&#39;)">⚠️ Algumas funcionalidades acessíveis</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;infra2&#39;, 1, &#39;vermelho&#39;)">❌ Pouca ou nenhuma acessibilidade digital</div>
+                        <div class="option preto" onclick="selectOption(&#39;infra2&#39;, 0, &#39;preto&#39;)">🚫 Sistemas completamente inacessíveis</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-infra2-verde">
+                        <strong>Excelente!</strong> Continuar testes regulares e atualizações conforme novas tecnologias.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-infra2-amarelo">
+                        <strong>Expandir:</strong> Ampliar acessibilidade para todos os sistemas e fazer auditoria técnica.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-infra2-vermelho">
+                        <strong>Modernização urgente:</strong> Implementar padrões de acessibilidade digital (WCAG 2.1).
+                    </div>
+                    <div class="suggestion preto" id="suggestion-infra2-preto">
+                        <strong>Exclusão digital grave:</strong> Esta situação impede participação plena. Correção imediata necessária.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">Há sinalização adequada para pessoas cegas ou com baixa visão?</div>
+                    <div class="example">Exemplo: Braille, piso tátil, sinalização sonora, alto contraste visual, mapas táteis.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;infra3&#39;, 3, &#39;verde&#39;)">✅ Sinalização completa e bem mantida</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;infra3&#39;, 2, &#39;amarelo&#39;)">⚠️ Sinalização básica implementada</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;infra3&#39;, 1, &#39;vermelho&#39;)">❌ Sinalização inadequada ou inexistente</div>
+                        <div class="option preto" onclick="selectOption(&#39;infra3&#39;, 0, &#39;preto&#39;)">🚫 Nenhuma consideração com deficiência visual</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-infra3-verde">
+                        <strong>Muito bem!</strong> Manter atualização e manutenção regular dos sistemas de sinalização.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-infra3-amarelo">
+                        <strong>Ampliar:</strong> Expandir sinalização para todas as áreas e melhorar qualidade existente.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-infra3-vermelho">
+                        <strong>Implementar:</strong> Desenvolver projeto completo de sinalização acessível.
+                    </div>
+                    <div class="suggestion preto" id="suggestion-infra3-preto">
+                        <strong>Barreira grave:</strong> Esta omissão impede navegação segura e independente. Ação urgente.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIA 3: ATENDIMENTO -->
+        <div class="category">
+            <div class="category-header" onclick="toggleCategory(&#39;atend&#39;)">
+                <span>🤝 Atendimento: Protocolos e Treinamento de Equipes</span>
+                <span id="arrow-atend">▼</span>
+            </div>
+            <div class="category-content" id="content-atend">
+                <div class="question-item">
+                    <div class="question">A equipe está preparada para atender pessoas com diferentes deficiências?</div>
+                    <div class="example">Exemplo: Conhece Libras básica, sabe interagir respeitosamente, não infantiliza, oferece ajuda sem insistir.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;atend1&#39;, 3, &#39;verde&#39;)">✅ Equipe bem treinada e preparada</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;atend1&#39;, 2, &#39;amarelo&#39;)">⚠️ Treinamento básico realizado</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;atend1&#39;, 1, &#39;vermelho&#39;)">❌ Pouco ou nenhum preparo da equipe</div>
+                        <div class="option preto" onclick="selectOption(&#39;atend1&#39;, 0, &#39;preto&#39;)">🚫 Atitudes claramente capacitistas</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-atend1-verde">
+                        <strong>Parabéns!</strong> Manter formação continuada e feedback regular sobre atendimento.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-atend1-amarelo">
+                        <strong>Aprofundar:</strong> Expandir treinamento e criar protocolos específicos de atendimento.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-atend1-vermelho">
+                        <strong>Capacitar urgente:</strong> Implementar programa de treinamento em atendimento inclusivo.
+                    </div>
+                    <div class="suggestion preto" id="suggestion-atend1-preto">
+                        <strong>Situação discriminatória:</strong> Atitudes capacitistas causam constrangimento e violam direitos.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">A organização disponibiliza intérprete de Libras quando necessário?</div>
+                    <div class="example">Exemplo: Para reuniões, eventos, atendimentos, com intérpretes qualificados ou sistema de videochamada.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;atend2&#39;, 3, &#39;verde&#39;)">✅ Sempre disponível quando solicitado</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;atend2&#39;, 2, &#39;amarelo&#39;)">⚠️ Disponível para eventos importantes</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;atend2&#39;, 1, &#39;vermelho&#39;)">❌ Raramente ou nunca disponibiliza</div>
+                        <div class="option preto" onclick="selectOption(&#39;atend2&#39;, 0, &#39;preto&#39;)">🚫 Recusa fornecer intérprete</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-atend2-verde">
+                        <strong>Excelente!</strong> Manter serviço de qualidade e avaliar satisfação dos usuários surdos.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-atend2-amarelo">
+                        <strong>Expandir cobertura:</strong> Ampliar disponibilidade para todas as situações que necessitem.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-atend2-vermelho">
+                        <strong>Implementar serviço:</strong> Estabelecer parceria com intérpretes ou empresa especializada.
+                    </div>
+                    <div class="suggestion preto" id="suggestion-atend2-preto">
+                        <strong>Violação de direitos:</strong> Esta recusa impede comunicação e é discriminatória.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">Os materiais de comunicação estão em formatos acessíveis?</div>
+                    <div class="example">Exemplo: Documentos em PDF acessível, versão em áudio, texto simplificado, Braille quando necessário.</div>
+                    <div class="options">
+                        <div class="option verde" onclick="selectOption(&#39;atend3&#39;, 3, &#39;verde&#39;)">✅ Múltiplos formatos sempre disponíveis</div>
+                        <div class="option amarelo" onclick="selectOption(&#39;atend3&#39;, 2, &#39;amarelo&#39;)">⚠️ Alguns materiais em formatos acessíveis</div>
+                        <div class="option vermelho" onclick="selectOption(&#39;atend3&#39;, 1, &#39;vermelho&#39;)">❌ Poucos ou nenhum formato acessível</div>
+                        <div class="option preto" onclick="selectOption(&#39;atend3&#39;, 0, &#39;preto&#39;)">🚫 Recusa adaptação de materiais</div>
+                    </div>
+                    <div class="suggestion verde" id="suggestion-atend3-verde">
+                        <strong>Muito bem!</strong> Continuar diversificando formatos e ouvindo necessidades específicas.
+                    </div>
+                    <div class="suggestion amarelo" id="suggestion-atend3-amarelo">
+                        <strong>Ampliar:</strong> Expandir adaptação para todos os materiais principais.
+                    </div>
+                    <div class="suggestion vermelho" id="suggestion-atend3-vermelho">
+                        <strong>Implementar:</strong> Criar rotina de produção de materiais em formatos acessíveis.
+                    </div>
+                    <div class="suggestion preto" id="suggestion-atend3-preto">
+                        <strong>Barreira comunicacional:</strong> Esta recusa impede acesso à informação e é discriminatória.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTADO FIXO NA PARTE INFERIOR -->
+        <div class="results">
+            <div class="results-content">
+                <div class="score-display">
+                    Pontuação: <span id="current-score">0</span>/45
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+                <div class="assessment" id="assessment" style="background: rgb(248, 249, 250); color: rgb(51, 51, 51);">Complete todas as 15 questões para ver sua avaliação geral.<br>Respondidas: 0/15</div>
+            </div>
+        </div>
+
+        <!-- DICAS FINAIS -->
+        <div class="footer-tips">
+            <h3>💡 Dica Importante</h3>
+            <p><strong>"Nada sobre nós, sem nós"</strong> - Lembre-se sempre de envolver pessoas com deficiência nas discussões e decisões sobre inclusão. Este checklist é um ponto de partida, mas a verdadeira inclusão acontece quando PcD participam ativamente dos processos de mudança.</p>
+            
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="window.print()">📄 Imprimir Resultados</button>
+                <button class="btn btn-secondary" onclick="resetChecklist()">🔄 Reiniciar Checklist</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let totalScore = 0;
+        let answeredItems = 0;
+        const maxScore = 45;
+        const totalItems = 15;
+        let scores = {};
+
+        // Abrir primeira categoria automaticamente
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleCategory('rh');
+        });
+
+        function toggleCategory(categoryId) {
+            const content = document.getElementById('content-' + categoryId);
+            const arrow = document.getElementById('arrow-' + categoryId);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                arrow.textContent = '▼';
+            } else {
+                content.classList.add('active');
+                arrow.textContent = '▲';
+            }
+        }
+
+        function selectOption(itemId, points, color) {
+            // Remove seleções anteriores
+            const item = document.querySelector(`[onclick*="${itemId}"]`).closest('.question-item');
+            const options = item.querySelectorAll('.option');
+            const suggestions = item.querySelectorAll('.suggestion');
+            
+            options.forEach(opt => opt.classList.remove('selected'));
+            suggestions.forEach(sug => sug.classList.remove('show'));
+            
+            // Adiciona nova seleção
+            event.target.classList.add('selected');
+            
+            // Mostra sugestão correspondente
+            const suggestion = document.getElementById(`suggestion-${itemId}-${color}`);
+            if (suggestion) {
+                suggestion.classList.add('show');
+            }
+            
+            // Atualiza pontuação
+            updateScore(itemId, points);
+        }
+
+        function updateScore(itemId, newPoints) {
+            const previousPoints = scores[itemId] || 0;
+            const wasAnswered = scores[itemId] !== undefined;
+            
+            // Atualiza pontuação total
+            totalScore = totalScore - previousPoints + newPoints;
+            
+            // Marca como respondido
+            if (!wasAnswered) {
+                answeredItems++;
+            }
+            
+            scores[itemId] = newPoints;
+            
+            // Atualiza display
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('current-score').textContent = totalScore;
+            
+            const percentage = (totalScore / maxScore) * 100;
+            document.getElementById('progress-fill').style.width = percentage + '%';
+            
+            // Atualiza avaliação geral
+            updateOverallAssessment();
+        }
+
+        function updateOverallAssessment() {
+            const assessment = document.getElementById('assessment');
+            const percentage = (totalScore / maxScore) * 100;
+            
+            if (answeredItems < totalItems) {
+                assessment.className = 'assessment';
+                assessment.style.background = '#f8f9fa';
+                assessment.style.color = '#333';
+                assessment.innerHTML = `Complete todas as ${totalItems} questões para ver sua avaliação geral.<br>Respondidas: ${answeredItems}/${totalItems}`;
+                return;
+            }
+            
+            let message, bgColor, textColor;
+            
+            if (percentage >= 85) {
+                bgColor = '#d4edda';
+                textColor = '#155724';
+                message = `🎉 <strong>Excelente! (${percentage.toFixed(0)}%)</strong><br>Esta organização demonstra forte compromisso com a inclusão. Continue mantendo e aprimorando essas práticas exemplares!`;
+            } else if (percentage >= 70) {
+                bgColor = '#d4edda';
+                textColor = '#155724';
+                message = `✅ <strong>Bom! (${percentage.toFixed(0)}%)</strong><br>A organização tem boas práticas inclusivas, mas há espaço para melhorias em algumas áreas específicas.`;
+            } else if (percentage >= 50) {
+                bgColor = '#fff3cd';
+                textColor = '#856404';
+                message = `⚠️ <strong>Atenção! (${percentage.toFixed(0)}%)</strong><br>A organização tem práticas básicas, mas precisa de melhorias significativas para ser verdadeiramente inclusiva.`;
+            } else if (percentage >= 30) {
+                bgColor = '#f8d7da';
+                textColor = '#721c24';
+                message = `❌ <strong>Crítico! (${percentage.toFixed(0)}%)</strong><br>A organização apresenta múltiplas barreiras e práticas capacitistas. Mudanças urgentes são necessárias.`;
+            } else {
+                bgColor = '#f8d7da';
+                textColor = '#721c24';
+                message = `🚫 <strong>Grave! (${percentage.toFixed(0)}%)</strong><br>Esta organização apresenta capacitismo estrutural severo. Intervenção imediata é necessária para garantir direitos básicos.`;
+            }
+            
+            assessment.className = 'assessment';
+            assessment.style.background = bgColor;
+            assessment.style.color = textColor;
+            assessment.innerHTML = message;
+        }
+
+        function resetChecklist() {
+            if (confirm('Tem certeza que deseja reiniciar o checklist? Todas as respostas serão perdidas.')) {
+                // Reset variáveis
+                totalScore = 0;
+                answeredItems = 0;
+                scores = {};
+                
+                // Remove todas as seleções
+                document.querySelectorAll('.option.selected').forEach(opt => opt.classList.remove('selected'));
+                document.querySelectorAll('.suggestion.show').forEach(sug => sug.classList.remove('show'));
+                
+                // Atualiza display
+                updateDisplay();
+            }
+        }
+    </script>
+
+</body></html>

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///C:/Users/lacca/Downloads/capacitismo_mapa_melhorado.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental Interativo: Capacitismo Estrutural e Institucional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 8px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #4ecdc4, #38a8a0);
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .concepts-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .concept-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border-left: 6px solid;
+        }
+
+        .structural-card {
+            border-left-color: #4ecdc4;
+        }
+
+        .institutional-card {
+            border-left-color: #a8e6cf;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .concept-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .concept-icon {
+            font-size: 3em;
+            margin-right: 20px;
+        }
+
+        .concept-title h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .concept-subtitle {
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .concept-definition {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4ecdc4;
+        }
+
+        .key-points {
+            margin-bottom: 20px;
+        }
+
+        .key-points h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .key-points ul {
+            list-style: none;
+        }
+
+        .key-points li {
+            background: #ecf0f1;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 4px solid #4ecdc4;
+            transition: all 0.2s ease;
+        }
+
+        .key-points li:hover {
+            background: #d5dbdb;
+            transform: translateX(5px);
+        }
+
+        .institutional-card .key-points li {
+            border-left-color: #a8e6cf;
+        }
+
+        .explore-btn {
+            background: linear-gradient(135deg, #4ecdc4, #38a8a0);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .institutional-card .explore-btn {
+            background: linear-gradient(135deg, #a8e6cf, #7fcdcd);
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .explore-btn:active {
+            transform: translateY(0);
+        }
+
+        .sectors-section {
+            margin-top: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .sector-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid;
+        }
+
+        .sector-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .sector-saude { border-top-color: #74b9ff; }
+        .sector-educacao { border-top-color: #00b894; }
+        .sector-trabalho { border-top-color: #fdcb6e; }
+        .sector-urbanismo { border-top-color: #e17055; }
+        .sector-midia { border-top-color: #a29bfe; }
+        .sector-justica { border-top-color: #fd79a8; }
+
+        .sector-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .sector-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+
+        .sector-info h3 {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .sector-type {
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .sector-description {
+            color: #7f8c8d;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .sector-stats {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .interactive-content {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .content-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            background: rgba(255,255,255,0.9);
+            color: #2c3e50;
+        }
+
+        .tab-content {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .example-section {
+            margin-bottom: 25px;
+        }
+
+        .example-section h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4ecdc4;
+        }
+
+        .example-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #4ecdc4;
+            transition: all 0.2s ease;
+        }
+
+        .example-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .example-item strong {
+            color: #2c3e50;
+        }
+
+        .case-study {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .case-study h5 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .solution-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .solution-box h5 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .completion-badge {
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .concepts-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .sectors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .concept-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .concept-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Capacitismo Estrutural e Institucional</h1>
+            <p>Módulo 3 - Dashboard Interativo Aprimorado</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 75%;"></div>
+            </div>
+        </div>
+
+        <div class="concepts-section">
+            <div class="concept-card structural-card">
+                <div class="concept-header">
+                    <div class="concept-icon">🏗️</div>
+                    <div class="concept-title">
+                        <h2>CAPACITISMO ESTRUTURAL</h2>
+                        <div class="concept-subtitle">Sistemas e Políticas Públicas</div>
+                    </div>
+                </div>
+                
+                <div class="concept-definition">
+                    <p><strong>Definição:</strong> Políticas públicas, leis e sistemas governamentais que, mesmo sem intenção discriminatória, criam barreiras sistemáticas para pessoas com deficiência.</p>
+                </div>
+
+                <div class="key-points">
+                    <h4>🎯 Características:</h4>
+                    <ul>
+                        <li><strong>Escala nacional:</strong> Afeta milhões simultaneamente</li>
+                        <li><strong>Políticas "neutras":</strong> Aparentemente inclusivas, mas excludentes na prática</li>
+                        <li><strong>Impacto duradouro:</strong> Persistem por anos até serem alteradas</li>
+                        <li><strong>Mudança complexa:</strong> Requer alterações legislativas</li>
+                    </ul>
+                </div>
+
+                <button class="explore-btn" onclick="toggleInteractiveContent(&#39;structural&#39;)">
+                    🔍 Explorar Casos Reais e Soluções
+                </button>
+            </div>
+
+            <div class="concept-card institutional-card">
+                <div class="concept-header">
+                    <div class="concept-icon">🏢</div>
+                    <div class="concept-title">
+                        <h2>CAPACITISMO INSTITUCIONAL</h2>
+                        <div class="concept-subtitle">Práticas Organizacionais</div>
+                    </div>
+                </div>
+                
+                <div class="concept-definition">
+                    <p><strong>Definição:</strong> Práticas, protocolos e culturas organizacionais específicas que excluem pessoas com deficiência, mesmo quando as políticas gerais são inclusivas.</p>
+                </div>
+
+                <div class="key-points">
+                    <h4>🎯 Características:</h4>
+                    <ul>
+                        <li><strong>Escala local:</strong> Específico de cada organização</li>
+                        <li><strong>Cultura organizacional:</strong> Práticas informais excludentes</li>
+                        <li><strong>Mais flexível:</strong> Pode ser alterado por gestores</li>
+                        <li><strong>Impacto direto:</strong> Afeta experiências cotidianas</li>
+                    </ul>
+                </div>
+
+                <button class="explore-btn" onclick="toggleInteractiveContent(&#39;institutional&#39;)">
+                    🔍 Analisar Práticas Organizacionais
+                </button>
+            </div>
+        </div>
+
+        <div class="interactive-content" id="interactiveContent" style="display: block;">
+            <div class="content-tabs">
+                <button class="tab-btn" onclick="showTab(&#39;examples&#39;)">📋 Exemplos Práticos</button>
+                <button class="tab-btn active" onclick="showTab(&#39;cases&#39;)">🎯 Casos de Estudo</button>
+                <button class="tab-btn" onclick="showTab(&#39;solutions&#39;)">💡 Soluções</button>
+                <button class="tab-btn" onclick="showTab(&#39;assessment&#39;)">✅ Autoavaliação</button>
+            </div>
+
+            <div class="tab-content" id="examples">
+                <div class="example-section">
+                    <h4>🏥 Setor Saúde</h4>
+                    <div class="example-item">
+                        <strong>Diagnostic Overshadowing:</strong> Quando profissionais atribuem todos os sintomas à deficiência principal, ignorando outras condições médicas.
+                    </div>
+                    <div class="example-item">
+                        <strong>Infantilização:</strong> Tratar adultos com deficiência intelectual como crianças durante consultas médicas.
+                    </div>
+                    <div class="example-item">
+                        <strong>Barreiras de Comunicação:</strong> Ausência de intérpretes de Libras ou materiais em formatos acessíveis.
+                    </div>
+                </div>
+
+                <div class="example-section">
+                    <h4>🎓 Setor Educação</h4>
+                    <div class="example-item">
+                        <strong>Recusa Velada:</strong> Desencorajar matrículas através de exigências desnecessárias ou sugestões de "escolas especializadas".
+                    </div>
+                    <div class="example-item">
+                        <strong>Baixas Expectativas:</strong> Automaticamente simplificar currículos sem avaliar as reais necessidades do estudante.
+                    </div>
+                    <div class="example-item">
+                        <strong>Segregação Interna:</strong> Manter estudantes com deficiência em salas separadas dentro de escolas "inclusivas".
+                    </div>
+                </div>
+
+                <div class="example-section">
+                    <h4>💼 Setor Trabalho</h4>
+                    <div class="example-item">
+                        <strong>Cumprimento Superficial de Cotas:</strong> Contratar apenas para números, sem oferecer oportunidades reais de crescimento.
+                    </div>
+                    <div class="example-item">
+                        <strong>Subemprego:</strong> Destinar pessoas com deficiência apenas para funções operacionais, independente de qualificação.
+                    </div>
+                    <div class="example-item">
+                        <strong>Ambiente Excludente:</strong> Cultura organizacional que isola funcionários com deficiência.
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content active" id="cases">
+                <div class="case-study">
+                    <h5>📊 Caso Real: Sistema de Transporte Público</h5>
+                    <p><strong>Problema:</strong> Uma cidade implementou um sistema de transporte "acessível", mas apenas 30% das estações têm elevadores funcionais e não há informações sonoras.</p>
+                    <p><strong>Impacto:</strong> Pessoas com deficiência visual ou mobilidade reduzida continuam excluídas do transporte público.</p>
+                    <p><strong>Tipo:</strong> Capacitismo Estrutural - política pública mal implementada.</p>
+                </div>
+
+                <div class="case-study">
+                    <h5>🏢 Caso Real: Empresa de Tecnologia</h5>
+                    <p><strong>Problema:</strong> Empresa contrata pessoas com deficiência para cumprir cotas, mas as coloca apenas em funções administrativas, mesmo quando possuem formação técnica.</p>
+                    <p><strong>Impacto:</strong> Subutilização de talentos e perpetuação de estereótipos.</p>
+                    <p><strong>Tipo:</strong> Capacitismo Institucional - práticas internas discriminatórias.</p>
+                </div>
+
+                <div class="case-study">
+                    <h5>🏥 Caso Real: Hospital Universitário</h5>
+                    <p><strong>Problema:</strong> Paciente com deficiência intelectual adulto sempre atendido acompanhado, sem possibilidade de privacidade médica.</p>
+                    <p><strong>Impacto:</strong> Violação da autonomia e dignidade do paciente.</p>
+                    <p><strong>Tipo:</strong> Capacitismo Institucional - protocolos discriminatórios.</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="solutions">
+                <div class="solution-box">
+                    <h5>🎯 Soluções para Capacitismo Estrutural</h5>
+                    <div class="example-item">
+                        <strong>Política Pública:</strong> Implementar desenho universal obrigatório em todas as obras públicas desde o projeto inicial.
+                    </div>
+                    <div class="example-item">
+                        <strong>Fiscalização:</strong> Criar sistemas de monitoramento contínuo da implementação de políticas de acessibilidade.
+                    </div>
+                    <div class="example-item">
+                        <strong>Participação:</strong> Incluir pessoas com deficiência em processos decisórios de políticas públicas.
+                    </div>
+                </div>
+
+                <div class="solution-box">
+                    <h5>🏢 Soluções para Capacitismo Institucional</h5>
+                    <div class="example-item">
+                        <strong>Treinamento:</strong> Capacitação contínua de equipes sobre acessibilidade e direitos das pessoas com deficiência.
+                    </div>
+                    <div class="example-item">
+                        <strong>Revisão de Protocolos:</strong> Auditar e reformular procedimentos internos que possam ser excludentes.
+                    </div>
+                    <div class="example-item">
+                        <strong>Cultura Inclusiva:</strong> Promover representatividade em todos os níveis hierárquicos.
+                    </div>
+                </div>
+
+                <div class="solution-box">
+                    <h5>👤 Ações Individuais</h5>
+                    <div class="example-item">
+                        <strong>Linguagem:</strong> Usar terminologia respeitosa e evitar expressões capacitistas.
+                    </div>
+                    <div class="example-item">
+                        <strong>Questionamento:</strong> Questionar práticas excludentes quando observadas.
+                    </div>
+                    <div class="example-item">
+                        <strong>Educação Contínua:</strong> Buscar conhecimento sobre direitos e necessidades das pessoas com deficiência.
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="assessment">
+                <div class="example-section">
+                    <h4>🎯 Teste Seu Conhecimento</h4>
+                    
+                    <div class="example-item">
+                        <strong>Situação 1:</strong> Uma escola pública exige que pais contratem cuidador particular para criança com deficiência. Isto é:
+                        <br><em>Resposta: Capacitismo institucional e ilegal - a escola deve fornecer apoio necessário.</em>
+                    </div>
+
+                    <div class="example-item">
+                        <strong>Situação 2:</strong> Cidade constrói rampas apenas nas entradas principais de prédios públicos. Isto é:
+                        <br><em>Resposta: Capacitismo estrutural - acessibilidade parcial não é inclusão real.</em>
+                    </div>
+
+                    <div class="example-item">
+                        <strong>Situação 3:</strong> Empresa contrata pessoas com deficiência mas não oferece oportunidades de promoção. Isto é:
+                        <br><em>Resposta: Capacitismo institucional - inclusão superficial para cumprir cotas.</em>
+                    </div>
+                </div>
+
+                <div class="completion-badge">
+                    ✅ Completou a análise interativa do Módulo 3
+                </div>
+            </div>
+        </div>
+
+        <div class="sectors-section">
+            <h2 class="section-title">🎯 Setores de Manifestação Detalhados</h2>
+            
+            <div class="sectors-grid">
+                <div class="sector-card sector-saude" onclick="showSectorDetail(&#39;saude&#39;)">
+                    <div class="sector-header">
+                        <div class="sector-icon">🏥</div>
+                        <div class="sector-info">
+                            <h3>SAÚDE</h3>
+                            <span class="sector-type">Estrutural</span>
+                        </div>
+                    </div>
+                    <div class="sector-description">
+                        Diagnostic overshadowing e barreiras no atendimento médico sistemático.
+                    </div>
+                    <div class="sector-stats">
+                        <div class="stat-item">
+                            <span>Mortalidade evitável:</span>
+                            <span class="stat-value">+25%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Barreiras de comunicação:</span>
+                            <span class="stat-value">70% dos serviços</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sector-card sector-educacao" onclick="showSectorDetail(&#39;educacao&#39;)" style="cursor: pointer;">
+                    <div class="sector-header">
+                        <div class="sector-icon">🎓</div>
+                        <div class="sector-info">
+                            <h3>EDUCAÇÃO</h3>
+                            <span class="sector-type">Institucional</span>
+                        </div>
+                    </div>
+                    <div class="sector-description">
+                        Baixas expectativas e práticas de exclusão disfarçadas de inclusão.
+                    </div>
+                    <div class="sector-stats">
+                        <div class="stat-item">
+                            <span>Inclusão quantitativa:</span>
+                            <span class="stat-value">87% em escolas regulares</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Qualidade da inclusão:</span>
+                            <span class="stat-value">Ainda deficitária</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sector-card sector-trabalho" onclick="showSectorDetail(&#39;trabalho&#39;)" style="cursor: pointer;">
+                    <div class="sector-header">
+                        <div class="sector-icon">💼</div>
+                        <div class="sector-info">
+                            <h3>TRABALHO</h3>
+                            <span class="sector-type">Estrutural</span>
+                        </div>
+                    </div>
+                    <div class="sector-description">
+                        Discriminação que vai além das cotas: subemprego e falta de progressão.
+                    </div>
+                    <div class="sector-stats">
+                        <div class="stat-item">
+                            <span>Taxa de emprego:</span>
+                            <span class="stat-value">28% (PcD) vs 66% (geral)</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Cargos de liderança:</span>
+                            <span class="stat-value">&lt;5% PcD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sector-card sector-urbanismo" onclick="showSectorDetail(&#39;urbanismo&#39;)">
+                    <div class="sector-header">
+                        <div class="sector-icon">🏗️</div>
+                        <div class="sector-info">
+                            <h3>URBANISMO</h3>
+                            <span class="sector-type">Estrutural</span>
+                        </div>
+                    </div>
+                    <div class="sector-description">
+                        Planejamento urbano que ignora princípios de desenho universal.
+                    </div>
+                    <div class="sector-stats">
+                        <div class="stat-item">
+                            <span>Transporte 100% acessível:</span>
+                            <span class="stat-value">11,7% das cidades</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Semáforos sonoros:</span>
+                            <span class="stat-value">18% dos municípios</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sector-card sector-midia" onclick="showSectorDetail(&#39;midia&#39;)">
+                    <div class="sector-header">
+                        <div class="sector-icon">📺</div>
+                        <div class="sector-info">
+                            <h3>MÍDIA</h3>
+                            <span class="sector-type">Cultural</span>
+                        </div>
+                    </div>
+                    <div class="sector-description">
+                        Perpetuação de estereótipos e práticas de inspiration porn.
+                    </div>
+                    <div class="sector-stats">
+                        <div class="stat-item">
+                            <span>Representação autêntica:</span>
+                            <span class="stat-value">&lt;15% das produções</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Acessibilidade de conteúdo:</span>
+                            <span class="stat-value">30% com recursos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sector-card sector-justica" onclick="showSectorDetail(&#39;justica&#39;)">
+                    <div class="sector-header">
+                        <div class="sector-icon">⚖️</div>
+                        <div class="sector-info">
+                            <h3>JUSTIÇA</h3>
+                            <span class="sector-type">Estrutural</span>
+                        </div>
+                    </div>
+                    <div class="sector-description">
+                        Presunção de incapacidade civil e barreiras no acesso à justiça.
+                    </div>
+                    <div class="sector-stats">
+                        <div class="stat-item">
+                            <span>Tribunais acessíveis:</span>
+                            <span class="stat-value">45% parcialmente</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Interdições desnecessárias:</span>
+                            <span class="stat-value">Ainda frequentes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentContentType = '';
+        let visitedSections = new Set();
+
+        function toggleInteractiveContent(type) {
+            const content = document.getElementById('interactiveContent');
+            const isVisible = content.style.display === 'block';
+            
+            if (isVisible && currentContentType === type) {
+                content.style.display = 'none';
+                currentContentType = '';
+            } else {
+                content.style.display = 'block';
+                currentContentType = type;
+                updateContentForType(type);
+                updateProgress();
+            }
+        }
+
+        function updateContentForType(type) {
+            visitedSections.add(type);
+            
+            // Resetar para a aba de exemplos quando mudamos de tipo
+            showTab('examples');
+            
+            // Você pode adicionar lógica específica aqui para personalizar o conteúdo
+            // baseado no tipo (structural vs institutional)
+            if (type === 'structural') {
+                // Foco em exemplos de políticas públicas e sistemas governamentais
+                updateTabContent('examples', getStructuralExamples());
+            } else if (type === 'institutional') {
+                // Foco em práticas organizacionais específicas
+                updateTabContent('examples', getInstitutionalExamples());
+            }
+        }
+
+        function getStructuralExamples() {
+            return `
+                <div class="example-section">
+                    <h4>🏛️ Políticas Públicas Problemáticas</h4>
+                    <div class="example-item">
+                        <strong>Transporte Público:</strong> Sistemas que atendem minimamente à legislação mas não garantem mobilidade real (apenas 11,7% das cidades têm frota 100% acessível).
+                    </div>
+                    <div class="example-item">
+                        <strong>Educação Pública:</strong> Políticas de inclusão que transferem responsabilidade para famílias contratarem apoio privado.
+                    </div>
+                    <div class="example-item">
+                        <strong>Saúde Pública:</strong> Ausência de protocolos específicos para atendimento de pessoas com deficiência nos sistemas de saúde.
+                    </div>
+                </div>
+
+                <div class="example-section">
+                    <h4>📊 Dados Estruturais Críticos</h4>
+                    <div class="example-item">
+                        <strong>Urbanismo:</strong> 82% dos municípios não possuem semáforos sonoros para pessoas cegas.
+                    </div>
+                    <div class="example-item">
+                        <strong>Habitação:</strong> Menos de 3% do déficit habitacional considera necessidades de acessibilidade.
+                    </div>
+                    <div class="example-item">
+                        <strong>Tecnologia:</strong> Sites governamentais com apenas 15% de conformidade com diretrizes de acessibilidade.
+                    </div>
+                </div>
+            `;
+        }
+
+        function getInstitutionalExamples() {
+            return `
+                <div class="example-section">
+                    <h4>🏢 Práticas Organizacionais Excludentes</h4>
+                    <div class="example-item">
+                        <strong>Processos Seletivos:</strong> Empresas que exigem "habilidades físicas" desnecessárias para excluir pessoas com deficiência.
+                    </div>
+                    <div class="example-item">
+                        <strong>Ambiente de Trabalho:</strong> Isolamento de funcionários com deficiência em setores específicos, independente de competência.
+                    </div>
+                    <div class="example-item">
+                        <strong>Desenvolvimento Profissional:</strong> Ausência de pessoas com deficiência em programas de trainee e liderança.
+                    </div>
+                </div>
+
+                <div class="example-section">
+                    <h4>🏥 Protocolos Institucionais Problemáticos</h4>
+                    <div class="example-item">
+                        <strong>Atendimento Médico:</strong> Infantilização sistemática de pacientes adultos com deficiência intelectual.
+                    </div>
+                    <div class="example-item">
+                        <strong>Educação:</strong> Escolas que mantêm classes "especiais" dentro de propostas inclusivas.
+                    </div>
+                    <div class="example-item">
+                        <strong>Serviços Bancários:</strong> Presunção de incapacidade financeira baseada apenas na deficiência.
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateTabContent(tabId, content) {
+            // Esta função poderia ser expandida para personalizar o conteúdo das abas
+            // baseado no tipo de capacitismo selecionado
+        }
+
+        function showTab(tabName) {
+            // Remover classe active de todas as abas
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Adicionar classe active à aba selecionada
+            document.querySelector(`[onclick="showTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            visitedSections.add(tabName);
+            updateProgress();
+        }
+
+        function showSectorDetail(sector) {
+            // Implementar modal ou seção expandida para cada setor
+            const sectorData = getSectorData(sector);
+            
+            // Por simplicidade, mostraremos um alert, mas isso poderia ser um modal completo
+            alert(`Setor: ${sectorData.name}\n\nProblemas principais:\n${sectorData.problems.join('\n')}\n\nImpacto: ${sectorData.impact}`);
+            
+            visitedSections.add(sector);
+            updateProgress();
+        }
+
+        function getSectorData(sector) {
+            const data = {
+                'saude': {
+                    name: 'Saúde',
+                    problems: [
+                        'Diagnostic overshadowing - todos os sintomas atribuídos à deficiência',
+                        'Falta de intérpretes de Libras em consultas',
+                        'Infantilização de pacientes adultos',
+                        'Equipamentos médicos não adaptados'
+                    ],
+                    impact: 'Aumento de 25% na mortalidade evitável entre pessoas com deficiência'
+                },
+                'educacao': {
+                    name: 'Educação',
+                    problems: [
+                        'Recusa velada de matrículas através de desencorajamento',
+                        'Baixas expectativas automáticas',
+                        'Falta de materiais em formatos acessíveis',
+                        'Segregação dentro de escolas "inclusivas"'
+                    ],
+                    impact: 'Limitação do potencial educacional e perpetuação de desigualdades'
+                },
+                'trabalho': {
+                    name: 'Trabalho',
+                    problems: [
+                        'Cumprimento apenas numérico de cotas',
+                        'Subemprego independente de qualificação',
+                        'Ausência em cargos de liderança',
+                        'Ambiente organizacional excludente'
+                    ],
+                    impact: 'Taxa de emprego de apenas 28% vs 66% da população geral'
+                },
+                'urbanismo': {
+                    name: 'Urbanismo',
+                    problems: [
+                        'Calçadas com obstáculos e má conservação',
+                        'Transporte público parcialmente acessível',
+                        'Ausência de sinalização tátil e sonora',
+                        'Prédios públicos com acessibilidade apenas formal'
+                    ],
+                    impact: 'Restrição severa da mobilidade urbana e participação social'
+                },
+                'midia': {
+                    name: 'Mídia',
+                    problems: [
+                        'Inspiration porn - exploração emocional da deficiência',
+                        'Representação estereotipada e limitada',
+                        'Falta de acessibilidade em conteúdos',
+                        'Invisibilidade ou super-exposição'
+                    ],
+                    impact: 'Perpetuação de preconceitos e formação de estereótipos sociais'
+                },
+                'justica': {
+                    name: 'Justiça',
+                    problems: [
+                        'Presunção automática de incapacidade civil',
+                        'Tribunais fisicamente inacessíveis',
+                        'Falta de intérpretes em processos',
+                        'Interdições desnecessárias ainda frequentes'
+                    ],
+                    impact: 'Negação do acesso efetivo à justiça e violação de direitos fundamentais'
+                }
+            };
+            
+            return data[sector] || { name: 'Setor não encontrado', problems: [], impact: '' };
+        }
+
+        function updateProgress() {
+            const totalSections = 8; // 2 conceitos principais + 6 setores
+            const progressPercentage = (visitedSections.size / totalSections) * 100;
+            document.getElementById('progressBar').style.width = progressPercentage + '%';
+        }
+
+        // Função para exportar progresso (pode ser útil para LMS)
+        function exportProgress() {
+            return {
+                visitedSections: Array.from(visitedSections),
+                completionPercentage: (visitedSections.size / 8) * 100,
+                timestamp: new Date().toISOString()
+            };
+        }
+
+        // Função para carregar progresso salvo
+        function loadProgress(savedProgress) {
+            if (savedProgress && savedProgress.visitedSections) {
+                visitedSections = new Set(savedProgress.visitedSections);
+                updateProgress();
+            }
+        }
+
+        // Simular carregamento de progresso salvo (se houver)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Aqui você poderia carregar progresso salvo do localStorage ou de um LMS
+            // loadProgress(JSON.parse(localStorage.getItem('capacitismoProgress')));
+            
+            // Adicionar tooltips aos elementos interativos
+            addTooltips();
+        });
+
+        function addTooltips() {
+            const sectors = document.querySelectorAll('.sector-card');
+            sectors.forEach(sector => {
+                sector.addEventListener('mouseenter', function() {
+                    // Adicionar informação adicional no hover
+                    this.style.cursor = 'pointer';
+                });
+            });
+        }
+
+        // Função para salvar progresso (mantido em memória durante a sessão)
+        function saveProgress() {
+            // Progresso mantido em memória; não utiliza armazenamento local
+        }
+
+        // Salvar progresso a cada interação
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('explore-btn') || 
+                e.target.classList.contains('tab-btn') || 
+                e.target.classList.contains('sector-card')) {
+                setTimeout(saveProgress, 100); // Pequeno delay para garantir que a ação foi processada
+            }
+        });
+    </script>
+
+
+                        </body></html>

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toolkit do Aliado: Frases e Ações Inclusivas</title>
+<style>
+:root {
+  --azul-esc: #1E3A5F;
+  --azul: #2563EB;
+  --azul-cl: #DBEAFE;
+  --verde: #166534;
+  --verde-cl: #DCFCE7;
+  --cinza-esc: #374151;
+  --cinza: #6B7280;
+  --cinza-cl: #F9FAFB;
+  --laranja: #92400E;
+  --laranja-cl: #FEF3C7;
+  --verm: #991B1B;
+  --verm-cl: #FEE2E2;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#EEF2F7;color:var(--cinza-esc);min-height:100vh;}
+
+/* HEADER */
+.header{background:var(--azul-esc);color:white;padding:24px 28px 20px;}
+.header-badge{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#93C5FD;margin-bottom:6px;}
+.header h1{font-size:22px;font-weight:700;margin-bottom:4px;}
+.header p{font-size:13px;color:#BFDBFE;line-height:1.5;}
+.header-meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+.meta-tag{background:rgba(255,255,255,0.12);padding:4px 10px;border-radius:20px;font-size:11px;color:#E0EAFF;}
+
+/* PROGRESS */
+.prog-bar{background:rgba(255,255,255,0.1);height:4px;}
+.prog-fill{background:#60A5FA;height:4px;width:0%;transition:width .5s;}
+
+/* TABS */
+.tabs{background:white;border-bottom:2px solid #E5E7EB;display:flex;overflow-x:auto;padding:0 12px;}
+.tab-btn{padding:13px 18px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--cinza);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .2s;}
+.tab-btn:hover{color:var(--azul);}
+.tab-btn.active{color:var(--azul);border-bottom-color:var(--azul);}
+
+/* LAYOUT */
+.content{max-width:860px;margin:0 auto;padding:24px 16px 60px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* INTRO BLOCK */
+.intro{background:white;border-radius:12px;padding:18px 22px;margin-bottom:22px;border-left:4px solid var(--azul);}
+.intro h2{font-size:17px;color:var(--azul-esc);margin-bottom:8px;}
+.intro p{font-size:13px;line-height:1.6;}
+.fonte-tag{display:inline-block;font-size:11px;background:var(--cinza-cl);color:var(--cinza);padding:2px 8px;border-radius:4px;margin-top:8px;}
+
+/* FLIP CARDS */
+.frases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.flip-card{height:156px;perspective:1000px;cursor:pointer;}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flip-card.virado .flip-inner{transform:rotateY(180deg);}
+.flip-frente,.flip-verso{position:absolute;width:100%;height:100%;border-radius:12px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;}
+.flip-frente{background:var(--verm-cl);border:1px solid #FECACA;}
+.flip-verso{background:var(--verde-cl);border:1px solid #BBF7D0;transform:rotateY(180deg);}
+.flip-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+.flip-frente .flip-label{color:var(--verm);}
+.flip-verso .flip-label{color:var(--verde);}
+.flip-expr{font-size:16px;font-weight:700;color:var(--cinza-esc);margin:6px 0;font-style:italic;}
+.flip-expl{font-size:12px;color:var(--cinza);line-height:1.4;}
+.flip-hint{font-size:10px;color:var(--cinza);text-align:right;}
+.flip-alt{font-size:15px;font-weight:700;color:var(--verde);margin:6px 0;}
+
+/* SITUAÇÕES */
+.sit-card{background:white;border-radius:12px;margin-bottom:16px;border:1px solid #E5E7EB;overflow:hidden;}
+.sit-header{padding:14px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;}
+.sit-icon{width:46px;height:46px;border-radius:50%;background:var(--azul-cl);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;}
+.sit-titulo{font-size:15px;font-weight:600;color:var(--azul-esc);}
+.sit-ctx{font-size:12px;color:var(--cinza);margin-top:2px;}
+.sit-arrow{margin-left:auto;color:var(--cinza);font-size:16px;transition:transform .3s;flex-shrink:0;}
+.sit-card.aberto .sit-arrow{transform:rotate(180deg);}
+.sit-body{display:none;padding:0 18px 18px;border-top:1px solid #F3F4F6;}
+.sit-card.aberto .sit-body{display:block;}
+.sit-ilu{width:100%;max-width:300px;margin:14px auto;display:block;border-radius:8px;}
+.sit-prob{background:var(--verm-cl);border-left:3px solid #F87171;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px;line-height:1.6;}
+.sit-prob strong{color:var(--verm);display:block;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+.sit-script{background:var(--verde-cl);border-left:3px solid #4ADE80;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px;line-height:1.6;}
+.sit-script strong{color:var(--verde);display:block;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+.fala{background:white;border-radius:6px;padding:7px 11px;margin:6px 0;font-style:italic;font-size:13px;border:1px solid #BBF7D0;color:var(--cinza-esc);}
+.nivel{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:20px;margin-top:6px;}
+.nivel.ini{background:#DCFCE7;color:#166534;}
+.nivel.med{background:#FEF3C7;color:#92400E;}
+.nivel.ava{background:#FEE2E2;color:#991B1B;}
+
+/* PASSOS */
+.passo{background:white;border-radius:12px;padding:18px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;border:1px solid #E5E7EB;}
+.passo-num{width:38px;height:38px;border-radius:50%;background:var(--azul);color:white;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.passo-titulo{font-size:15px;font-weight:600;color:var(--azul-esc);margin-bottom:6px;}
+.passo-txt{font-size:13px;line-height:1.6;}
+.passo-dica{background:var(--azul-cl);border-radius:6px;padding:7px 11px;margin-top:8px;font-size:12px;color:var(--azul-esc);}
+
+/* PRINCÍPIOS */
+.princ-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px;}
+.princ{background:white;border-radius:10px;padding:14px;border:1px solid #E5E7EB;}
+.princ-ico{font-size:22px;margin-bottom:7px;}
+.princ-tit{font-size:13px;font-weight:600;color:var(--azul-esc);margin-bottom:5px;}
+.princ-txt{font-size:12px;color:var(--cinza-esc);line-height:1.5;}
+
+/* SOS */
+.sos-bloco{background:white;border-radius:12px;padding:18px;margin-bottom:14px;border:1px solid #E5E7EB;}
+.sos-bloco h3{font-size:14px;font-weight:600;color:var(--azul-esc);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.tb{width:100%;border-collapse:collapse;}
+.tb th{background:var(--azul-esc);color:white;padding:9px 12px;text-align:left;font-size:12px;}
+.tb td{padding:9px 12px;font-size:12px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5;}
+.tb tr:last-child td{border-bottom:none;}
+.c-evite{color:var(--verm);font-weight:500;}
+.c-use{color:var(--verde);font-weight:500;}
+.c-why{color:var(--cinza);}
+
+/* FONTES */
+.fontes{background:var(--cinza-cl);border-radius:10px;padding:14px 16px;margin-top:28px;font-size:11px;color:var(--cinza);line-height:1.8;}
+.fontes strong{color:var(--cinza-esc);}
+
+/* PRINT */
+@media print{
+  .tabs,.prog-bar,.header-meta{display:none;}
+  .tab-panel{display:block!important;}
+  body{background:white;}
+  .flip-card.virado .flip-inner{transform:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">Módulo 4 · Escola da Inclusão / SEDPcD</div>
+  <h1>🤝 Toolkit do Aliado: Frases e Ações Inclusivas</h1>
+  <p>Frases fundamentadas, situações documentadas e estratégias práticas para o dia a dia anticapacitista.</p>
+  <div class="header-meta">
+    <span class="meta-tag">📚 Capacitismo: Construindo uma Sociedade Mais Inclusiva</span>
+    <span class="meta-tag">Material Interativo</span>
+  </div>
+</div>
+<div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="trocarTab('frases',this)">💬 Banco de Frases</button>
+  <button class="tab-btn" onclick="trocarTab('situacoes',this)">🔍 Situações Cotidianas</button>
+  <button class="tab-btn" onclick="trocarTab('intervir',this)">🧭 Como Intervir</button>
+  <button class="tab-btn" onclick="trocarTab('sos',this)">⚡ SOS Comunicação</button>
+</div>
+
+<div class="content">
+
+<!-- ═══════════ TAB 1: BANCO DE FRASES ═══════════ -->
+<div class="tab-panel active" id="tab-frases">
+  <div class="intro">
+    <h2>Banco de Frases: do vocabulário capacitista ao vocabulário inclusivo</h2>
+    <p>Muitas expressões do cotidiano têm raízes capacitistas: usam deficiências como sinônimo de erro, fraqueza ou incompetência. Isso acontece mesmo quando quem fala não tem intenção de ofender. Clique em cada cartão para ver a alternativa recomendada e entender o porquê da mudança.</p>
+    <span class="fonte-tag">Fontes: Manual de Comunicação do Senado Federal · Agência Brasil EBC · Lei Brasileira de Inclusão (2015) · UNESP</span>
+  </div>
+
+  <div class="frases-grid">
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0" aria-label="Cartão: Você está surdo?">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Você está surdo?"</div>
+          <div class="flip-expl">Usa a surdez como crítica, não como condição legítima de uma pessoa.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Você entendeu?"</div>
+          <div class="flip-expl">Expressa a mesma ideia sem associar deficiência a falha ou distração.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Que mancada!"</div>
+          <div class="flip-expl">Associa mancar, dificuldade de locomoção, a erro ou deslize moral.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Que vacilo!" / "Que descuido!"</div>
+          <div class="flip-expl">Descreve o comportamento sem referenciar mobilidade reduzida como metáfora negativa.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Dar uma de João sem braço"</div>
+          <div class="flip-expl">Usa a ausência de membros como metáfora para esquivar-se de uma responsabilidade.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Se fazer de desentendido"</div>
+          <div class="flip-expl">Descreve o comportamento sem recorrer ao corpo de pessoas com deficiência como comparação.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Retardado" / "Idiota"</div>
+          <div class="flip-expl">Termos que originalmente descreviam condições cognitivas foram convertidos em insultos.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Absurdo" / "Sem sentido" / "Irresponsável"</div>
+          <div class="flip-expl">Descrevem o que você quer dizer sem usar deficiência como ofensa.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Portador de deficiência"</div>
+          <div class="flip-expl">Sugere que a deficiência é algo que se carrega e se pode deixar em outro lugar.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Pessoa com deficiência"</div>
+          <div class="flip-expl">Adotado pela ONU e pela LBI. Coloca a pessoa em primeiro lugar, a condição em segundo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Pessoa normal"</div>
+          <div class="flip-expl">Implica que a pessoa com deficiência é "anormal", reforçando a ideia de desvio.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Pessoa sem deficiência"</div>
+          <div class="flip-expl">Recomendado pelo Manual do Senado Federal. Não existe "normal": existe a presença ou ausência de uma deficiência.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Surdo-mudo"</div>
+          <div class="flip-expl">Impreciso: a maioria das pessoas surdas se comunica por Libras ou outras formas, não é muda.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Pessoa surda"</div>
+          <div class="flip-expl">Quando necessário especificar a comunicação, acrescente "usuária de Libras".</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Preso a uma cadeira de rodas"</div>
+          <div class="flip-expl">Sugere que a cadeira é uma prisão, não uma ferramenta de mobilidade e autonomia.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Usuária/o de cadeira de rodas"</div>
+          <div class="flip-expl">Descreve a realidade sem conotação negativa. A cadeira é um recurso, não uma limitação.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Deficiente mental"</div>
+          <div class="flip-expl">Termo rejeitado pela OMS e pela LBI desde 2015 por ser ambíguo e estigmatizante.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Pessoa com deficiência intelectual"</div>
+          <div class="flip-expl">Adotado pela Lei Brasileira de Inclusão e pelos organismos internacionais de saúde.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Apesar da deficiência, conseguiu..."</div>
+          <div class="flip-expl">Revela expectativa baixa: sugere que a deficiência deveria ter impedido a conquista.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">Apenas descreva a conquista</div>
+          <div class="flip-expl">"Ela se formou em Medicina." A deficiência não precisa ser citada como obstáculo vencido.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Pessoa especial" / "Anjo"</div>
+          <div class="flip-expl">Infantiliza e romantiza, negando a complexidade humana da pessoa.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Pessoa com deficiência intelectual"</div>
+          <div class="flip-expl">Trate a pessoa como adulta com direitos, necessidades e desejos próprios.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('virado')" role="button" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-frente">
+          <span class="flip-label">Evite dizer</span>
+          <div class="flip-expr">"Fingir demência"</div>
+          <div class="flip-expl">Usa a demência, condição neurológica real, como sinônimo de comportamento desonesto.</div>
+          <span class="flip-hint">Clique para ver a alternativa →</span>
+        </div>
+        <div class="flip-verso">
+          <span class="flip-label">Use no lugar</span>
+          <div class="flip-alt">"Fazer de conta que não ouviu"</div>
+          <div class="flip-expl">Descreve o mesmo comportamento sem usar condições de saúde como metáforas negativas.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:20px;padding:12px 16px;background:var(--laranja-cl);border-radius:10px;font-size:13px;color:var(--laranja);line-height:1.6;">
+    <strong>Dica prática:</strong> Quando perceber que usou uma expressão capacitista, não é preciso fazer drama. Reconheça, corrija e siga em frente. O aprendizado é contínuo e coletivo.
+  </div>
+</div>
+
+<!-- ═══════════ TAB 2: SITUAÇÕES COTIDIANAS ═══════════ -->
+<div class="tab-panel" id="tab-situacoes">
+  <div class="intro">
+    <h2>Situações Cotidianas: como identificar e intervir</h2>
+    <p>Cada situação abaixo é documentada em pesquisas, guias oficiais e materiais educativos sobre capacitismo. Clique em cada card para ver o que acontece, por que é problemático e o que você pode dizer ou fazer.</p>
+    <span class="fonte-tag">Fontes: Ministério da Saúde · Cartilha TJSP/Fiocruz · UNESP · TED/Stella Young · Guia Capacitista em Desconstrução/ME</span>
+  </div>
+
+  <!-- Situação 1 -->
+  <div class="sit-card" id="s1">
+    <div class="sit-header" onclick="abrirSit('s1')">
+      <div class="sit-icon">🏥</div>
+      <div>
+        <div class="sit-titulo">O profissional fala com o acompanhante, não com a pessoa</div>
+        <div class="sit-ctx">Saúde · Atendimento · Serviços públicos e privados</div>
+      </div>
+      <span class="sit-arrow">▼</span>
+    </div>
+    <div class="sit-body">
+      <svg class="sit-ilu" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profissional de saúde dirige o olhar e a fala ao acompanhante, ignorando a paciente em cadeira de rodas no centro">
+        <rect width="300" height="140" fill="#F8FAFC" rx="8"/>
+        <!-- PROFISSIONAL esq -->
+        <circle cx="52" cy="46" r="16" fill="#1E3A5F"/>
+        <rect x="40" y="64" width="24" height="30" rx="5" fill="#1E3A5F"/>
+        <rect x="40" y="66" width="24" height="28" rx="4" fill="white" opacity=".25"/>
+        <text x="52" y="108" text-anchor="middle" font-size="9" fill="#6B7280">Profissional</text>
+        <!-- PACIENTE cadeira centro -->
+        <circle cx="150" cy="42" r="15" fill="#374151"/>
+        <rect x="140" y="58" width="20" height="22" rx="4" fill="#374151"/>
+        <ellipse cx="135" cy="92" rx="9" ry="9" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <ellipse cx="165" cy="92" rx="9" ry="9" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="138" y1="83" x2="172" y2="83" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="136" y1="83" x2="136" y2="92" stroke="#2563EB" stroke-width="2"/>
+        <text x="150" y="115" text-anchor="middle" font-size="9" fill="#6B7280">Paciente</text>
+        <!-- ACOMPANHANTE dir -->
+        <circle cx="254" cy="46" r="16" fill="#374151"/>
+        <rect x="242" y="64" width="24" height="30" rx="5" fill="#374151"/>
+        <text x="254" y="108" text-anchor="middle" font-size="9" fill="#6B7280">Acompanhante</text>
+        <!-- SETA profissional -> acompanhante (passando por cima da paciente) -->
+        <path d="M74 46 Q150 18 230 46" stroke="#EF4444" stroke-width="2" fill="none" stroke-dasharray="5,3" marker-end="url(#ar1)"/>
+        <!-- Balão fala -->
+        <rect x="178" y="22" width="76" height="20" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+        <text x="216" y="35" text-anchor="middle" font-size="9" fill="#991B1B" font-weight="bold">"Como ela está?"</text>
+        <!-- X sobre a paciente sendo ignorada -->
+        <circle cx="150" cy="26" r="11" fill="none" stroke="#EF4444" stroke-width="2"/>
+        <line x1="144" y1="20" x2="156" y2="32" stroke="#EF4444" stroke-width="2"/>
+        <line x1="156" y1="20" x2="144" y2="32" stroke="#EF4444" stroke-width="2"/>
+        <defs>
+          <marker id="ar1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#EF4444"/>
+          </marker>
+        </defs>
+      </svg>
+      <div class="sit-prob">
+        <strong>Por que é capacitismo</strong>
+        Presumir que a pessoa com deficiência não pode responder por si mesma retira sua autonomia e a infantiliza. Esse comportamento está documentado em consultas médicas, atendimentos bancários, lojas e serviços públicos. A Cartilha Combata o Capacitismo (TJSP/Fiocruz) descreve esse padrão como uma das manifestações mais comuns de capacitismo atitudinal em serviços de saúde.
+      </div>
+      <div class="sit-script">
+        <strong>Como intervir</strong>
+        Se você é o acompanhante:
+        <div class="fala">"Você pode falar diretamente com [nome]? Ela/ele é quem melhor sabe o que está sentindo."</div>
+        Se você é o profissional e quer agir corretamente, dirija-se à pessoa com deficiência pelo nome. Só envolva o acompanhante se a própria pessoa pedir.
+      </div>
+      <span class="nivel ini">● Iniciante</span>
+    </div>
+  </div>
+
+  <!-- Situação 2 -->
+  <div class="sit-card" id="s2">
+    <div class="sit-header" onclick="abrirSit('s2')">
+      <div class="sit-icon">🦯</div>
+      <div>
+        <div class="sit-titulo">Ajuda não solicitada</div>
+        <div class="sit-ctx">Espaço público · Transporte · Cotidiano</div>
+      </div>
+      <span class="sit-arrow">▼</span>
+    </div>
+    <div class="sit-body">
+      <svg class="sit-ilu" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pessoa caminha autonomamente com bengala branca; outra pessoa avança para pegar seu braço sem perguntar">
+        <rect width="300" height="140" fill="#F8FAFC" rx="8"/>
+        <!-- Calçada -->
+        <rect x="0" y="118" width="300" height="22" fill="#E5E7EB" rx="0"/>
+        <!-- PESSOA com bengala (caminhando) -->
+        <circle cx="120" cy="46" r="16" fill="#374151"/>
+        <rect x="108" y="64" width="22" height="30" rx="5" fill="#374151"/>
+        <line x1="108" y1="84" x2="92" y2="118" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="92" cy="120" rx="4" ry="3" fill="#D1D5DB"/>
+        <line x1="108" y1="74" x2="95" y2="82" stroke="#374151" stroke-width="5" stroke-linecap="round"/>
+        <line x1="130" y1="74" x2="142" y2="82" stroke="#374151" stroke-width="5" stroke-linecap="round"/>
+        <text x="120" y="136" text-anchor="middle" font-size="8" fill="#6B7280">Caminha com autonomia</text>
+        <!-- Exclamação -->
+        <circle cx="96" cy="30" r="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="96" y="35" text-anchor="middle" font-size="14" fill="#92400E" font-weight="bold">!</text>
+        <!-- PESSOA "ajudando" -->
+        <circle cx="210" cy="46" r="16" fill="#1E3A5F"/>
+        <rect x="198" y="64" width="22" height="30" rx="5" fill="#1E3A5F"/>
+        <path d="M198 74 Q170 76 148 82" stroke="#1E3A5F" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <circle cx="146" cy="84" r="6" fill="#1E3A5F"/>
+        <text x="210" y="136" text-anchor="middle" font-size="8" fill="#6B7280">Agarra sem perguntar</text>
+        <!-- X -->
+        <circle cx="174" cy="74" r="11" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+        <line x1="168" y1="68" x2="180" y2="80" stroke="#EF4444" stroke-width="2"/>
+        <line x1="180" y1="68" x2="168" y2="80" stroke="#EF4444" stroke-width="2"/>
+        <!-- Seta verde: perguntar primeiro -->
+        <path d="M210 64 Q220 50 240 44" stroke="#4ADE80" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#ar2)"/>
+        <rect x="240" y="30" width="52" height="20" rx="5" fill="#DCFCE7" stroke="#4ADE80" stroke-width="1.5"/>
+        <text x="266" y="43" text-anchor="middle" font-size="8" fill="#166534" font-weight="bold">Perguntar 1º</text>
+        <defs>
+          <marker id="ar2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#4ADE80"/>
+          </marker>
+        </defs>
+      </svg>
+      <div class="sit-prob">
+        <strong>Por que é capacitismo</strong>
+        Presumir que a pessoa precisa de ajuda numa tarefa que ela já executa com autonomia é capacitismo benevolente. Conforme descrito na Videoaula 1 deste módulo e documentado na Cartilha Combata o Capacitismo (TJSP/Fiocruz), esse comportamento retira a autonomia da pessoa e pode até colocá-la em risco: agarrar o braço de uma pessoa cega pode desorientá-la em um percurso que ela já havia planejado.
+      </div>
+      <div class="sit-script">
+        <strong>Como agir corretamente</strong>
+        Se você perceber que a pessoa pode precisar de apoio:
+        <div class="fala">"Olá! Posso te ajudar com alguma coisa?"</div>
+        Aguarde a resposta. Se a pessoa disser que não precisa, respeite isso. Se disser que sim, pergunte:
+        <div class="fala">"Como você prefere que eu faça isso?"</div>
+      </div>
+      <span class="nivel ini">● Iniciante</span>
+    </div>
+  </div>
+
+  <!-- Situação 3 -->
+  <div class="sit-card" id="s3">
+    <div class="sit-header" onclick="abrirSit('s3')">
+      <div class="sit-icon">💬</div>
+      <div>
+        <div class="sit-titulo">Expressão capacitista no meio da conversa</div>
+        <div class="sit-ctx">Cotidiano · Trabalho · Família · Escola</div>
+      </div>
+      <span class="sit-arrow">▼</span>
+    </div>
+    <div class="sit-body">
+      <svg class="sit-ilu" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Balão de fala com expressão problemática em vermelho e balão com alternativa inclusiva em verde">
+        <rect width="300" height="140" fill="#F8FAFC" rx="8"/>
+        <!-- Pessoa -->
+        <circle cx="54" cy="70" r="18" fill="#374151"/>
+        <rect x="42" y="90" width="24" height="32" rx="5" fill="#374151"/>
+        <!-- Balão problemático -->
+        <rect x="84" y="28" width="150" height="44" rx="10" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+        <polygon points="84,52 72,65 90,62" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+        <text x="159" y="48" text-anchor="middle" font-size="14" fill="#991B1B" font-weight="bold">"Que mancada!"</text>
+        <text x="159" y="63" text-anchor="middle" font-size="10" fill="#EF4444">✕  associa locomoção a erro</text>
+        <!-- Seta -->
+        <text x="162" y="86" text-anchor="middle" font-size="18" fill="#6B7280">↓</text>
+        <!-- Balão alternativo -->
+        <rect x="84" y="94" width="150" height="36" rx="10" fill="#DCFCE7" stroke="#4ADE80" stroke-width="2"/>
+        <text x="159" y="113" text-anchor="middle" font-size="13" fill="#166534" font-weight="bold">"Que vacilo!"</text>
+        <text x="159" y="124" text-anchor="middle" font-size="10" fill="#166534">✓  descreve sem usar deficiência</text>
+      </svg>
+      <div class="sit-prob">
+        <strong>Por que é capacitismo</strong>
+        Expressões como "que mancada", "está surdo?", "retardado", "fingir demência" ou "João sem braço" usam deficiências físicas ou cognitivas como metáforas para erro, fraqueza ou desonestidade. Conforme reportagem da Agência Brasil (2021) e o Manual de Comunicação do Senado Federal, essas expressões reforçam a associação entre deficiência e incapacidade, mesmo quando quem fala não tem intenção de ofender.
+      </div>
+      <div class="sit-script">
+        <strong>Como intervir com leveza</strong>
+        Quando alguém usa uma expressão capacitista:
+        <div class="fala">"Já parou para pensar que essa expressão usa deficiência como sinônimo de erro? Uma alternativa seria '[versão inclusiva]'."</div>
+        Quando você mesmo/a percebe que acabou de usar:
+        <div class="fala">"Me peguei usando aquela expressão. O que eu quis dizer foi '[versão inclusiva]'."</div>
+      </div>
+      <span class="nivel ini">● Iniciante</span>
+    </div>
+  </div>
+
+  <!-- Situação 4 -->
+  <div class="sit-card" id="s4">
+    <div class="sit-header" onclick="abrirSit('s4')">
+      <div class="sit-icon">🏆</div>
+      <div>
+        <div class="sit-titulo">O elogio condescendente: "Que inspiração você é!"</div>
+        <div class="sit-ctx">Cotidiano · Redes sociais · Trabalho</div>
+      </div>
+      <span class="sit-arrow">▼</span>
+    </div>
+    <div class="sit-body">
+      <svg class="sit-ilu" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pessoa com deficiência num pedestal, com expressão de desconforto, rodeada de admiradores. Linha pontilhada vermelha indica expectativa baixa">
+        <rect width="300" height="140" fill="#F8FAFC" rx="8"/>
+        <!-- Pedestal -->
+        <rect x="120" y="82" width="60" height="36" rx="4" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1"/>
+        <rect x="112" y="98" width="76" height="8" rx="2" fill="#D1D5DB"/>
+        <!-- Pessoa no pedestal -->
+        <circle cx="150" cy="60" r="16" fill="#374151"/>
+        <rect x="140" y="78" width="20" height="8" rx="3" fill="#374151"/>
+        <!-- Expressão neutra/desconforto (linha reta) -->
+        <line x1="145" y1="63" x2="155" y2="63" stroke="white" stroke-width="1.5"/>
+        <!-- Interrogação -->
+        <text x="168" y="52" font-size="16" fill="#F59E0B" font-weight="bold">?</text>
+        <!-- Admiradores -->
+        <circle cx="44" cy="108" r="13" fill="#1E3A5F"/>
+        <rect x="35" y="122" width="18" height="18" rx="4" fill="#1E3A5F"/>
+        <text x="62" y="102" font-size="16" fill="#EF4444">♥</text>
+        <circle cx="258" cy="108" r="13" fill="#1E3A5F"/>
+        <rect x="249" y="122" width="18" height="18" rx="4" fill="#1E3A5F"/>
+        <text x="234" y="102" font-size="16" fill="#EF4444">♥</text>
+        <!-- Balão de fala -->
+        <rect x="50" y="64" width="194" height="24" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+        <polygon points="80,88 72,100 90,96" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+        <text x="147" y="80" text-anchor="middle" font-size="11" fill="#92400E" font-weight="bold">"Que inspiração você é!"</text>
+        <!-- Linha vermelha: régua de expectativa baixa -->
+        <line x1="28" y1="130" x2="272" y2="130" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="30" y="140" font-size="8" fill="#EF4444">← expectativa baixa</text>
+      </svg>
+      <div class="sit-prob">
+        <strong>Por que é capacitismo</strong>
+        Elogiar uma pessoa com deficiência por realizar atividades que consideraríamos cotidianas para qualquer outra pessoa revela que nossa expectativa sobre ela era baixa. A ativista Stella Young chamou esse fenômeno de "pornografia da inspiração": o uso de corpos com deficiência para motivar pessoas sem deficiência, reduzindo uma pessoa complexa a um símbolo motivacional. (Fonte: TED Talk de Stella Young, 2014, disponível com legendas em português.)
+      </div>
+      <div class="sit-script">
+        <strong>Como reconhecer sem condescender</strong>
+        Em vez de elogiar a "superação da deficiência", reconheça a conquista específica:
+        <div class="fala">"Parabéns pelo trabalho que você entregou nesse projeto."</div>
+        <div class="fala">"Que conquista importante!"</div>
+        Se quiser comentar quando outra pessoa faz esse elogio:
+        <div class="fala">"Você sabe que elogiar alguém por simplesmente existir e trabalhar pode indicar que nossa expectativa sobre ela estava bem baixa, né?"</div>
+      </div>
+      <span class="nivel med">● Intermediário</span>
+    </div>
+  </div>
+
+  <!-- Situação 5 -->
+  <div class="sit-card" id="s5">
+    <div class="sit-header" onclick="abrirSit('s5')">
+      <div class="sit-icon">📱</div>
+      <div>
+        <div class="sit-titulo">Compartilhar post de "superação" nas redes sociais</div>
+        <div class="sit-ctx">Redes sociais · Ambiente digital</div>
+      </div>
+      <span class="sit-arrow">▼</span>
+    </div>
+    <div class="sit-body">
+      <svg class="sit-ilu" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de celular com post de inspiração. Balão de reflexão pergunta: eu faria esse post se a pessoa não tivesse deficiência?">
+        <rect width="300" height="140" fill="#F8FAFC" rx="8"/>
+        <!-- Celular -->
+        <rect x="96" y="10" width="108" height="124" rx="12" fill="#1E3A5F"/>
+        <rect x="102" y="20" width="96" height="104" rx="8" fill="white"/>
+        <!-- Foto placeholder -->
+        <rect x="106" y="24" width="88" height="44" rx="4" fill="#DBEAFE"/>
+        <circle cx="150" cy="40" r="13" fill="#2563EB" opacity=".5"/>
+        <text x="150" y="45" text-anchor="middle" font-size="16" fill="white">🧑</text>
+        <!-- Texto do post -->
+        <rect x="106" y="73" width="88" height="14" rx="3" fill="#FEE2E2"/>
+        <text x="150" y="83" text-anchor="middle" font-size="9" fill="#991B1B" font-weight="bold">QUE INSPIRAÇÃO! 😍</text>
+        <!-- Botões -->
+        <rect x="106" y="93" width="38" height="16" rx="4" fill="#FEE2E2"/>
+        <text x="125" y="104" text-anchor="middle" font-size="8" fill="#EF4444">♥ 2.4k</text>
+        <rect x="150" y="93" width="44" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="172" y="104" text-anchor="middle" font-size="8" fill="#92400E">↗ Compartilhar</text>
+        <!-- Dedo apontando -->
+        <text x="234" y="110" font-size="26">👆</text>
+        <!-- Balão de reflexão -->
+        <rect x="4" y="28" width="84" height="58" rx="8" fill="#DCFCE7" stroke="#4ADE80" stroke-width="1.5"/>
+        <polygon points="88,54 96,60 84,66" fill="#DCFCE7" stroke="#4ADE80" stroke-width="1"/>
+        <text x="46" y="46" text-anchor="middle" font-size="8" fill="#166534" font-weight="bold">Antes de</text>
+        <text x="46" y="57" text-anchor="middle" font-size="8" fill="#166534" font-weight="bold">compartilhar:</text>
+        <text x="46" y="70" text-anchor="middle" font-size="8" fill="#374151">Eu faria esse post</text>
+        <text x="46" y="80" text-anchor="middle" font-size="8" fill="#374151">sem a deficiência?</text>
+      </svg>
+      <div class="sit-prob">
+        <strong>Por que é capacitismo</strong>
+        Publicar ou compartilhar fotos e vídeos de pessoas com deficiência fazendo atividades cotidianas com legendas como "inspiração", "guerreiro" ou "que força" é o que Stella Young chamou de "pornografia da inspiração": o uso de corpos com deficiência para motivar pessoas sem deficiência. O problema não é celebrar conquistas reais, mas tratar atividades comuns como extraordinárias só porque a pessoa tem deficiência.
+      </div>
+      <div class="sit-script">
+        <strong>Antes de compartilhar, pergunte-se</strong>
+        <div class="fala">"Eu compartilharia esse post se a pessoa não tivesse deficiência?"</div>
+        Se a resposta for não, a deficiência está sendo usada como espetáculo. Considere não compartilhar.
+        Quando alguém te enviar esse tipo de conteúdo:
+        <div class="fala">"Fico pensando se esse elogio não revela uma expectativa bem baixa sobre essa pessoa. O que você acha?"</div>
+      </div>
+      <span class="nivel med">● Intermediário</span>
+    </div>
+  </div>
+
+  <!-- Situação 6 -->
+  <div class="sit-card" id="s6">
+    <div class="sit-header" onclick="abrirSit('s6')">
+      <div class="sit-icon">🤝</div>
+      <div>
+        <div class="sit-titulo">Decisões sobre acessibilidade sem pessoas com deficiência</div>
+        <div class="sit-ctx">Trabalho · Escola · Organizações · Eventos</div>
+      </div>
+      <span class="sit-arrow">▼</span>
+    </div>
+    <div class="sit-body">
+      <svg class="sit-ilu" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mesa de reunião com quatro pessoas discutindo acessibilidade. Uma pessoa com deficiência está do lado de fora, separada por uma linha tracejada">
+        <rect width="300" height="140" fill="#F8FAFC" rx="8"/>
+        <!-- Mesa oval -->
+        <ellipse cx="144" cy="78" rx="62" ry="36" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="2"/>
+        <!-- Pauta na mesa -->
+        <rect x="116" y="68" width="56" height="20" rx="4" fill="#2563EB" opacity=".8"/>
+        <text x="144" y="81" text-anchor="middle" font-size="8" fill="white" font-weight="bold">ACESSIBILIDADE</text>
+        <!-- Pessoas na mesa -->
+        <circle cx="144" cy="40" r="11" fill="#1E3A5F"/>
+        <rect x="136" y="52" width="16" height="18" rx="4" fill="#1E3A5F"/>
+        <circle cx="88" cy="78" r="11" fill="#1E3A5F"/>
+        <rect x="80" y="90" width="16" height="18" rx="4" fill="#1E3A5F"/>
+        <circle cx="200" cy="78" r="11" fill="#1E3A5F"/>
+        <rect x="192" y="90" width="16" height="18" rx="4" fill="#1E3A5F"/>
+        <circle cx="144" cy="116" r="11" fill="#1E3A5F"/>
+        <rect x="136" y="105" width="16" height="18" rx="4" fill="#1E3A5F"/>
+        <!-- Linha separação -->
+        <line x1="238" y1="14" x2="238" y2="132" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="240" y="12" font-size="8" fill="#EF4444">fora</text>
+        <!-- Pessoa com deficiência do lado de fora -->
+        <circle cx="264" cy="64" r="11" fill="#374151"/>
+        <rect x="256" y="76" width="14" height="16" rx="3" fill="#374151"/>
+        <!-- Cadeira de rodas mini -->
+        <ellipse cx="252" cy="100" rx="7" ry="7" fill="none" stroke="#2563EB" stroke-width="2"/>
+        <ellipse cx="268" cy="100" rx="7" ry="7" fill="none" stroke="#2563EB" stroke-width="2"/>
+        <line x1="254" y1="93" x2="272" y2="93" stroke="#2563EB" stroke-width="2"/>
+        <!-- Interrogação -->
+        <text x="264" y="52" text-anchor="middle" font-size="14" fill="#F59E0B" font-weight="bold">?</text>
+      </svg>
+      <div class="sit-prob">
+        <strong>Por que é capacitismo</strong>
+        Decidir sobre acessibilidade sem pessoas com deficiência viola o princípio "Nada sobre nós, sem nós", consolidado na Convenção da ONU sobre Direitos das Pessoas com Deficiência (2006). Pessoas sem deficiência, por mais bem-intencionadas que sejam, não conhecem na prática as barreiras que as pessoas com deficiência enfrentam. O resultado costuma ser uma acessibilidade parcial, mal planejada ou apenas formal.
+      </div>
+      <div class="sit-script">
+        <strong>Como ser um aliado nessa situação</strong>
+        Quando perceber que uma decisão sobre acessibilidade não inclui pessoas com deficiência:
+        <div class="fala">"Incluímos pessoas com deficiência nessa conversa? Faz sentido ouvir quem tem experiência direta com essas barreiras antes de decidirmos."</div>
+        Se você for quem toma a decisão:
+        <div class="fala">Consulte, desde o início do planejamento, pessoas com diferentes tipos de deficiência. Não como validação final, mas como participantes ativas do processo.</div>
+      </div>
+      <span class="nivel ava">● Avançado</span>
+    </div>
+  </div>
+
+  <div style="margin-top:14px;padding:12px 16px;background:var(--azul-cl);border-radius:10px;font-size:12px;color:var(--azul-esc);line-height:1.6;">
+    <strong>Sobre os níveis:</strong> Iniciante envolve ajustes de linguagem ou comportamento individual. Intermediário exige uma conversa educativa com outra pessoa. Avançado implica questionar decisões institucionais ou dinâmicas de grupo.
+  </div>
+</div>
+
+<!-- ═══════════ TAB 3: COMO INTERVIR ═══════════ -->
+<div class="tab-panel" id="tab-intervir">
+  <div class="intro">
+    <h2>Como Intervir: 5 passos fundamentados</h2>
+    <p>Estes passos são baseados nas orientações do Ministério da Saúde (2024) e complementados pelo Guia para Práticas Anticapacitistas da Unesp. Servem tanto para intervir em situações pontuais quanto para transformar a postura no longo prazo.</p>
+    <span class="fonte-tag">Fontes: Ministério da Saúde (2024) · UNESP / Educa Diversidade · Guia Capacitista em Desconstrução / Ministério do Esporte (2025)</span>
+  </div>
+
+  <div class="passo">
+    <div class="passo-num">1</div>
+    <div>
+      <div class="passo-titulo">Compreenda que deficiência não define a pessoa</div>
+      <div class="passo-txt">A deficiência é uma condição que, em interação com barreiras sociais, pode afetar a participação plena na sociedade. Ela não determina as capacidades, o valor, os desejos ou o potencial de ninguém. Partir desse entendimento é o fundamento de qualquer aliança genuína.</div>
+      <div class="passo-dica">Antes de qualquer interação, pergunte-se: "Estou presumindo limitações que a pessoa não me indicou ter?"</div>
+    </div>
+  </div>
+
+  <div class="passo">
+    <div class="passo-num">2</div>
+    <div>
+      <div class="passo-titulo">Elimine expressões preconceituosas da sua fala</div>
+      <div class="passo-txt">Retire do vocabulário termos que associam deficiências a erro, fraqueza ou incompetência. Quando tiver dúvida sobre como se referir a alguém, pergunte diretamente como a pessoa prefere ser chamada. A resposta dela é a mais válida.</div>
+      <div class="passo-dica">Consulte o Banco de Frases neste Toolkit para substituições práticas e fundamentadas.</div>
+    </div>
+  </div>
+
+  <div class="passo">
+    <div class="passo-num">3</div>
+    <div>
+      <div class="passo-titulo">Respeite o protagonismo e a autonomia</div>
+      <div class="passo-txt">Dirija-se diretamente à pessoa com deficiência, use tom natural (não infantilizado), e não tome decisões por ela. Ofereça ajuda apenas quando perceber que há necessidade ou quando for solicitado. Se oferecer, aguarde a resposta antes de agir.</div>
+      <div class="passo-dica">"Como posso te ajudar?" é sempre melhor do que presumir e agir.</div>
+    </div>
+  </div>
+
+  <div class="passo">
+    <div class="passo-num">4</div>
+    <div>
+      <div class="passo-titulo">Rejeite narrativas de superação condescendentes</div>
+      <div class="passo-txt">Não elogie pessoas com deficiência por realizarem atividades que consideraria cotidianas para qualquer outra pessoa. Reconheça conquistas específicas sem fazer da deficiência um obstáculo vencido. Rejeite também narrativas que associam felicidade à ausência de deficiência.</div>
+      <div class="passo-dica">Celebre o que a pessoa fez, não o fato de ter feito "apesar" de uma condição.</div>
+    </div>
+  </div>
+
+  <div class="passo">
+    <div class="passo-num">5</div>
+    <div>
+      <div class="passo-titulo">Reconheça barreiras e ofereça oportunidades reais</div>
+      <div class="passo-txt">Identifique barreiras atitudinais, físicas e institucionais nos ambientes que você frequenta. Proponha mudanças concretas. Garanta que pessoas com deficiência sejam incluídas nas decisões que as afetam. A inclusão formal (cumprir uma lei) é diferente da inclusão real (criar condições de participação plena).</div>
+      <div class="passo-dica">Use o Checklist de Capacitismo Institucional (Material 2 deste módulo) para auditar os ambientes que você frequenta.</div>
+    </div>
+  </div>
+
+  <div class="intro" style="margin-top:24px;border-left-color:var(--verde);">
+    <h2>Princípios do aliado anticapacitista</h2>
+    <p>Complementam os 5 passos com base no Guia para Práticas Anticapacitistas da Unesp e no Guia Capacitista em Desconstrução do Ministério do Esporte.</p>
+  </div>
+
+  <div class="princ-grid">
+    <div class="princ">
+      <div class="princ-ico">🗣️</div>
+      <div class="princ-tit">Lidere pelo exemplo</div>
+      <div class="princ-txt">Use linguagem inclusiva, questione expressões capacitistas quando ouvir, e explique suas razões de forma educativa, com foco na reflexão, não na punição.</div>
+    </div>
+    <div class="princ">
+      <div class="princ-ico">👂</div>
+      <div class="princ-tit">Escute antes de agir</div>
+      <div class="princ-txt">Pessoas com deficiência conhecem suas necessidades melhor do que qualquer aliado. Pergunte, ouça e aja de acordo com o que disserem.</div>
+    </div>
+    <div class="princ">
+      <div class="princ-ico">⏱️</div>
+      <div class="princ-tit">Respeite ritmos diferentes</div>
+      <div class="princ-txt">Comunicação, processamento e locomoção podem ter ritmos distintos. Crie espaço para isso sem demonstrar impaciência ou querer "ajudar a acelerar".</div>
+    </div>
+    <div class="princ">
+      <div class="princ-ico">🔗</div>
+      <div class="princ-tit">Pense em interseccionalidade</div>
+      <div class="princ-txt">Deficiência se combina com raça, gênero e classe. Uma aliança genuína reconhece como essas combinações amplificam barreiras e ajusta a escuta a essa complexidade.</div>
+    </div>
+    <div class="princ">
+      <div class="princ-ico">🏗️</div>
+      <div class="princ-tit">Questione estruturas</div>
+      <div class="princ-txt">Quando perceber que um protocolo ou política exclui pessoas com deficiência, aponte isso. Mudanças estruturais começam com questionamentos concretos em situações reais.</div>
+    </div>
+    <div class="princ">
+      <div class="princ-ico">🔄</div>
+      <div class="princ-tit">Aceite errar e corrigir</div>
+      <div class="princ-txt">Todos temos preconceitos internalizados. O que define um aliado não é a ausência de erros, mas a disposição de reconhecê-los, pedir desculpas quando necessário e ajustar o comportamento.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 4: SOS COMUNICAÇÃO ═══════════ -->
+<div class="tab-panel" id="tab-sos">
+  <div class="intro">
+    <h2>SOS Comunicação: referência rápida</h2>
+    <p>Guia de consulta rápida para o dia a dia. A terminologia foi padronizada pela Lei Brasileira de Inclusão (Lei nº 13.146/2015) e adotada pelo Senado Federal, pela ONU e pelo Ministério da Saúde.</p>
+    <span class="fonte-tag">Fontes: Manual de Comunicação do Senado Federal · Lei Brasileira de Inclusão (2015) · Ministério da Saúde</span>
+  </div>
+
+  <div class="sos-bloco">
+    <h3>📋 Terminologia: o que evitar e o que usar</h3>
+    <table class="tb">
+      <thead><tr><th>Evite</th><th>Use</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td class="c-evite">Portador de deficiência</td><td class="c-use">Pessoa com deficiência</td><td class="c-why">Adotado pela ONU e pela LBI. A pessoa vem antes da condição.</td></tr>
+        <tr><td class="c-evite">Pessoa especial / deficiente</td><td class="c-use">Pessoa com deficiência</td><td class="c-why">"Especial" infantiliza; "deficiente" reduz a identidade à condição.</td></tr>
+        <tr><td class="c-evite">Pessoa normal</td><td class="c-use">Pessoa sem deficiência</td><td class="c-why">Implica que a pessoa com deficiência é "anormal".</td></tr>
+        <tr><td class="c-evite">Surdo-mudo</td><td class="c-use">Pessoa surda</td><td class="c-why">A maioria das pessoas surdas se comunica por Libras ou outra forma, não é muda.</td></tr>
+        <tr><td class="c-evite">Deficiente mental / doente mental</td><td class="c-use">Pessoa com deficiência intelectual</td><td class="c-why">Rejeitado pela LBI (2015) e pela OMS. "Mental" é ambíguo e estigmatizante.</td></tr>
+        <tr><td class="c-evite">Preso a uma cadeira de rodas</td><td class="c-use">Usuária/o de cadeira de rodas</td><td class="c-why">A cadeira é uma ferramenta de mobilidade, não uma prisão.</td></tr>
+        <tr><td class="c-evite">Aleijado / inválido / incapacitado</td><td class="c-use">Pessoa com deficiência física</td><td class="c-why">Termos desatualizados com conotação de inutilidade.</td></tr>
+        <tr><td class="c-evite">Necessidades especiais</td><td class="c-use">Pessoa com deficiência</td><td class="c-why">Eufemismo que obscurece a realidade e dificulta o reconhecimento de direitos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sos-bloco">
+    <h3>⚡ Frases prontas para situações comuns</h3>
+    <table class="tb">
+      <thead><tr><th>Situação</th><th>O que dizer</th></tr></thead>
+      <tbody>
+        <tr><td>Quer oferecer ajuda</td><td class="c-use">"Posso te ajudar? Como você prefere que eu faça isso?"</td></tr>
+        <tr><td>Não sabe como se referir à pessoa</td><td class="c-use">"Como você prefere ser chamado/a?"</td></tr>
+        <tr><td>Ouviu uma expressão capacitista</td><td class="c-use">"Você sabia que essa expressão usa deficiência como insulto? Uma alternativa seria..."</td></tr>
+        <tr><td>Profissional fala com acompanhante</td><td class="c-use">"Pode falar diretamente com [nome]?"</td></tr>
+        <tr><td>Você mesmo/a errou</td><td class="c-use">"Me corrijo: o que eu quis dizer foi..."</td></tr>
+        <tr><td>Decisão sem pessoas com deficiência</td><td class="c-use">"Incluímos pessoas com deficiência nessa decisão?"</td></tr>
+        <tr><td>Elogio condescendente</td><td class="c-use">"Parabéns pelo [trabalho/conquista específica]." Sem mencionar a deficiência.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sos-bloco">
+    <h3>📞 Canais de denúncia e apoio</h3>
+    <table class="tb">
+      <thead><tr><th>Canal</th><th>Para que serve</th><th>Como acessar</th></tr></thead>
+      <tbody>
+        <tr><td class="c-use">Disque 100</td><td>Denúncia de discriminação e violação de direitos humanos, incluindo capacitismo</td><td>Ligue 100 (gratuito, 24h)</td></tr>
+        <tr><td class="c-use">Ministério Público</td><td>Casos de negativa de matrícula, discriminação no trabalho, violação da LBI</td><td>mpf.mp.br ou MP do seu estado</td></tr>
+        <tr><td class="c-use">Defensoria Pública</td><td>Orientação jurídica gratuita sobre direitos das pessoas com deficiência</td><td>dpu.def.br</td></tr>
+        <tr><td class="c-use">INSS</td><td>Benefícios, reabilitação profissional e laudo de deficiência</td><td>meu.inss.gov.br</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:center;margin-top:18px;">
+    <button onclick="window.print()" style="background:var(--azul-esc);color:white;border:none;padding:12px 28px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:600;">
+      🖨️ Imprimir / Salvar em PDF
+    </button>
+  </div>
+</div>
+
+<!-- FONTES -->
+<div class="fontes">
+  <strong>Fontes consultadas:</strong><br>
+  BRASIL. Senado Federal. <em>Manual de Comunicação: Linguagem Inclusiva.</em> Disponível em: https://www12.senado.leg.br/manualdecomunicacao/estilos/linguagem-inclusiva<br>
+  BRASIL. Ministério da Saúde. <em>Conheça 5 passos para enfrentar o capacitismo e promover inclusão.</em> Dezembro de 2024. Disponível em: https://www.gov.br/saude/pt-br/assuntos/noticias/2024/dezembro/conheca-5-passos-para-enfrentar-o-capacitismo-e-promover-inclusao<br>
+  BRASIL. Ministério do Esporte. <em>Guia Capacitista em Desconstrução.</em> Setembro de 2025. Disponível em: https://www.gov.br/esporte/pt-br/noticias-e-conteudos/esporte/ministerio-do-esporte-lanca-guia-201ccapacitista-em-desconstrucao201d-para-fortalecer-o-respeito-e-a-inclusao<br>
+  BRASIL. <em>Lei nº 13.146, de 6 de julho de 2015.</em> Lei Brasileira de Inclusão da Pessoa com Deficiência. Brasília: Presidência da República.<br>
+  UNIVERSIDADE ESTADUAL PAULISTA. <em>Guia para Práticas Anticapacitistas na Universidade.</em> 2ª ed. Disponível em: https://educadiversidade.unesp.br/wp-content/uploads/2022/12/Guia-para-praticas-anticapacitistas-na-Universidade-V3-2.pdf<br>
+  AGÊNCIA BRASIL EBC. <em>Capacitismo: expressões são discriminatórias com quem tem deficiência.</em> 2021. Disponível em: https://agenciabrasil.ebc.com.br/geral/noticia/2021-09/capacitismo-expressoes-sao-discriminatorias-com-quem-tem-deficiencia<br>
+  YOUNG, Stella. <em>Eu não sou sua inspiração, muito obrigada.</em> TED Talk, 2014. Disponível em: https://www.ted.com/talks/stella_young_i_m_not_your_inspiration_thank_you_very_much?language=pt-BR
+</div>
+
+</div><!-- /content -->
+
+<script>
+var visitadas = {};
+
+function trocarTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  visitadas[id] = true;
+  atualizarBarra();
+}
+
+function abrirSit(id) {
+  var card = document.getElementById(id);
+  card.classList.toggle('aberto');
+  atualizarBarra();
+}
+
+function atualizarBarra() {
+  var tabs = Object.keys(visitadas).length;
+  var abertas = document.querySelectorAll('.sit-card.aberto').length;
+  var viradas = document.querySelectorAll('.flip-card.virado').length;
+  var total = 4 + 6 + 12;
+  var feito = tabs + abertas + viradas;
+  var pct = Math.min(Math.round(feito / total * 100), 100);
+  document.getElementById('pf').style.width = pct + '%';
+}
+
+// Acessibilidade: ativar flip com teclado
+document.querySelectorAll('.flip-card').forEach(function(card) {
+  card.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      this.classList.toggle('virado');
+      atualizarBarra();
+    }
+  });
+  card.addEventListener('click', function() { atualizarBarra(); });
+});
+
+visitadas['frases'] = true;
+atualizarBarra();
+</script>
+</body>
+</html>

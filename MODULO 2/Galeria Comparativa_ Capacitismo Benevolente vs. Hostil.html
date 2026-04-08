@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<!-- saved from url=(0075)file:///C:/Users/lacca/Downloads/galeria_capacitismo_comparativa%20(1).html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria Comparativa: Capacitismo Benevolente vs. Hostil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .warning-box {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .warning-box strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .introduction {
+            padding: 50px 40px;
+            background: #f8f9fa;
+            border-bottom: 4px solid #e74c3c;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .intro-text h2 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .intro-stats {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .gallery-container {
+            padding: 60px 40px;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .gallery-header h2 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .gallery-header p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .comparison-grid {
+            display: grid;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .comparison-item {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .comparison-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .comparison-header {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .situation-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .situation-context {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .situation-context h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .dual-view {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+        }
+
+        .hostil-side {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 30px;
+            position: relative;
+        }
+
+        .benevolente-side {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 30px;
+            position: relative;
+        }
+
+        .side-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .side-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .side-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .example-box {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 2rem;
+            position: absolute;
+            left: -10px;
+            top: -5px;
+            opacity: 0.5;
+        }
+
+        .impact-analysis {
+            margin-top: 20px;
+        }
+
+        .impact-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .impact-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .psychological-damage {
+            margin-top: 30px;
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .damage-level {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .damage-bars {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            margin-top: 8px;
+        }
+
+        .damage-bar {
+            width: 20px;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+
+        .damage-bar.active {
+            background: #fff;
+        }
+
+        .revelation-section {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .revelation-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .revelation-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #ecf0f1;
+        }
+
+        .revelation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .revelation-item {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .revelation-item h4 {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .expert-testimony {
+            background: #34495e;
+            padding: 50px 40px;
+        }
+
+        .testimony-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .testimony-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .testimony-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testimony-author {
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: right;
+        }
+
+        .testimony-author::before {
+            content: '— ';
+        }
+
+        .call-to-action {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .navigation {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dual-view {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery-container {
+                padding: 40px 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hostil-side, .benevolente-side {
+                padding: 20px;
+            }
+        }
+    </style>
+<style>
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style><style type="text/css" id="operaUserStyle"></style></head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 Capacitismo: As Duas Faces da Opressão</h1>
+            <p class="subtitle">Desvendando as diferenças entre hostilidade explícita e "benevolência" tóxica</p>
+            <div class="warning-box">
+                <strong>⚠️ Importante:</strong>
+                Esta galeria apresenta situações reais de capacitismo documentadas no Brasil. O objetivo é educativo: mostrar como ambas as formas - hostil e "benevolente" - causam danos reais às pessoas com deficiência.
+            </div>
+        </div>
+
+        <div class="introduction">
+            <div class="intro-grid">
+                <div class="intro-text">
+                    <h2>Por que Esta Comparação é Crucial?</h2>
+                    <p>O capacitismo hostil é óbvio - ninguém o defende publicamente. Mas o capacitismo "benevolente" é mais perigoso porque se disfarça de bondade, cuidado e proteção.</p>
+                    <p><strong>Ambos têm o mesmo resultado:</strong> retiram autonomia, dignidade e direitos das pessoas com deficiência.</p>
+                    <p>Como disse a pesquisadora Anna Paula Feminella: <em>"Às vezes, o capacitismo acontece quando a gente superprotege uma criança e não permite ela se desenvolver pelas próprias estratégias."</em></p>
+                </div>
+                <div class="intro-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">394.482</span>
+                        <div class="stat-label">violações contra pessoas com deficiência registradas no Brasil em 2023</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">96,5%</span>
+                        <div class="stat-label">dos brasileiros têm algum nível de preconceito contra pessoas com deficiência</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">57%</span>
+                        <div class="stat-label">dos trabalhadores com deficiência estão em cargos de baixa valorização</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h2>Galeria Comparativa Interativa</h2>
+                <p>Explore cada situação e descubra como as duas abordagens - aparentemente opostas - levam ao mesmo destino: a exclusão e diminuição da pessoa com deficiência.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- SITUAÇÃO 1: NO TRABALHO -->
+                <div class="comparison-item" style="animation: 0.6s ease 0s 1 normal forwards running fadeInUp;">
+                    <div class="comparison-header">
+                        <div class="situation-title">💼 Situação 1: Novo Colega com Deficiência Visual</div>
+                        <div class="situation-context">
+                            <h4>📍 Contexto Real</h4>
+                            <p>João, analista de sistemas cego, é contratado em uma empresa de tecnologia. Como os colegas reagem?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dual-view">
+                        <div class="hostil-side">
+                            <div class="side-header">
+                                <div class="side-title">😠 CAPACITISMO HOSTIL</div>
+                                <div class="side-subtitle">Discriminação Explícita</div>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="quote">Como ele vai programar sem enxergar? Isso é só pra cumprir cota mesmo.</div>
+                            </div>
+                            
+                            <div class="impact-analysis">
+                                <div class="impact-title">🔍 Análise do Impacto:</div>
+                                <div class="impact-text">
+                                    • Exclusão deliberada<br>
+                                    • Questionamento direto da competência<br>
+                                    • Ambiente hostil explícito<br>
+                                    • Violação clara de direitos
+                                </div>
+                            </div>
+                            
+                            <div class="psychological-damage">
+                                <div class="damage-level">Dano Psicológico: ALTO</div>
+                                <div class="damage-bars">
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="benevolente-side">
+                            <div class="side-header">
+                                <div class="side-title">😇 CAPACITISMO "BENEVOLENTE"</div>
+                                <div class="side-subtitle">Discriminação Disfarçada</div>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="quote">Nossa, que inspiração! Vou sempre ajudar você. Deixa que eu faço isso pra você, é muito perigoso.</div>
+                            </div>
+                            
+                            <div class="impact-analysis">
+                                <div class="impact-title">🔍 Análise do Impacto:</div>
+                                <div class="impact-text">
+                                    • Infantilização sutil<br>
+                                    • Retirada de autonomia "pelo bem"<br>
+                                    • Baixas expectativas disfarçadas<br>
+                                    • Superproteção que incapacita
+                                </div>
+                            </div>
+                            
+                            <div class="psychological-damage">
+                                <div class="damage-level">Dano Psicológico: ALTO</div>
+                                <div class="damage-bars">
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SITUAÇÃO 2: NA FAMÍLIA -->
+                <div class="comparison-item" style="animation: 0.6s ease 0s 1 normal forwards running fadeInUp;">
+                    <div class="comparison-header">
+                        <div class="situation-title">🏠 Situação 2: Adolescente com Síndrome de Down Quer Namorar</div>
+                        <div class="situation-context">
+                            <h4>📍 Contexto Real</h4>
+                            <p>Carlos, 17 anos, síndrome de Down, conta para a família que está interessado em uma colega. Reações familiares:</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dual-view">
+                        <div class="hostil-side">
+                            <div class="side-header">
+                                <div class="side-title">😠 CAPACITISMO HOSTIL</div>
+                                <div class="side-subtitle">Rejeição Brutal</div>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="quote">Para com essa palhaçada! Você não tem capacidade pra isso. Quem ia querer namorar você?</div>
+                            </div>
+                            
+                            <div class="impact-analysis">
+                                <div class="impact-title">🔍 Análise do Impacto:</div>
+                                <div class="impact-text">
+                                    • Negação cruel da sexualidade<br>
+                                    • Ataque direto à autoestima<br>
+                                    • Humilhação intencional<br>
+                                    • Violência psicológica explícita
+                                </div>
+                            </div>
+                            
+                            <div class="psychological-damage">
+                                <div class="damage-level">Dano Psicológico: EXTREMO</div>
+                                <div class="damage-bars">
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="benevolente-side">
+                            <div class="side-header">
+                                <div class="side-title">😇 CAPACITISMO "BENEVOLENTE"</div>
+                                <div class="side-subtitle">Proteção Tóxica</div>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="quote">Filho, você é tão inocente! As pessoas podem se aproveitar de você. Melhor a mamãe cuidar dessas coisas. Você não entende ainda.</div>
+                            </div>
+                            
+                            <div class="impact-analysis">
+                                <div class="impact-title">🔍 Análise do Impacto:</div>
+                                <div class="impact-text">
+                                    • Infantilização de adolescente<br>
+                                    • Negação da autonomia afetiva<br>
+                                    • Superproteção que incapacita<br>
+                                    • Controle disfarçado de amor
+                                </div>
+                            </div>
+                            
+                            <div class="psychological-damage">
+                                <div class="damage-level">Dano Psicológico: EXTREMO</div>
+                                <div class="damage-bars">
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SITUAÇÃO 3: NA MÍDIA -->
+                <div class="comparison-item" style="animation: 0.6s ease 0s 1 normal forwards running fadeInUp;">
+                    <div class="comparison-header">
+                        <div class="situation-title">📺 Situação 3: Pessoa com Deficiência na Mídia</div>
+                        <div class="situation-context">
+                            <h4>📍 Contexto Real</h4>
+                            <p>Marina, engenheira surda, é promovida a gerente. Como a mídia aborda a notícia?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dual-view">
+                        <div class="hostil-side">
+                            <div class="side-header">
+                                <div class="side-title">😠 CAPACITISMO HOSTIL</div>
+                                <div class="side-subtitle">Invisibilização</div>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="quote">Empresa contrata deficiente por obrigação legal. Especialistas questionam se conseguirá exercer função de liderança.</div>
+                            </div>
+                            
+                            <div class="impact-analysis">
+                                <div class="impact-title">🔍 Análise do Impacto:</div>
+                                <div class="impact-text">
+                                    • Redução a "objeto de cota"<br>
+                                    • Questionamento público da competência<br>
+                                    • Reforço de estereótipos negativos<br>
+                                    • Deslegitimação profissional
+                                </div>
+                            </div>
+                            
+                            <div class="psychological-damage">
+                                <div class="damage-level">Dano Psicológico: ALTO</div>
+                                <div class="damage-bars">
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="benevolente-side">
+                            <div class="side-header">
+                                <div class="side-title">😇 CAPACITISMO "BENEVOLENTE"</div>
+                                <div class="side-subtitle">Inspiration Porn</div>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="quote">EXEMPLO DE SUPERAÇÃO! Surda vira gerente e inspira o mundo. 'É um anjo que Deus mandou para nos ensinar'</div>
+                            </div>
+                            
+                            <div class="impact-analysis">
+                                <div class="impact-title">🔍 Análise do Impacto:</div>
+                                <div class="impact-text">
+                                    • Transformação em objeto inspiracional<br>
+                                    • Desumanização ("anjo")<br>
+                                    • Foco na deficiência, não na competência<br>
+                                    • Baixas expectativas reveladas
+                                </div>
+                            </div>
+                            
+                            <div class="psychological-damage">
+                                <div class="damage-level">Dano Psicológico: ALTO</div>
+                                <div class="damage-bars">
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar active"></div>
+                                    <div class="damage-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="revelation-section">
+            <div class="revelation-content">
+                <h2>💡 A Revelação Perturbadora</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 30px;">
+                    Após analisar estas situações, uma verdade incômoda emerge: 
+                    <strong>o capacitismo "benevolente" é, em muitos aspectos, mais prejudicial que o hostil.</strong>
+                </p>
+                
+                <div class="revelation-grid">
+                    <div class="revelation-item">
+                        <h4>🎭 Disfarce Perigoso</h4>
+                        <p>O capacitismo hostil é identificado e combatido. O "benevolente" é aceito e até elogiado pela sociedade.</p>
+                    </div>
+                    
+                    <div class="revelation-item">
+                        <h4>🔄 Perpetuação</h4>
+                        <p>Pessoas "bem-intencionadas" perpetuam opressão achando que estão ajudando, criando um ciclo difícil de quebrar.</p>
+                    </div>
+                    
+                    <div class="revelation-item">
+                        <h4>🧠 Internalização</h4>
+                        <p>Vítimas de capacitismo "benevolente" podem internalizar baixas expectativas sobre si mesmas.</p>
+                    </div>
+                    
+                    <div class="revelation-item">
+                        <h4>⚖️ Impunidade</h4>
+                        <p>Capacitismo hostil pode ser processado. O "benevolente" é protegido pela "boa intenção".</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="expert-testimony">
+            <div class="testimony-grid">
+                <div class="testimony-card">
+                    <div class="testimony-quote">
+                        "Existe um silenciamento dessa opressão causada pelo capacitismo. Procura-se justificá-lo constantemente por meio do paternalismo dirigido às pessoas com deficiência."
+                    </div>
+                    <div class="testimony-author">Pesquisador em Capacitismo</div>
+                </div>
+                
+                <div class="testimony-card">
+                    <div class="testimony-quote">
+                        "Às vezes, o capacitismo acontece quando a gente superprotege uma criança e não permite ela se desenvolver pelas próprias estratégias."
+                    </div>
+                    <div class="testimony-author">Anna Paula Feminella, Secretária Nacional dos Direitos da Pessoa com Deficiência</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="call-to-action">
+            <div class="cta-content">
+                <h2>🚨 O Que Você Pode Fazer Agora?</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                    Reconhecer o capacitismo "benevolente" é o primeiro passo para uma sociedade verdadeiramente inclusiva. 
+                    Não basta ter "boas intenções" - é preciso ter boas ações baseadas no respeito à autonomia.
+                </p>
+                
+                <div style="background: rgba(255,255,255,0.2); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+                    <h3 style="margin-bottom: 15px;">✅ Princípios para uma Abordagem Verdadeiramente Inclusiva:</h3>
+                    <div style="text-align: left; max-width: 500px; margin: 0 auto;">
+                        <p><strong>1. Autonomia:</strong> Pergunte antes de ajudar</p>
+                        <p><strong>2. Dignidade:</strong> Trate como adulto, independente da deficiência</p>
+                        <p><strong>3. Competência:</strong> Foque nas habilidades, não nas limitações</p>
+                        <p><strong>4. Igualdade:</strong> Mesmas expectativas, oportunidades adaptadas</p>
+                        <p><strong>5. Respeito:</strong> Escute a pessoa com deficiência - ela é especialista em sua própria vida</p>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showModal(&#39;action-modal&#39;)">📋 Ver Plano de Ação</button>
+                    <button class="action-btn" onclick="showModal(&#39;resources-modal&#39;)">📚 Recursos para Estudo</button>
+                    <button class="action-btn" onclick="shareGallery()">📤 Compartilhar Galeria</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="window.scrollTo({top: 0, behavior: &#39;smooth&#39;})">↑ Voltar ao Topo</button>
+                <button class="nav-btn" onclick="alert(&#39;Parabéns! Você completou a Galeria Comparativa. Continue para o próximo material.&#39;)">➡️ Próximo Material</button>
+                <button class="nav-btn" onclick="showModal(&#39;quiz-modal&#39;)">🧠 Quiz de Reflexão</button>
+            </div>
+        </div>
+
+        <!-- Modal para Plano de Ação -->
+        <div id="action-modal" class="modal">
+            <div class="modal-content">
+                <h2>📋 Seu Plano de Ação Anti-Capacitista</h2>
+                <div style="text-align:left; line-height:1.8;">
+                    <h3>Esta Semana:</h3>
+                    <ul>
+                        <li>Observe suas próprias reações a pessoas com deficiência</li>
+                        <li>Questione suas ofertas de "ajuda" - são solicitadas?</li>
+                        <li>Elimine expressões capacitistas do seu vocabulário</li>
+                    </ul>
+                    
+                    <h3>Este Mês:</h3>
+                    <ul>
+                        <li>Eduque-se: siga pessoas com deficiência nas redes sociais</li>
+                        <li>Avalie a acessibilidade do seu local de trabalho/estudo</li>
+                        <li>Questione narrativas "inspiracionais" sobre deficiência</li>
+                    </ul>
+                    
+                    <h3>Este Ano:</h3>
+                    <ul>
+                        <li>Seja um agente de mudança em sua organização</li>
+                        <li>Apoie negócios dirigidos por pessoas com deficiência</li>
+                        <li>Eduque outros sobre capacitismo "benevolente"</li>
+                    </ul>
+                </div>
+                <button class="modal-close" onclick="hideModal(&#39;action-modal&#39;)">Fechar</button>
+            </div>
+        </div>
+
+        <!-- Modal para Recursos -->
+        <div id="resources-modal" class="modal">
+            <div class="modal-content">
+                <h2>📚 Recursos para Aprofundamento</h2>
+                <div style="text-align:left; line-height:1.8;">
+                    <h3>Documentos Oficiais:</h3>
+                    <ul>
+                        <li>Lei Brasileira de Inclusão (LBI) - Lei 13.146/2015</li>
+                        <li>Cartilha "Combata o Capacitismo" - Fiocruz/MDHC</li>
+                        <li>Convenção sobre os Direitos das Pessoas com Deficiência - ONU</li>
+                    </ul>
+                    
+                    <h3>Ativistas e Pesquisadores para Seguir:</h3>
+                    <ul>
+                        <li>Anahi Guedes de Mello (antropóloga)</li>
+                        <li>Marivete Gesser (psicóloga)</li>
+                        <li>Windyz Ferreira (médica e ativista)</li>
+                    </ul>
+                    
+                    <h3>Canais de Denúncia:</h3>
+                    <ul>
+                        <li>Disque 100 - Direitos Humanos</li>
+                        <li>Ouvidoria Nacional de Direitos Humanos</li>
+                        <li>Ministério Público local</li>
+                    </ul>
+                </div>
+                <button class="modal-close" onclick="hideModal(&#39;resources-modal&#39;)">Fechar</button>
+            </div>
+        </div>
+
+        <!-- Modal para Quiz -->
+        <div id="quiz-modal" class="modal">
+            <div class="modal-content">
+                <h2>🧠 Quiz de Reflexão</h2>
+                <div id="quiz-content" style="text-align:left; line-height:1.8;">
+                    <div class="quiz-question">
+                        <h3>Pergunta 1:</h3>
+                        <p>Você vê uma pessoa cega esperando no ponto de ônibus. Qual é a melhor abordagem?</p>
+                        <button onclick="showQuizAnswer(1, &#39;wrong&#39;)" style="display:block; width:100%; margin:5px 0; padding:10px; border:1px solid #ddd; background:#f8f9fa; cursor:pointer; border-radius:5px;">Ir direto ajudar ela atravessar a rua</button>
+                        <button onclick="showQuizAnswer(1, &#39;correct&#39;)" style="display:block; width:100%; margin:5px 0; padding:10px; border:1px solid #ddd; background:#f8f9fa; cursor:pointer; border-radius:5px;">Perguntar se ela precisa de alguma coisa</button>
+                        <button onclick="showQuizAnswer(1, &#39;wrong&#39;)" style="display:block; width:100%; margin:5px 0; padding:10px; border:1px solid #ddd; background:#f8f9fa; cursor:pointer; border-radius:5px;">Falar bem alto para ela ouvir melhor</button>
+                    </div>
+                    <div id="quiz-result-1" style="display:none; margin-top:20px; padding:15px; border-radius:5px;"></div>
+                </div>
+                <button class="modal-close" onclick="hideModal(&#39;quiz-modal&#39;)">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function shareGallery() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Galeria Comparativa: Capacitismo Benevolente vs. Hostil',
+                    text: 'Descubra como ambas as formas de capacitismo causam o mesmo dano. Material educativo impactante!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Link copiado para a área de transferência!');
+                }).catch(() => {
+                    alert('Para compartilhar, copie este link: ' + window.location.href);
+                });
+            }
+        }
+
+        function showQuizAnswer(questionNum, type) {
+            const resultDiv = document.getElementById(`quiz-result-${questionNum}`);
+            resultDiv.style.display = 'block';
+            
+            if (type === 'correct') {
+                resultDiv.style.background = '#d4edda';
+                resultDiv.style.border = '1px solid #c3e6cb';
+                resultDiv.innerHTML = '<strong>✅ Correto!</strong> Sempre pergunte antes de ajudar. Pessoas cegas são capazes de pedir ajuda quando precisam. Abordar respeitosamente preserva sua autonomia e dignidade.';
+            } else {
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+                resultDiv.innerHTML = '<strong>❌ Capacitismo!</strong> Essa abordagem assume incapacidade e retira autonomia. Pessoas cegas não são automaticamente surdas ou incapazes de tomar decisões.';
+            }
+        }
+
+        // Add scroll animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.comparison-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                    }
+                });
+            });
+            
+            elements.forEach(el => observer.observe(el));
+        }
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            animateOnScroll();
+            
+            // Add click effects to comparison sides
+            document.querySelectorAll('.hostil-side, .benevolente-side').forEach(side => {
+                side.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.02)';
+                    this.style.transition = 'transform 0.2s ease';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const modals = ['action-modal', 'resources-modal', 'quiz-modal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (e.target === modal) {
+                    hideModal(modalId);
+                }
+            });
+        });
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modals = ['action-modal', 'resources-modal', 'quiz-modal'];
+                modals.forEach(modalId => {
+                    const modal = document.getElementById(modalId);
+                    if (modal.style.display === 'block') {
+                        hideModal(modalId);
+                    }
+                });
+            }
+        });
+    </script>
+
+</body></html>

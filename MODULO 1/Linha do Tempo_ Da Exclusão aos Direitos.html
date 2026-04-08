@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/lacca/Downloads/linha_tempo_direitos_pcd.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linha do Tempo: Da Exclusão aos Direitos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '⏰';
+            position: absolute;
+            font-size: 8em;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            padding: 40px 30px;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro-title {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .intro-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+
+        .timeline-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .period-button {
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .period-button:hover, .period-button.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #ff6b6b, #667eea, #ffa500);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: calc(50% + 40px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: calc(50% + 40px);
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid #667eea;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .timeline-marker:hover {
+            transform: translateX(-50%) scale(1.2);
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+
+        .timeline-marker.ancient { border-color: #dc3545; }
+        .timeline-marker.medieval { border-color: #6f42c1; }
+        .timeline-marker.modern { border-color: #fd7e14; }
+        .timeline-marker.contemporary { border-color: #20c997; }
+        .timeline-marker.brazil { border-color: #28a745; }
+
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .timeline-content.ancient { border-left-color: #dc3545; }
+        .timeline-content.medieval { border-left-color: #6f42c1; }
+        .timeline-content.modern { border-left-color: #fd7e14; }
+        .timeline-content.contemporary { border-left-color: #20c997; }
+        .timeline-content.brazil { border-left-color: #28a745; }
+
+        .timeline-year {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .timeline-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .timeline-impact {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid #667eea;
+            margin-top: 15px;
+            font-style: italic;
+            color: #495057;
+        }
+
+        .timeline-sources {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+
+        .show-sources {
+            background: none;
+            border: none;
+            color: #667eea;
+            font-size: 0.9em;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 10px;
+        }
+
+        .period-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 40px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid;
+        }
+
+        .legend-color.ancient { border-color: #dc3545; }
+        .legend-color.medieval { border-color: #6f42c1; }
+        .legend-color.modern { border-color: #fd7e14; }
+        .legend-color.contemporary { border-color: #20c997; }
+        .legend-color.brazil { border-color: #28a745; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            animation: modalSlideIn 0.5s ease-out;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .stats-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stats-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .timeline-marker {
+                left: 30px;
+            }
+
+            .timeline-year {
+                font-size: 1.5em;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .period-legend {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⏰ Linha do Tempo</h1>
+            <p>Da Exclusão aos Direitos: Uma Jornada de Milênios</p>
+        </div>
+        
+        <div class="timeline-content">
+            <div class="intro-section">
+                <div class="intro-title">Uma Jornada pela História dos Direitos das Pessoas com Deficiência</div>
+                <div class="intro-text">
+                    Explore como a sociedade tratou as pessoas com deficiência ao longo da história: desde o abandono na antiguidade até a luta por direitos nos dias atuais. Clique nos marcos históricos para descobrir detalhes e documentos importantes.
+                </div>
+            </div>
+
+            <div class="timeline-controls">
+                <button class="period-button" onclick="filterPeriod(&#39;all&#39;)">📚 Toda História</button>
+                <button class="period-button" onclick="filterPeriod(&#39;ancient&#39;)">🏛️ Antiguidade</button>
+                <button class="period-button" onclick="filterPeriod(&#39;medieval&#39;)">⛪ Idade Média</button>
+                <button class="period-button" onclick="filterPeriod(&#39;modern&#39;)">🏭 Era Moderna</button>
+                <button class="period-button" onclick="filterPeriod(&#39;contemporary&#39;)">🌍 Contemporânea</button>
+                <button class="period-button active" onclick="filterPeriod(&#39;brazil&#39;)">🇧🇷 Brasil</button>
+            </div>
+
+            <div class="period-legend">
+                <div class="legend-item">
+                    <div class="legend-color ancient"></div>
+                    <span>Antiguidade (até 476 d.C.)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color medieval"></div>
+                    <span>Idade Média (476-1453)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color modern"></div>
+                    <span>Era Moderna (1453-1789)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color contemporary"></div>
+                    <span>Contemporânea (1789-hoje)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color brazil"></div>
+                    <span>Marcos do Brasil</span>
+                </div>
+            </div>
+
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+                
+                <!-- Antiguidade -->
+                <div class="timeline-item ancient visible" data-period="ancient" style="display: none;">
+                    <div class="timeline-marker ancient"></div>
+                    <div class="timeline-content ancient" onclick="openModal(&#39;sparta&#39;)">
+                        <div class="timeline-year">🏛️ Esparta Antiga</div>
+                        <div class="timeline-title">Infanticídio Legal: A "Perfeição" Espartana</div>
+                        <div class="timeline-description">
+                            Em Esparta, bebês com deficiência eram jogados do Monte Taígeto. A sociedade militar espartana exigia corpos "perfeitos" para a guerra.
+                        </div>
+                        <div class="timeline-impact">
+                            💔 Impacto: Estabeleceu o precedente de eliminação sistemática de pessoas com deficiência em nome da "pureza" social.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item ancient visible" data-period="ancient" style="display: none;">
+                    <div class="timeline-marker ancient"></div>
+                    <div class="timeline-content ancient" onclick="openModal(&#39;egypt&#39;)">
+                        <div class="timeline-year">🏺 Egito Antigo</div>
+                        <div class="timeline-title">Primeiros Registros de Inclusão</div>
+                        <div class="timeline-description">
+                            Múmias e papiros mostram que algumas pessoas com deficiência ocupavam posições respeitadas na sociedade egípcia.
+                        </div>
+                        <div class="timeline-impact">
+                            ✨ Impacto: Demonstra que nem todas as sociedades antigas rejeitavam pessoas com deficiência.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Idade Média -->
+                <div class="timeline-item medieval visible" data-period="medieval" style="display: none;">
+                    <div class="timeline-marker medieval"></div>
+                    <div class="timeline-content medieval" onclick="openModal(&#39;medieval&#39;)">
+                        <div class="timeline-year">⛪ Século V-XV</div>
+                        <div class="timeline-title">Deficiência como "Castigo Divino"</div>
+                        <div class="timeline-description">
+                            A Igreja Católica interpretava a deficiência como punição pelos pecados. Pessoas com deficiência eram mantidas em mosteiros ou dependiam de caridade.
+                        </div>
+                        <div class="timeline-impact">
+                            📿 Impacto: Criou o paradigma de piedade e caridade que perdurou por séculos.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Era Moderna -->
+                <div class="timeline-item modern visible" data-period="modern" style="display: none;">
+                    <div class="timeline-marker modern"></div>
+                    <div class="timeline-content modern" onclick="openModal(&#39;braille&#39;)">
+                        <div class="timeline-year">👨‍🦯 1829</div>
+                        <div class="timeline-title">Louis Braille: Revolucionando a Educação</div>
+                        <div class="timeline-description">
+                            Louis Braille, cego desde os 3 anos, desenvolve o sistema de escrita tátil que revoluciona a educação de pessoas cegas.
+                        </div>
+                        <div class="timeline-impact">
+                            📚 Impacto: Primeira grande revolução na autonomia e educação de pessoas com deficiência visual.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contemporânea -->
+                <div class="timeline-item contemporary visible" data-period="contemporary" style="display: none;">
+                    <div class="timeline-marker contemporary"></div>
+                    <div class="timeline-content contemporary" onclick="openModal(&#39;wwii&#39;)">
+                        <div class="timeline-year">💀 1939-1945</div>
+                        <div class="timeline-title">Programa T4: O Horror Nazi</div>
+                        <div class="timeline-description">
+                            Hitler autoriza o extermínio de pessoas com deficiência através do "Programa de Eutanásia T4". Mais de 275.000 pessoas são assassinadas.
+                        </div>
+                        <div class="timeline-impact">
+                            💔 Impacto: O maior genocídio de pessoas com deficiência da história moderna.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item contemporary visible" data-period="contemporary" style="display: none;">
+                    <div class="timeline-marker contemporary"></div>
+                    <div class="timeline-content contemporary" onclick="openModal(&#39;un1971&#39;)">
+                        <div class="timeline-year">🌍 1971</div>
+                        <div class="timeline-title">ONU: Primeira Declaração Global</div>
+                        <div class="timeline-description">
+                            A ONU promulga a Declaração dos Direitos das Pessoas com Deficiência Mental, primeiro documento internacional sobre o tema.
+                        </div>
+                        <div class="timeline-impact">
+                            🌟 Impacto: Marco inicial dos direitos humanos para pessoas com deficiência no âmbito global.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item contemporary visible" data-period="contemporary" style="display: none;">
+                    <div class="timeline-marker contemporary"></div>
+                    <div class="timeline-content contemporary" onclick="openModal(&#39;ada1990&#39;)">
+                        <div class="timeline-year">🇺🇸 1990</div>
+                        <div class="timeline-title">ADA: Lei Americana com Deficiências</div>
+                        <div class="timeline-description">
+                            Os EUA aprovam a Americans with Disabilities Act, a mais abrangente lei de direitos civis para pessoas com deficiência até então.
+                        </div>
+                        <div class="timeline-impact">
+                            🏛️ Impacto: Modelo para legislações de inclusão em todo o mundo.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item contemporary visible" data-period="contemporary" style="display: none;">
+                    <div class="timeline-marker contemporary"></div>
+                    <div class="timeline-content contemporary" onclick="openModal(&#39;un2006&#39;)">
+                        <div class="timeline-year">🌍 2006</div>
+                        <div class="timeline-title">Convenção da ONU: Marco Global</div>
+                        <div class="timeline-description">
+                            A ONU adota a Convenção sobre os Direitos das Pessoas com Deficiência, primeiro tratado internacional vinculante dedicado integralmente ao tema.
+                        </div>
+                        <div class="timeline-impact">
+                            🌟 Impacto: Paradigma dos direitos humanos substituindo o modelo médico-caritativo.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brasil -->
+                <div class="timeline-item brazil visible" data-period="brazil" style="display: block;">
+                    <div class="timeline-marker brazil"></div>
+                    <div class="timeline-content brazil" onclick="openModal(&#39;cf1988&#39;)">
+                        <div class="timeline-year">🇧🇷 1988</div>
+                        <div class="timeline-title">Constituição Cidadã</div>
+                        <div class="timeline-description">
+                            A Constituição Federal inclui pela primeira vez os direitos das pessoas com deficiência, garantindo proteção e integração social.
+                        </div>
+                        <div class="timeline-impact">
+                            📜 Impacto: Base constitucional para toda legislação posterior sobre direitos das pessoas com deficiência.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item brazil visible" data-period="brazil" style="display: block;">
+                    <div class="timeline-marker brazil"></div>
+                    <div class="timeline-content brazil" onclick="openModal(&#39;cotas1991&#39;)">
+                        <div class="timeline-year">🇧🇷 1991</div>
+                        <div class="timeline-title">Lei de Cotas no Trabalho</div>
+                        <div class="timeline-description">
+                            Lei 8.213/91 determina que empresas com 100+ funcionários reservem 2% a 5% das vagas para pessoas com deficiência.
+                        </div>
+                        <div class="timeline-impact">
+                            💼 Impacto: Abertura do mercado de trabalho formal para centenas de milhares de pessoas com deficiência.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item brazil visible" data-period="brazil" style="display: block;">
+                    <div class="timeline-marker brazil"></div>
+                    <div class="timeline-content brazil" onclick="openModal(&#39;libras2002&#39;)">
+                        <div class="timeline-year">🇧🇷 2002</div>
+                        <div class="timeline-title">Reconhecimento da Libras</div>
+                        <div class="timeline-description">
+                            Lei 10.436/2002 reconhece a Língua Brasileira de Sinais como meio legal de comunicação da comunidade surda.
+                        </div>
+                        <div class="timeline-impact">
+                            🤟 Impacto: Valorização da cultura surda e garantia de acessibilidade comunicacional.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item brazil visible" data-period="brazil" style="display: block;">
+                    <div class="timeline-marker brazil"></div>
+                    <div class="timeline-content brazil" onclick="openModal(&#39;lbi2015&#39;)">
+                        <div class="timeline-year">🇧🇷 2015</div>
+                        <div class="timeline-title">Lei Brasileira de Inclusão</div>
+                        <div class="timeline-description">
+                            Lei 13.146/2015 - Estatuto da Pessoa com Deficiência consolida direitos e criminaliza a discriminação (capacitismo).
+                        </div>
+                        <div class="timeline-impact">
+                            ⚖️ Impacto: Marco legal mais avançado do Brasil, equiparando direitos e punindo discriminação.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item contemporary visible" data-period="contemporary" style="display: none;">
+                    <div class="timeline-marker contemporary"></div>
+                    <div class="timeline-content contemporary" onclick="openModal(&#39;today2025&#39;)">
+                        <div class="timeline-year">📊 2025</div>
+                        <div class="timeline-title">Desafios Atuais</div>
+                        <div class="timeline-description">
+                            Apesar dos avanços legais, dados de 2023 mostram quase 400 mil violações de direitos registradas no Brasil.
+                        </div>
+                        <div class="timeline-impact">
+                            ⚠️ Impacto: Evidencia que a luta contra o capacitismo ainda é urgente e necessária.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-title">📈 A Evolução em Números</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">45 Mi</div>
+                        <div class="stat-label">Brasileiros com deficiência</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">37</div>
+                        <div class="stat-label">Anos da Constituição de 88</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">87%</div>
+                        <div class="stat-label">Estudantes incluídos (vs 47% em 2007)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">400k+</div>
+                        <div class="stat-label">Empregos via Lei de Cotas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para detalhes -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">×</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const modalData = {
+            sparta: {
+                title: "🏛️ Esparta: O Infanticídio Legal",
+                content: `
+                    <h3>A "Seleção Natural" Espartana</h3>
+                    <p>Em Esparta (séculos VIII-II a.C.), recém-nascidos com deficiência eram examinados pelos anciãos. Aqueles considerados "imperfeitos" eram jogados do precipício do Monte Taígeto, conhecido como Apothetae.</p>
+                    
+                    <h4>📜 O Processo:</h4>
+                    <ul>
+                        <li><strong>Exame obrigatório:</strong> Todo bebê era apresentado aos anciãos</li>
+                        <li><strong>Critérios militares:</strong> Avaliação baseada na capacidade futura para guerra</li>
+                        <li><strong>Decisão final:</strong> Morte imediata ou criação pela família</li>
+                    </ul>
+                    
+                    <h4>🎯 Legado Histórico:</h4>
+                    <p>Esta prática influenciou outros povos gregos e estabeleceu um precedente de "eugenia" que ressurgiria tragicamente na história moderna.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Plutarco - "Vida de Licurgo"; Aristóteles - "Política"
+                    </div>
+                `
+            },
+            egypt: {
+                title: "🏺 Egito Antigo: Inclusão Surpreendente",
+                content: `
+                    <h3>Uma Sociedade Mais Tolerante</h3>
+                    <p>Contrariando outros povos da antiguidade, o Egito demonstrava maior tolerância com pessoas com deficiência.</p>
+                    
+                    <h4>🔍 Evidências Arqueológicas:</h4>
+                    <ul>
+                        <li><strong>Múmias preservadas:</strong> Corpos com deficiência mumificados com cuidado</li>
+                        <li><strong>Arte representativa:</strong> Pinturas mostrando pessoas com nanismo em posições respeitadas</li>
+                        <li><strong>Papiros médicos:</strong> Tratamentos e cuidados especializados</li>
+                    </ul>
+                    
+                    <h4>👑 Casos Notáveis:</h4>
+                    <p><strong>Seneb:</strong> Um homem com nanismo que foi sacerdote e funcionário real, retratado em estatuária junto à família.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Museu Egípcio do Cairo; Papiro Edwin Smith
+                    </div>
+                `
+            },
+            medieval: {
+                title: "⛪ Idade Média: Entre Caridade e Exclusão",
+                content: `
+                    <h3>O Paradigma Religioso</h3>
+                    <p>A Igreja Católica dominava a interpretação sobre deficiência, vista como castigo divino pelos pecados ou teste de fé.</p>
+                    
+                    <h4>📿 Concepções Religiosas:</h4>
+                    <ul>
+                        <li><strong>Castigo divino:</strong> Deficiência como punição pelos pecados</li>
+                        <li><strong>Teste de fé:</strong> Sofrimento para purificação da alma</li>
+                        <li><strong>Caridade cristã:</strong> Obrigação de cuidar dos "menos afortunados"</li>
+                    </ul>
+                    
+                    <h4>🏥 Institucionalização:</h4>
+                    <p>Mosteiros e hospícios se tornaram os primeiros "cuidadores" organizados, mas com foco na caridade, não na inclusão.</p>
+                    
+                    <h4>📚 Mudança Gradual:</h4>
+                    <p>Final da Idade Média vê primeiros hospitais especializados e início da medicina como ciência.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Documentos eclesiásticos; Crônicas medievais
+                    </div>
+                `
+            },
+            braille: {
+                title: "👨‍🦯 Louis Braille: Revolução na Educação",
+                content: `
+                    <h3>Do Acidente à Genialidade</h3>
+                    <p>Louis Braille (1809-1852) perdeu a visão aos 3 anos em um acidente na oficina do pai. Aos 20 anos, revolucionou a educação de pessoas cegas.</p>
+                    
+                    <h4>💡 A Invenção:</h4>
+                    <ul>
+                        <li><strong>Sistema de 6 pontos:</strong> Baseado no código militar de Charles Barbier</li>
+                        <li><strong>63 combinações:</strong> Suficientes para letras, números e pontuação</li>
+                        <li><strong>Leitura tátil:</strong> Velocidade comparável à leitura visual</li>
+                    </ul>
+                    
+                    <h4>🏫 Impacto Educacional:</h4>
+                    <p>Permitiu que pessoas cegas acessassem literatura, matemática e música de forma autônoma pela primeira vez na história.</p>
+                    
+                    <h4>🌍 Expansão Global:</h4>
+                    <p>Hoje o Braille é usado em mais de 130 países, adaptado para diversas línguas.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Instituto Nacional de Jovens Cegos, Paris; UNESCO
+                    </div>
+                `
+            },
+            wwii: {
+                title: "💀 Programa T4: O Horror Nazi",
+                content: `
+                    <h3>A "Solução Final" para Pessoas com Deficiência</h3>
+                    <p>Entre 1939-1941, o regime nazista executou sistematicamente pessoas com deficiência no "Programa de Eutanásia T4".</p>
+                    
+                    <h4>📊 Os Números do Horror:</h4>
+                    <ul>
+                        <li><strong>275.000+ mortes:</strong> Pessoas com deficiência assassinadas</li>
+                        <li><strong>6 centros de extermínio:</strong> Especificamente para este fim</li>
+                        <li><strong>Primeiro uso:</strong> Câmaras de gás depois usadas no Holocausto</li>
+                    </ul>
+                    
+                    <h4>⚖️ Justificativas Pseudocientíficas:</h4>
+                    <p>Baseadas em eugenia e darwinismo social distorcido, alegando "purificação racial" e economia de recursos.</p>
+                    
+                    <h4>🕊️ Legado:</h4>
+                    <p>Este genocídio levou diretamente à criação dos tribunais de Nuremberg e às primeiras declarações de direitos humanos universais.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Arquivo Federal Alemão; Memorial do Holocausto (EUA)
+                    </div>
+                `
+            },
+            un1971: {
+                title: "🌍 ONU 1971: Primeira Declaração Global",
+                content: `
+                    <h3>Marco Inicial dos Direitos Humanos</h3>
+                    <p>A Declaração dos Direitos das Pessoas com Deficiência Mental (1971) foi o primeiro documento internacional específico sobre o tema.</p>
+                    
+                    <h4>📜 Princípios Estabelecidos:</h4>
+                    <ul>
+                        <li><strong>Direitos fundamentais:</strong> Mesmos direitos que todas as pessoas</li>
+                        <li><strong>Proteção legal:</strong> Contra exploração e tratamento degradante</li>
+                        <li><strong>Cuidado adequado:</strong> Tratamento e serviços apropriados</li>
+                    </ul>
+                    
+                    <h4>🎯 Limitações:</h4>
+                    <p>Focou apenas em deficiências mentais e manteve linguagem paternalista ("proteção" vs "direitos").</p>
+                    
+                    <h4>🌱 Semente do Futuro:</h4>
+                    <p>Pavimentou o caminho para documentos mais abrangentes, culminando na Convenção de 2006.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Resolução 2856 (XXVI) da Assembleia Geral da ONU
+                    </div>
+                `
+            },
+            ada1990: {
+                title: "🇺🇸 ADA 1990: Revolução Legal",
+                content: `
+                    <h3>A Lei Mais Abrangente do Mundo</h3>
+                    <p>A Americans with Disabilities Act (ADA) foi assinada pelo presidente George H.W. Bush em 26 de julho de 1990.</p>
+                    
+                    <h4>🏛️ Áreas Cobertas:</h4>
+                    <ul>
+                        <li><strong>Emprego:</strong> Proibição de discriminação no trabalho</li>
+                        <li><strong>Serviços públicos:</strong> Acessibilidade obrigatória</li>
+                        <li><strong>Acomodações públicas:</strong> Hotéis, restaurantes, cinemas</li>
+                        <li><strong>Telecomunicações:</strong> Serviços adaptados</li>
+                    </ul>
+                    
+                    <h4>⚡ Impacto Imediato:</h4>
+                    <p>Transformou fisicamente os EUA: rampas, elevadores, banheiros adaptados, tecnologias assistivas.</p>
+                    
+                    <h4>🌍 Influência Global:</h4>
+                    <p>Serviu de modelo para mais de 40 países, incluindo o Brasil (LBI 2015).</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Arquivo Nacional dos EUA; Departamento de Justiça (ADA.gov)
+                    </div>
+                `
+            },
+            un2006: {
+                title: "🌍 Convenção ONU 2006: Paradigma dos Direitos",
+                content: `
+                    <h3>Primeiro Tratado Vinculante</h3>
+                    <p>A Convenção sobre os Direitos das Pessoas com Deficiência mudou o paradigma mundial: de caridade para direitos humanos.</p>
+                    
+                    <h4>🎯 Princípios Revolucionários:</h4>
+                    <ul>
+                        <li><strong>Modelo social:</strong> Deficiência como interação com barreiras</li>
+                        <li><strong>Nada sobre nós, sem nós:</strong> Participação ativa das PcD</li>
+                        <li><strong>Vida independente:</strong> Direito à autonomia total</li>
+                        <li><strong>Acessibilidade universal:</strong> Design para todos</li>
+                    </ul>
+                    
+                    <h4>📊 Adesão Mundial:</h4>
+                    <p>185 países ratificaram (incluindo Brasil em 2008 com status constitucional).</p>
+                    
+                    <h4>⚖️ Mecanismo de Controle:</h4>
+                    <p>Comitê da ONU monitora implementação e julga violações.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> ONU - Treaty Collection; Decreto 6.949/2009 (Brasil)
+                    </div>
+                `
+            },
+            cf1988: {
+                title: "🇧🇷 Constituição 1988: Marco Brasileiro",
+                content: `
+                    <h3>A "Constituição Cidadã"</h3>
+                    <p>Pela primeira vez na história do Brasil, uma Constituição dedicou artigos específicos aos direitos das pessoas com deficiência.</p>
+                    
+                    <h4>📜 Artigos Fundamentais:</h4>
+                    <ul>
+                        <li><strong>Art. 7º, XXXI:</strong> Proibição de discriminação no trabalho</li>
+                        <li><strong>Art. 23, II:</strong> Competência comum para cuidar da saúde e assistência</li>
+                        <li><strong>Art. 208, III:</strong> Atendimento educacional especializado</li>
+                        <li><strong>Art. 227, §1º, II:</strong> Criação de programas de prevenção</li>
+                    </ul>
+                    
+                    <h4>🏗️ Base Legal:</h4>
+                    <p>Forneceu o fundamento constitucional para todas as leis posteriores (Lei de Cotas, LBI, etc.).</p>
+                    
+                    <h4>👥 Participação Social:</h4>
+                    <p>Resultado da mobilização de organizações de pessoas com deficiência durante a Assembleia Constituinte.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Constituição Federal de 1988; Anais da Assembleia Constituinte
+                    </div>
+                `
+            },
+            cotas1991: {
+                title: "🇧🇷 Lei de Cotas 1991: Abertura do Mercado",
+                content: `
+                    <h3>Lei 8.213/91: Pioneirismo Mundial</h3>
+                    <p>O Brasil foi um dos primeiros países a estabelecer cotas obrigatórias para pessoas com deficiência no setor privado.</p>
+                    
+                    <h4>📊 Percentuais por Tamanho:</h4>
+                    <ul>
+                        <li><strong>100 a 200 funcionários:</strong> 2% das vagas</li>
+                        <li><strong>201 a 500 funcionários:</strong> 3% das vagas</li>
+                        <li><strong>501 a 1000 funcionários:</strong> 4% das vagas</li>
+                        <li><strong>Mais de 1000 funcionários:</strong> 5% das vagas</li>
+                    </ul>
+                    
+                    <h4>📈 Resultados Atuais:</h4>
+                    <p>Mais de 400.000 pessoas com deficiência empregadas formalmente via Lei de Cotas.</p>
+                    
+                    <h4>⚖️ Fiscalização:</h4>
+                    <p>Ministério do Trabalho fiscaliza cumprimento; multas podem chegar a R$ 200.000.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Lei 8.213/1991; Relatórios MTE; RAIS/CAGED
+                    </div>
+                `
+            },
+            libras2002: {
+                title: "🇧🇷 Libras 2002: Língua Oficial",
+                content: `
+                    <h3>Lei 10.436/2002: Reconhecimento Histórico</h3>
+                    <p>O Brasil reconhece oficialmente a Língua Brasileira de Sinais como meio legal de comunicação.</p>
+                    
+                    <h4>🤟 Conquistas da Lei:</h4>
+                    <ul>
+                        <li><strong>Língua oficial:</strong> Reconhecimento como meio legal de comunicação</li>
+                        <li><strong>Educação bilíngue:</strong> Libras como primeira língua do surdo</li>
+                        <li><strong>Formação de intérpretes:</strong> Profissionalização da interpretação</li>
+                        <li><strong>Serviços públicos:</strong> Obrigatoriedade de intérpretes</li>
+                    </ul>
+                    
+                    <h4>🏫 Decreto 5.626/2005:</h4>
+                    <p>Regulamentou a lei, tornando Libras disciplina obrigatória em cursos de formação de professores.</p>
+                    
+                    <h4>📺 Impacto Cultural:</h4>
+                    <p>TV, eventos públicos e educação passaram a incluir interpretação, valorizando a cultura surda.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Lei 10.436/2002; Decreto 5.626/2005; FENEIS
+                    </div>
+                `
+            },
+            lbi2015: {
+                title: "🇧🇷 LBI 2015: Lei Brasileira de Inclusão",
+                content: `
+                    <h3>Estatuto da Pessoa com Deficiência</h3>
+                    <p>A Lei 13.146/2015 é considerada uma das legislações mais avançadas do mundo sobre direitos das pessoas com deficiência.</p>
+                    
+                    <h4>⚖️ Principais Avanços:</h4>
+                    <ul>
+                        <li><strong>Capacidade legal plena:</strong> Fim das interdições totais</li>
+                        <li><strong>Criminalização:</strong> Discriminação como crime (1-3 anos)</li>
+                        <li><strong>Auxílio-inclusão:</strong> Benefício para entrada no mercado</li>
+                        <li><strong>Acessibilidade digital:</strong> Sites e aplicativos acessíveis</li>
+                    </ul>
+                    
+                    <h4>🏠 Vida Independente:</h4>
+                    <p>Garantiu o direito à moradia independente e constituição de família.</p>
+                    
+                    <h4>🎓 Educação Inclusiva:</h4>
+                    <p>Reforçou o direito à educação inclusiva em todos os níveis.</p>
+                    
+                    <h4>⚡ Implementação:</h4>
+                    <p>Em vigor desde janeiro de 2016, ainda em processo de implementação plena.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> Lei 13.146/2015; Relatório SDPcD; CNJ
+                    </div>
+                `
+            },
+            today2025: {
+                title: "📊 2025: O Cenário Atual",
+                content: `
+                    <h3>Avanços e Desafios Persistentes</h3>
+                    <p>Apesar dos marcos legais, a realidade mostra que a luta contra o capacitismo continua urgente.</p>
+                    
+                    <h4>📈 Conquistas Positivas:</h4>
+                    <ul>
+                        <li><strong>87% inclusão escolar:</strong> vs 47% em 2007</li>
+                        <li><strong>400k+ empregos formais:</strong> Via Lei de Cotas</li>
+                        <li><strong>Marco legal robusto:</strong> LBI entre as melhores do mundo</li>
+                        <li><strong>Conscientização crescente:</strong> Debate público sobre capacitismo</li>
+                    </ul>
+                    
+                    <h4>⚠️ Desafios Atuais (2023):</h4>
+                    <ul>
+                        <li><strong>394.472 violações:</strong> Crescimento de 50% vs 2022</li>
+                        <li><strong>67% na pobreza:</strong> Quase dobro da média nacional</li>
+                        <li><strong>Baixa implementação:</strong> Muitas leis não saem do papel</li>
+                        <li><strong>Barreiras atitudinais:</strong> Capacitismo ainda naturalizado</li>
+                    </ul>
+                    
+                    <h4>🎯 Próximos Passos:</h4>
+                    <p>Foco na implementação efetiva das leis existentes e combate ao capacitismo estrutural.</p>
+                    
+                    <div class="timeline-sources">
+                        <strong>Fontes:</strong> IBGE 2022; MDH 2023; Relatório CNJ 2024
+                    </div>
+                `
+            }
+        };
+
+        // Controle de períodos
+        function filterPeriod(period) {
+            const buttons = document.querySelectorAll('.period-button');
+            const items = document.querySelectorAll('.timeline-item');
+            
+            // Atualiza botões
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Mostra/esconde itens
+            items.forEach(item => {
+                if (period === 'all' || item.classList.contains(period)) {
+                    item.style.display = 'block';
+                    setTimeout(() => item.classList.add('visible'), 100);
+                } else {
+                    item.classList.remove('visible');
+                    setTimeout(() => item.style.display = 'none', 300);
+                }
+            });
+        }
+
+        // Modal
+        function openModal(id) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            const data = modalData[id];
+            
+            if (data) {
+                content.innerHTML = `
+                    <h2>${data.title}</h2>
+                    ${data.content}
+                `;
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Animação ao scroll
+        function animateOnScroll() {
+            const items = document.querySelectorAll('.timeline-item');
+            
+            items.forEach(item => {
+                const rect = item.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight * 0.8;
+                
+                if (isVisible) {
+                    item.classList.add('visible');
+                }
+            });
+        }
+
+        // Event listeners
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('modal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(animateOnScroll, 500);
+            
+            // Mostra todos os itens inicialmente
+            const items = document.querySelectorAll('.timeline-item');
+            items.forEach(item => {
+                item.style.display = 'block';
+            });
+        });
+    </script>
+
+</body></html>

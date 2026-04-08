@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<!-- saved from url=(0137)file:///D:/UNIVESP/2025/PROJETO%20SedPCD/CAPACITISMO/MODULO%201/MATERIAIS/Quiz%20Reflexivo_%20Reconhecendo%20Atitudes%20Capacitistas.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Reflexivo: Reconhecendo Atitudes Capacitistas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .quiz-content {
+            padding: 40px 30px;
+        }
+
+        .intro-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #28a745;
+        }
+
+        .intro-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intro-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            color: #856404;
+            padding-left: 20px;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .start-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .progress-container {
+            background: #e9ecef;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #ff6b6b, #ffa500);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin: 10px 0;
+            color: #666;
+            font-weight: bold;
+            display: none;
+        }
+
+        .question-container {
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .question-card {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .situation {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+            margin-bottom: 25px;
+        }
+
+        .situation-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .situation-text {
+            color: #555;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f8ff;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+
+        .option.incorrect {
+            border-color: #dc3545;
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        }
+
+        .option-letter {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: #28a745;
+        }
+
+        .option.incorrect .option-letter {
+            background: #dc3545;
+        }
+
+        .option-text {
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left: 5px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-left: 5px solid #dc3545;
+        }
+
+        .feedback.neutral {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 5px solid #ffc107;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feedback-text {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .reflection {
+            background: rgba(255,255,255,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .reflection-title {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .score-excellent {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .score-good {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        }
+
+        .score-needs-improvement {
+            background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+        }
+
+        .results-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .results-text {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .tips-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .tips-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .tip {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .container { margin: 10px; }
+            .header { padding: 30px 20px; }
+            .header h1 { font-size: 2em; }
+            .quiz-content { padding: 30px 20px; }
+            .buttons { flex-direction: column; }
+        }
+    </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧩 Quiz Reflexivo</h1>
+            <p>Reconhecendo Atitudes Capacitistas</p>
+        </div>
+        
+        <div class="quiz-content">
+            <div class="intro-section" id="introSection" style="display: block;">
+                <div class="intro-title">
+                    <span>💭</span>
+                    Como você reagiria nestas situações?
+                </div>
+                <div class="intro-text">
+                    Este quiz apresenta 10 situações cotidianas para reflexão sobre atitudes que podem ser capacitistas. Não há respostas "certas" ou "erradas" - o objetivo é promover autoconhecimento e consciência sobre nossos comportamentos inconscientes.
+                </div>
+                
+                <div class="instructions">
+                    <h3>📋 Instruções:</h3>
+                    <ul>
+                        <li>Leia cada situação com atenção</li>
+                        <li>Escolha a resposta que mais se aproxima de como você reagiria</li>
+                        <li>Após cada resposta, leia o feedback com reflexão</li>
+                        <li>Ao final, você receberá dicas personalizadas</li>
+                    </ul>
+                </div>
+
+                <button class="start-button" onclick="startQuiz()">🚀 Iniciar Quiz</button>
+            </div>
+
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar" id="progressBar" style="width: 10%;"></div>
+            </div>
+            <div class="progress-text" id="progressText" style="display: none;">Questão 1 de 10</div>
+
+            <div id="questionsContainer" style="display: block;"></div>
+
+            <div class="results" id="results">
+                <div class="score-circle score-excellent" id="scoreCircle">
+                    <span id="scoreText">100%</span>
+                </div>
+                <div class="results-title" id="resultsTitle">🌟 Parabéns! Você tem uma ótima consciência sobre capacitismo!</div>
+                <div class="results-text" id="resultsText">Suas respostas demonstram conhecimento sobre práticas inclusivas e respeito às pessoas com deficiência. Continue sendo um exemplo de inclusão!</div>
+                
+                <div class="tips-section">
+                    <div class="tips-title">💡 Suas Dicas Personalizadas:</div>
+                    <div id="personalizedTips"><div class="tip">🌟 <strong>Multiplicador:</strong> Compartilhe seu conhecimento! Eduque outros sobre práticas inclusivas em seu círculo social e profissional.</div><div class="tip">🎯 <strong>Liderança inclusiva:</strong> Use sua consciência para propor melhorias de acessibilidade e inclusão nos ambientes que frequenta.</div><div class="tip">🏢 <strong>No trabalho:</strong> Proponha discussões sobre inclusão e acessibilidade em sua organização ou escola.</div><div class="tip">🎬 <strong>Mídia consciente:</strong> Questione representações capacitistas em filmes, novelas e publicidade.</div><div class="tip">💬 <strong>Diálogo aberto:</strong> Converse com familiares e amigos sobre o que aprendeu, promovendo reflexões sobre inclusão.</div></div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-primary" onclick="restartQuiz()">🔄 Refazer Quiz</button>
+                    <button class="btn btn-secondary">📚 Continuar Módulo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                situation: {
+                    title: "Na rua - Pessoa cega esperando na esquina",
+                    text: "Você vê uma pessoa cega parada na esquina com uma bengala. Ela não pediu ajuda, mas você percebe que está ali há alguns minutos."
+                },
+                question: "Como você reagiria?",
+                options: [
+                    {
+                        text: "Imediatamente pegaria no braço dela e a ajudaria a atravessar a rua",
+                        type: "capacitista",
+                        explanation: "Esta atitude é capacitista porque presume que a pessoa precisa de ajuda sem perguntar. Pessoas cegas têm autonomia e podem estar esperando um transporte, um amigo, ou simplesmente descansando."
+                    },
+                    {
+                        text: "Perguntaria: 'Posso ajudá-la em alguma coisa?'",
+                        type: "correto",
+                        explanation: "Perfeito! Oferecer ajuda de forma respeitosa permite que a pessoa mantenha sua autonomia e escolha se quer ou não assistência."
+                    },
+                    {
+                        text: "Passaria sem fazer nada, para não incomodar",
+                        type: "neutro",
+                        explanation: "Embora não seja capacitista, oferecer ajuda de forma respeitosa é sempre bem-vindo. A chave é perguntar antes de agir."
+                    }
+                ],
+                reflection: "Pessoas com deficiência visual desenvolvem habilidades de orientação e mobilidade. Sempre pergunte antes de ajudar - elas sabem quando precisam de assistência."
+            },
+            {
+                id: 2,
+                situation: {
+                    title: "No trabalho - Colega em cadeira de rodas",
+                    text: "Um novo colega em cadeira de rodas se junta à sua equipe. Durante o coffee break, você quer iniciar uma conversa."
+                },
+                question: "Sobre o que você falaria primeiro?",
+                options: [
+                    {
+                        text: "Perguntaria sobre a cadeira de rodas e o que aconteceu com ele",
+                        type: "capacitista",
+                        explanation: "Falar imediatamente sobre a deficiência reduz a pessoa apenas a essa característica. É invasivo e desnecessário."
+                    },
+                    {
+                        text: "Falaria sobre trabalho, hobbies, interesses comuns - como faria com qualquer colega",
+                        type: "correto",
+                        explanation: "Excelente! Tratar a pessoa naturalmente, focando em interesses comuns, é a abordagem mais inclusiva e respeitosa."
+                    },
+                    {
+                        text: "Elogiaria sua 'força' e 'coragem' por trabalhar",
+                        type: "capacitista",
+                        explanation: "Embora bem-intencionado, este comportamento é capacitista. Trabalhar é normal para qualquer pessoa - não é ato de coragem especial."
+                    }
+                ],
+                reflection: "Pessoas com deficiência são, antes de tudo, pessoas. Elas têm os mesmos interesses, sonhos e características que qualquer um."
+            },
+            {
+                id: 3,
+                situation: {
+                    title: "Na família - Adolescente com síndrome de Down",
+                    text: "Em uma reunião familiar, seu primo de 16 anos com síndrome de Down quer participar da conversa dos adultos sobre política."
+                },
+                question: "Como você reagiria?",
+                options: [
+                    {
+                        text: "Mudaria de assunto para algo 'mais adequado para ele'",
+                        type: "capacitista",
+                        explanation: "Isso é infantilização. Pessoas com síndrome de Down podem ter opiniões políticas e devem ser respeitadas como os adolescentes que são."
+                    },
+                    {
+                        text: "Incluiria ele na conversa normalmente, adaptando a linguagem se necessário",
+                        type: "correto",
+                        explanation: "Perfeito! Incluir respeitosamente, sem infantilizar, reconhece sua capacidade de participar de discussões relevantes."
+                    },
+                    {
+                        text: "Falaria com ele usando diminutivos e voz infantilizada",
+                        type: "capacitista",
+                        explanation: "Infantilização é uma forma comum de capacitismo. Pessoas com deficiência intelectual merecem ser tratadas de acordo com sua idade."
+                    }
+                ],
+                reflection: "A síndrome de Down não impede que uma pessoa tenha opiniões e interesses. Adapte a comunicação se necessário, mas sempre respeitando a idade da pessoa."
+            },
+            {
+                id: 4,
+                situation: {
+                    title: "No restaurante - Cliente surdo",
+                    text: "Você está em um restaurante e observa o garçom tentando atender um cliente surdo. O garçom parece confuso e levanta a voz."
+                },
+                question: "Como você reagiria?",
+                options: [
+                    {
+                        text: "Não se envolveria, pois não é da sua conta",
+                        type: "neutro",
+                        explanation: "Embora seja uma postura neutra, intervir educadamente pode ajudar a melhorar a situação para todos."
+                    },
+                    {
+                        text: "Sugeriria ao garçom usar papel e caneta ou gestos simples",
+                        type: "correto",
+                        explanation: "Ótima atitude! Sugerir alternativas de comunicação de forma respeitosa ajuda todos os envolvidos."
+                    },
+                    {
+                        text: "Assumiria o atendimento, falando pelo cliente",
+                        type: "capacitista",
+                        explanation: "Mesmo bem-intencionado, assumir o controle retira a autonomia da pessoa surda. Melhor ajudar facilitando a comunicação."
+                    }
+                ],
+                reflection: "Pessoas surdas são perfeitamente capazes de se comunicar. O problema geralmente está na falta de preparo dos prestadores de serviço."
+            },
+            {
+                id: 5,
+                situation: {
+                    title: "Nas redes sociais - Post 'inspiracional'",
+                    text: "Um amigo compartilha um vídeo de uma pessoa com deficiência fazendo atividades cotidianas com a legenda 'Se ele consegue, você também consegue!'"
+                },
+                question: "Como você reagiria?",
+                options: [
+                    {
+                        text: "Compartilharia também, porque é motivacional",
+                        type: "capacitista",
+                        explanation: "Isso é 'inspiration porn' - usar pessoas com deficiência como objetos de inspiração, reduzindo-as a ferramentas motivacionais."
+                    },
+                    {
+                        text: "Comentaria educadamente sobre por que essa abordagem pode ser problemática",
+                        type: "correto",
+                        explanation: "Excelente! Educar sobre inspiration porn ajuda a conscientizar sobre formas sutis de capacitismo."
+                    },
+                    {
+                        text: "Ignoraria o post completamente",
+                        type: "neutro",
+                        explanation: "Embora não seja prejudicial, é uma oportunidade perdida de educar sobre capacitismo sutil."
+                    }
+                ],
+                reflection: "Pessoas com deficiência vivem suas vidas normalmente. Transformá-las em 'inspiração' apenas por existirem é uma forma de objetificação."
+            },
+            {
+                id: 6,
+                situation: {
+                    title: "No trabalho - Reunião com intérprete",
+                    text: "Durante uma reunião com um colega surdo e intérprete de Libras, você precisa fazer uma pergunta ao colega."
+                },
+                question: "Para quem você dirigiria a pergunta?",
+                options: [
+                    {
+                        text: "Para o intérprete, pedindo para ele perguntar",
+                        type: "capacitista",
+                        explanation: "O intérprete é apenas um facilitador da comunicação. Fale diretamente com a pessoa surda."
+                    },
+                    {
+                        text: "Diretamente para o colega surdo, mantendo contato visual com ele",
+                        type: "correto",
+                        explanation: "Perfeito! Sempre se dirija à pessoa com quem você quer falar, não ao intérprete."
+                    },
+                    {
+                        text: "Escreveria a pergunta em um papel",
+                        type: "neutro",
+                        explanation: "Não é necessário quando há intérprete presente. Use a interpretação - é para isso que ela serve."
+                    }
+                ],
+                reflection: "Intérpretes são pontes de comunicação, não intermediários. A conversa acontece entre você e a pessoa surda."
+            },
+            {
+                id: 7,
+                situation: {
+                    title: "Na rua - Vaga de estacionamento",
+                    text: "Você precisa estacionar e vê uma vaga para pessoas com deficiência vazia. Será 'só rapidinho' para pegar algo na farmácia."
+                },
+                question: "O que você faria?",
+                options: [
+                    {
+                        text: "Estacionaria, já que é rapidinho e não tem ninguém precisando",
+                        type: "capacitista",
+                        explanation: "Usar vagas reservadas, mesmo 'rapidinho', é ilegal e capacitista. Essas vagas precisam estar sempre disponíveis."
+                    },
+                    {
+                        text: "Procuraria outra vaga, mesmo que mais distante",
+                        type: "correto",
+                        explanation: "Correto! Respeitar vagas reservadas é fundamental para garantir acessibilidade."
+                    },
+                    {
+                        text: "Estacionaria mas deixaria alguém no carro para sair se necessário",
+                        type: "capacitista",
+                        explanation: "Ainda é uso indevido da vaga. O espaço deve estar livre para quem realmente precisa."
+                    }
+                ],
+                reflection: "Vagas reservadas não são 'privilégios', são necessidades. Uma pessoa com deficiência pode precisar dessa vaga a qualquer momento."
+            },
+            {
+                id: 8,
+                situation: {
+                    title: "Na conversa - Expressões do dia a dia",
+                    text: "Durante uma conversa casual, um amigo usa a expressão 'isso é coisa de louco' para se referir a algo absurdo."
+                },
+                question: "Como você reagiria?",
+                options: [
+                    {
+                        text: "Não daria importância, são só expressões comuns",
+                        type: "capacitista",
+                        explanation: "Expressões capacitistas normalizam preconceitos. Mesmo 'comuns', elas reforçam estereótipos negativos."
+                    },
+                    {
+                        text: "Comentaria sobre como essas expressões podem ser ofensivas",
+                        type: "correto",
+                        explanation: "Ótimo! Questionar expressões capacitistas ajuda a conscientizar sobre como a linguagem pode perpetuar preconceitos."
+                    },
+                    {
+                        text: "Mudaria de assunto desconfortavelmente",
+                        type: "neutro",
+                        explanation: "Compreensível, mas é uma oportunidade perdida de educação."
+                    }
+                ],
+                reflection: "Nossa linguagem cotidiana está cheia de expressões capacitistas. Questionar essas expressões ajuda a criar consciência."
+            },
+            {
+                id: 9,
+                situation: {
+                    title: "No cinema - Pessoa com deficiência visual",
+                    text: "No cinema, você percebe uma pessoa cega procurando seu assento. Os funcionários estão ocupados."
+                },
+                question: "Como você agiria?",
+                options: [
+                    {
+                        text: "Pegaria no braço dela e a conduziria ao assento",
+                        type: "capacitista",
+                        explanation: "Nunca toque uma pessoa sem permissão. Isso pode assustá-la e é desrespeitoso."
+                    },
+                    {
+                        text: "Ofereceria ajuda perguntando: 'Posso ajudá-la a encontrar seu lugar?'",
+                        type: "correto",
+                        explanation: "Excelente! Oferecer ajuda verbalmente permite que a pessoa aceite ou recuse."
+                    },
+                    {
+                        text: "Chamaria um funcionário para ajudá-la",
+                        type: "neutro",
+                        explanation: "Não é errado, mas você mesmo pode oferecer ajuda diretamente."
+                    }
+                ],
+                reflection: "Pessoas com deficiência visual desenvolvem excelente orientação espacial. Orientação verbal clara é mais útil que toques."
+            },
+            {
+                id: 10,
+                situation: {
+                    title: "Na família - Evento especial",
+                    text: "Você está organizando uma festa de família e tem um parente com deficiência. Está planejando as atividades."
+                },
+                question: "Como incluiria essa pessoa no planejamento?",
+                options: [
+                    {
+                        text: "Planejaria atividades 'especiais' só para ela",
+                        type: "capacitista",
+                        explanation: "Segregar em atividades 'especiais' não é inclusão. O objetivo é adaptar para que todos participem juntos."
+                    },
+                    {
+                        text: "Perguntaria diretamente o que ela gostaria e que adaptações seriam necessárias",
+                        type: "correto",
+                        explanation: "Perfeito! Ninguém melhor que a própria pessoa para dizer suas necessidades e preferências."
+                    },
+                    {
+                        text: "Planejaria normalmente, já que ela 'se vira' sozinha",
+                        type: "neutro",
+                        explanation: "Embora reconheça autonomia, pequenas adaptações podem tornar a experiência mais confortável."
+                    }
+                ],
+                reflection: "Inclusão real significa que todos podem participar das mesmas atividades. Pequenas adaptações fazem toda a diferença."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = [];
+        let score = 0;
+        let quizStarted = false;
+
+        function startQuiz() {
+            quizStarted = true;
+            document.getElementById('introSection').style.display = 'none';
+            document.getElementById('progressContainer').style.display = 'block';
+            document.getElementById('progressText').style.display = 'block';
+            showQuestion(currentQuestion);
+        }
+
+        function showQuestion(index) {
+            const container = document.getElementById('questionsContainer');
+            const question = questions[index];
+            
+            container.innerHTML = `
+                <div class="question-container active">
+                    <div class="question-card">
+                        <div class="question-number">Situação ${question.id} de ${questions.length}</div>
+                        
+                        <div class="situation">
+                            <div class="situation-title">📍 ${question.situation.title}</div>
+                            <div class="situation-text">"${question.situation.text}"</div>
+                        </div>
+                        
+                        <div class="question-text">${question.question}</div>
+                        
+                        <div class="options">
+                            ${question.options.map((option, i) => `
+                                <div class="option" onclick="selectOption(${i})">
+                                    <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+                                    <div class="option-text">${option.text}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="feedback" id="feedback"></div>
+                        
+                        <div class="buttons">
+                            <button class="btn btn-secondary" onclick="previousQuestion()" ${index === 0 ? 'disabled' : ''}>
+                                ← Anterior
+                            </button>
+                            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+                                ${index === questions.length - 1 ? 'Ver Resultado' : 'Próxima →'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+        }
+
+        function selectOption(optionIndex) {
+            const options = document.querySelectorAll('.option');
+            const question = questions[currentQuestion];
+            const selectedOption = question.options[optionIndex];
+            
+            // Remove seleção anterior
+            options.forEach(opt => opt.classList.remove('selected', 'correct', 'incorrect'));
+            
+            // Marca opção selecionada
+            options[optionIndex].classList.add('selected');
+            
+            // Marca todas as opções com feedback visual
+            question.options.forEach((opt, i) => {
+                if (opt.type === 'correto') {
+                    options[i].classList.add('correct');
+                } else if (opt.type === 'capacitista') {
+                    options[i].classList.add('incorrect');
+                }
+            });
+            
+            // Desabilita cliques adicionais
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            // Salva resposta
+            answers[currentQuestion] = {
+                questionId: question.id,
+                selectedOption: optionIndex,
+                type: selectedOption.type
+            };
+            
+            // Calcula pontuação
+            if (selectedOption.type === 'correto') score += 2;
+            else if (selectedOption.type === 'neutro') score += 1;
+            
+            // Mostra feedback
+            showFeedback(selectedOption, question.reflection);
+            
+            // Habilita botão próximo
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function showFeedback(selectedOption, reflection) {
+            const feedback = document.getElementById('feedback');
+            const isCorrect = selectedOption.type === 'correto';
+            const isNeutral = selectedOption.type === 'neutro';
+            
+            let feedbackClass = isCorrect ? 'correct' : (isNeutral ? 'neutral' : 'incorrect');
+            let icon = isCorrect ? '✅' : (isNeutral ? '💭' : '⚠️');
+            let title = isCorrect ? 'Excelente escolha!' : (isNeutral ? 'Resposta neutra' : 'Vamos refletir...');
+            
+            feedback.innerHTML = `
+                <div class="feedback-title">
+                    ${icon} ${title}
+                </div>
+                <div class="feedback-text">
+                    ${selectedOption.explanation}
+                </div>
+                <div class="reflection">
+                    <div class="reflection-title">💡 Para refletir:</div>
+                    ${reflection}
+                </div>
+            `;
+            
+            feedback.className = `feedback show ${feedbackClass}`;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+                
+                // Se já respondeu a questão anterior, mostra o feedback
+                if (answers[currentQuestion]) {
+                    const question = questions[currentQuestion];
+                    const answer = answers[currentQuestion];
+                    const selectedOption = question.options[answer.selectedOption];
+                    
+                    // Marca visualmente as opções
+                    setTimeout(() => {
+                        const options = document.querySelectorAll('.option');
+                        options[answer.selectedOption].classList.add('selected');
+                        
+                        question.options.forEach((opt, i) => {
+                            if (opt.type === 'correto') {
+                                options[i].classList.add('correct');
+                            } else if (opt.type === 'capacitista') {
+                                options[i].classList.add('incorrect');
+                            }
+                        });
+                        
+                        // Desabilita cliques
+                        options.forEach(opt => opt.style.pointerEvents = 'none');
+                        
+                        // Mostra feedback
+                        showFeedback(selectedOption, question.reflection);
+                        
+                        // Habilita botão próximo
+                        document.getElementById('nextBtn').disabled = false;
+                    }, 100);
+                }
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `Questão ${currentQuestion + 1} de ${questions.length}`;
+        }
+
+        function showResults() {
+            document.getElementById('questionsContainer').style.display = 'none';
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('progressText').style.display = 'none';
+            
+            const maxScore = questions.length * 2; // 2 pontos por questão correta
+            const percentage = Math.round((score / maxScore) * 100);
+            
+            const resultsDiv = document.getElementById('results');
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreText = document.getElementById('scoreText');
+            const resultsTitle = document.getElementById('resultsTitle');
+            const resultsText = document.getElementById('resultsText');
+            
+            // Define visual baseado na pontuação
+            let circleClass, title, description;
+            if (percentage >= 80) {
+                circleClass = 'score-excellent';
+                title = '🌟 Parabéns! Você tem uma ótima consciência sobre capacitismo!';
+                description = 'Suas respostas demonstram conhecimento sobre práticas inclusivas e respeito às pessoas com deficiência. Continue sendo um exemplo de inclusão!';
+            } else if (percentage >= 60) {
+                circleClass = 'score-good';
+                title = '👍 Bom trabalho! Você está no caminho certo!';
+                description = 'Você demonstra consciência sobre inclusão, mas ainda há espaço para crescimento. Continue aprendendo e questionando atitudes capacitistas.';
+            } else {
+                circleClass = 'score-needs-improvement';
+                title = '📚 Há muito a aprender, e isso é ótimo!';
+                description = 'Este quiz revelou oportunidades de crescimento. Não desanime - consciência sobre capacitismo é um processo contínuo de aprendizado.';
+            }
+            
+            scoreCircle.className = `score-circle ${circleClass}`;
+            scoreText.textContent = `${percentage}%`;
+            resultsTitle.textContent = title;
+            resultsText.textContent = description;
+            
+            // Gera dicas personalizadas
+            generatePersonalizedTips(percentage);
+            
+            resultsDiv.classList.add('show');
+        }
+
+        function generatePersonalizedTips(percentage) {
+            const tipsContainer = document.getElementById('personalizedTips');
+            let tips = [];
+            
+            // Analisa tipos de resposta para dicas específicas
+            const capacitistAnswers = answers.filter(a => a.type === 'capacitista').length;
+            const neutralAnswers = answers.filter(a => a.type === 'neutro').length;
+            const correctAnswers = answers.filter(a => a.type === 'correto').length;
+            
+            // Dicas baseadas no desempenho
+            if (capacitistAnswers > 3) {
+                tips.push("🗣️ <strong>Linguagem:</strong> Revise expressões do cotidiano que podem ser capacitistas. Pequenas mudanças na linguagem fazem grande diferença.");
+                tips.push("👂 <strong>Escuta ativa:</strong> Antes de 'ajudar', pergunte se a pessoa precisa de assistência. Respeite a autonomia das pessoas com deficiência.");
+            }
+            
+            if (neutralAnswers > 3) {
+                tips.push("💪 <strong>Seja proativo:</strong> Não ter atitudes capacitistas é bom, mas você pode ir além! Seja um defensor ativo da inclusão.");
+                tips.push("🤝 <strong>Intervenção educativa:</strong> Quando presenciar situações capacitistas, considere intervir de forma educativa e respeitosa.");
+            }
+            
+            if (percentage >= 80) {
+                tips.push("🌟 <strong>Multiplicador:</strong> Compartilhe seu conhecimento! Eduque outros sobre práticas inclusivas em seu círculo social e profissional.");
+                tips.push("🎯 <strong>Liderança inclusiva:</strong> Use sua consciência para propor melhorias de acessibilidade e inclusão nos ambientes que frequenta.");
+            } else if (percentage >= 60) {
+                tips.push("📖 <strong>Educação contínua:</strong> Continue estudando sobre capacitismo e direitos das pessoas com deficiência através de livros, documentários e cursos.");
+                tips.push("👥 <strong>Convívio diverso:</strong> Busque oportunidades de conviver com pessoas com deficiência para expandir sua perspectiva.");
+            } else {
+                tips.push("🔍 <strong>Autoconhecimento:</strong> Reflita sobre seus preconceitos inconscientes. Todos temos, o importante é reconhecê-los para mudá-los.");
+                tips.push("📱 <strong>Redes sociais:</strong> Siga perfis de pessoas com deficiência para aprender sobre suas experiências e perspectivas.");
+            }
+            
+            // Dicas gerais sempre presentes
+            tips.push("🏢 <strong>No trabalho:</strong> Proponha discussões sobre inclusão e acessibilidade em sua organização ou escola.");
+            tips.push("🎬 <strong>Mídia consciente:</strong> Questione representações capacitistas em filmes, novelas e publicidade.");
+            tips.push("💬 <strong>Diálogo aberto:</strong> Converse com familiares e amigos sobre o que aprendeu, promovendo reflexões sobre inclusão.");
+            
+            tipsContainer.innerHTML = tips.slice(0, 6).map(tip => `<div class="tip">${tip}</div>`).join('');
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = [];
+            score = 0;
+            quizStarted = false;
+            
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('introSection').style.display = 'block';
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('progressText').style.display = 'none';
+            document.getElementById('questionsContainer').innerHTML = '';
+            document.getElementById('questionsContainer').style.display = 'block';
+            
+            updateProgress();
+        }
+    </script>
+
+</body></html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/lacca/Downloads/infografico_capacitismo%20(3).html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Os Diferentes Tipos de Capacitismo - Infográfico Interativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-card.expanded {
+            transform: none;
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .category-description {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .subcategories {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .subcategories.visible {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subcategory {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .subcategory:hover {
+            background: #e9ecef;
+            border-left-color: #e74c3c;
+        }
+
+        .subcategory-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .examples {
+            color: #34495e;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        .intersectionality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .intersection-card {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .intersection-card:hover {
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .legend {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .explícito { background: #e74c3c; }
+        .sutil { background: #f39c12; }
+        .benevolente { background: #3498db; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .main-grid { grid-template-columns: 1fr; }
+            .category-card { padding: 20px; }
+            .modal-content { margin: 20px; width: calc(100% - 40px); }
+        }
+
+        .tutorial-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tutorial-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .start-tutorial {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+    </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body style="overflow: auto;">
+    <div class="container">
+        <header>
+            <h1>🧠 Os Diferentes Tipos de Capacitismo</h1>
+            <p class="subtitle">Mapa conceitual interativo para compreender as múltiplas faces do preconceito</p>
+        </header>
+
+        <div class="controls">
+            <button class="filter-btn active" data-filter="all">📊 Ver Todos</button>
+            <button class="filter-btn" data-filter="intensidade">🔍 Por Intensidade</button>
+            <button class="filter-btn" data-filter="contexto">🏢 Por Contexto</button>
+            <button class="filter-btn" data-filter="interseccional">🔄 Interseccional</button>
+            <button class="filter-btn" onclick="startTutorial()">❓ Tutorial</button>
+        </div>
+
+        <div class="main-grid" id="mainGrid">
+            <!-- CATEGORIZAÇÃO POR INTENSIDADE -->
+            <div class="category-card" data-category="intensidade" style="display: block; opacity: 1; transform: scale(1);">
+                <div class="category-header">
+                    <div class="category-icon">🔴</div>
+                    <div class="category-title">Capacitismo Explícito/Hostil</div>
+                </div>
+                <div class="category-description">
+                    Manifestações abertas e deliberadas de discriminação, facilmente identificáveis e intencionais.
+                </div>
+                <div class="subcategories">
+                    <div class="subcategory">
+                        <div class="subcategory-title">🚫 Exclusão Deliberada</div>
+                        <div>Negativa consciente de acesso a espaços, serviços ou oportunidades</div>
+                        <div class="examples">Ex: "Você não deveria estar aqui", proibir entrada em estabelecimentos</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">🗣️ Agressões Verbais</div>
+                        <div>Xingamentos, piadas ofensivas e comentários depreciativos diretos</div>
+                        <div class="examples">Ex: "Aleijado", "retardado", piadas sobre deficiências</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">💼 Discriminação Institucional Aberta</div>
+                        <div>Políticas explícitas que excluem pessoas com deficiência</div>
+                        <div class="examples">Ex: Anúncios de emprego "apenas pessoas sem deficiência"</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card expanded" data-category="intensidade" style="display: block; opacity: 1; transform: scale(1);">
+                <div class="category-header">
+                    <div class="category-icon">🟡</div>
+                    <div class="category-title">Capacitismo Sutil/Implícito</div>
+                </div>
+                <div class="category-description">
+                    Manifestações disfarçadas ou inconscientes, mais difíceis de identificar mas igualmente prejudiciais.
+                </div>
+                <div class="subcategories visible">
+                    <div class="subcategory">
+                        <div class="subcategory-title">👁️ Evitação de Contato</div>
+                        <div>Desconforto não verbalizado que resulta em isolamento social</div>
+                        <div class="examples">Ex: Evitar contato visual, falar apenas com acompanhante</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">🗨️ Microagressões Cotidianas</div>
+                        <div>Comentários "inocentes" que revelam preconceitos internalizados</div>
+                        <div class="examples">Ex: "Nossa, você dirige?", "Que bom que você trabalha!"</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">🤐 Silenciamento Sutil</div>
+                        <div>Ignorar opiniões ou diminuir a participação de forma indireta</div>
+                        <div class="examples">Ex: Não considerar sugestões, interromper constantemente</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card" data-category="intensidade" style="display: block; opacity: 1; transform: scale(1);">
+                <div class="category-header">
+                    <div class="category-icon">🟠</div>
+                    <div class="category-title">Capacitismo Benevolente/Paternalista</div>
+                </div>
+                <div class="category-description">
+                    "Ajuda" não solicitada que infantiliza, disfarçada de bondade mas prejudicial na essência.
+                </div>
+                <div class="subcategories">
+                    <div class="subcategory">
+                        <div class="subcategory-title">🦸 Narrativas de "Superação"</div>
+                        <div>Transformar pessoas com deficiência em objetos de inspiração</div>
+                        <div class="examples">Ex: "Nossa, que corajoso!", "Você é uma inspiração para todos nós!"</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">🤱 Infantilização</div>
+                        <div>Tratar adultos como crianças que precisam de proteção constante</div>
+                        <div class="examples">Ex: "Deixa que eu faço isso pra você", falar em tom infantil</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">🎭 Inspiration Porn</div>
+                        <div>Uso da imagem de pessoas com deficiência para "motivar" outros</div>
+                        <div class="examples">Ex: Memes motivacionais, reportagens sensacionalistas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIZAÇÃO POR CONTEXTO -->
+            <div class="category-card" data-category="contexto" style="display: block; opacity: 1; transform: scale(1);">
+                <div class="category-header">
+                    <div class="category-icon">👤</div>
+                    <div class="category-title">Capacitismo Individual</div>
+                </div>
+                <div class="category-description">
+                    Atitudes pessoais, preconceitos internos e comportamentos individuais discriminatórios.
+                </div>
+                <div class="subcategories">
+                    <div class="subcategory">
+                        <div class="subcategory-title">🧠 Preconceitos Internalizados</div>
+                        <div>Crenças pessoais sobre incapacidade e limitações</div>
+                        <div class="examples">Ex: "Pessoa com deficiência não consegue trabalhar direito"</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">😨 Desconforto Pessoal</div>
+                        <div>Ansiedade e evitação por não saber como interagir</div>
+                        <div class="examples">Ex: Fingir que não viu, atravessar a rua</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card" data-category="contexto" style="display: block; opacity: 1; transform: scale(1);">
+                <div class="category-header">
+                    <div class="category-icon">👥</div>
+                    <div class="category-title">Capacitismo Interpessoal</div>
+                </div>
+                <div class="category-description">
+                    Manifestações nas relações entre pessoas no cotidiano, família, amigos e colegas.
+                </div>
+                <div class="subcategories">
+                    <div class="subcategory">
+                        <div class="subcategory-title">👨‍👩‍👧‍👦 Relações Familiares</div>
+                        <div>Superproteção ou baixas expectativas dentro da família</div>
+                        <div class="examples">Ex: Não permitir namoro, decidir "pelo bem" da pessoa</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">🤝 Relações Sociais</div>
+                        <div>Exclusão de grupos, infantilização entre amigos</div>
+                        <div class="examples">Ex: Não convidar para festas, "proteger" de brincadeiras</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card" data-category="contexto" style="display: block; opacity: 1; transform: scale(1);">
+                <div class="category-header">
+                    <div class="category-icon">🏢</div>
+                    <div class="category-title">Capacitismo Institucional</div>
+                </div>
+                <div class="category-description">
+                    Políticas e práticas organizacionais que criam barreiras sistemáticas.
+                </div>
+                <div class="subcategories">
+                    <div class="subcategory">
+                        <div class="subcategory-title">🏥 Sistema de Saúde</div>
+                        <div>Atendimento inadequado e diagnostic overshadowing</div>
+                        <div class="examples">Ex: Atribuir todos os sintomas à deficiência</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">🏫 Sistema Educacional</div>
+                        <div>Baixas expectativas e segregação disfarçada</div>
+                        <div class="examples">Ex: "Facilitar" demais, não oferecer desafios adequados</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">💼 Ambiente de Trabalho</div>
+                        <div>Cumprimento apenas numérico de cotas</div>
+                        <div class="examples">Ex: Contratar sem oferecer crescimento profissional</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-card" data-category="contexto" style="display: block; opacity: 1; transform: scale(1);">
+                <div class="category-header">
+                    <div class="category-icon">🌍</div>
+                    <div class="category-title">Capacitismo Estrutural</div>
+                </div>
+                <div class="category-description">
+                    Sistemas sociais e culturais amplos que perpetuam a exclusão de forma sistêmica.
+                </div>
+                <div class="subcategories">
+                    <div class="subcategory">
+                        <div class="subcategory-title">🏛️ Políticas Públicas</div>
+                        <div>Leis e regulamentações que não consideram a diversidade</div>
+                        <div class="examples">Ex: Transporte público inacessível, calçadas inadequadas</div>
+                    </div>
+                    <div class="subcategory">
+                        <div class="subcategory-title">📺 Representação Midiática</div>
+                        <div>Invisibilidade ou representação estereotipada na mídia</div>
+                        <div class="examples">Ex: Falta de personagens com deficiência, narrativas limitadas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERSECCIONALIDADES -->
+            <div class="category-card" data-category="interseccional" style="display: block; opacity: 1; transform: scale(1);">
+                <div class="category-header">
+                    <div class="category-icon">🔄</div>
+                    <div class="category-title">Interseccionalidades</div>
+                </div>
+                <div class="category-description">
+                    Como o capacitismo se combina com outras formas de discriminação, criando opressões múltiplas.
+                </div>
+                <div class="subcategories">
+                    <div class="intersectionality-grid">
+                        <div class="intersection-card">
+                            <strong>♀️ Capacitismo + Machismo</strong>
+                            <p>Mulheres com deficiência enfrentam dupla discriminação: pela deficiência e pelo gênero</p>
+                        </div>
+                        <div class="intersection-card">
+                            <strong>✊🏿 Capacitismo + Racismo</strong>
+                            <p>Pessoas negras com deficiência sofrem preconceitos sobrepostos e amplificados</p>
+                        </div>
+                        <div class="intersection-card">
+                            <strong>🏳️‍🌈 Capacitismo + LGBTfobia</strong>
+                            <p>Múltiplas marginalizações simultâneas que se potencializam</p>
+                        </div>
+                        <div class="intersection-card">
+                            <strong>💰 Capacitismo + Classismo</strong>
+                            <p>Impactos diferenciados por classe social - pobreza amplifica exclusão</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-title">📋 Legenda de Intensidade</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="color-indicator explícito"></div>
+                    <span>Explícito/Hostil - Manifestações abertas e intencionais</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-indicator sutil"></div>
+                    <span>Sutil/Implícito - Manifestações disfarçadas ou inconscientes</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-indicator benevolente"></div>
+                    <span>Benevolente/Paternalista - "Ajuda" infantilizadora</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para detalhes -->
+    <div class="modal" id="detailModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <div id="modalContent">
+                <h2>👁️ Evitação de Contato</h2>
+                <div>
+                            <p><strong>Descrição:</strong> 👁️ Evitação de Contato</p>
+                            <p><strong>Exemplos:</strong> Ex: Evitar contato visual, falar apenas com acompanhante</p>
+                            <p><strong>Impacto:</strong> Este tipo de capacitismo pode causar isolamento social, baixa autoestima e limitação de oportunidades para pessoas com deficiência.</p>
+                            <p><strong>Como identificar:</strong> Observe se há padrões de exclusão, linguagem inadequada ou atitudes paternalistas.</p>
+                            <p><strong>Alternativas inclusivas:</strong> Trate a pessoa com deficiência como qualquer outra pessoa, respeitando sua autonomia e oferecendo ajuda apenas quando solicitado.</p>
+                        </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Overlay -->
+    <div class="tutorial-overlay" id="tutorialOverlay" style="display: none;">
+        <div class="tutorial-content">
+            <h2>Como usar este infográfico</h2>
+            <p>1. Use os filtros no topo para explorar diferentes categorias</p>
+            <p>2. Clique nos cartões para expandir e ver exemplos detalhados</p>
+            <p>3. Explore as interseccionalidades para compreender discriminações múltiplas</p>
+            <p>4. Use a legenda para identificar os tipos de capacitismo</p>
+            <button class="start-tutorial" onclick="closeTutorial()">Começar Exploração</button>
+        </div>
+    </div>
+
+    <script>
+        // Estado global
+        let currentFilter = 'all';
+        let tutorialActive = false;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            filterCards('all');
+        });
+
+        function setupEventListeners() {
+            // Filtros
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.dataset.filter;
+                    if (filter) {
+                        setActiveFilter(this);
+                        filterCards(filter);
+                    }
+                });
+            });
+
+            // Cartões expansíveis
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    toggleCard(this);
+                });
+            });
+
+            // Fechar modal ao clicar fora
+            document.getElementById('detailModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        }
+
+        function setActiveFilter(activeBtn) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            activeBtn.classList.add('active');
+        }
+
+        function filterCards(filter) {
+            currentFilter = filter;
+            const cards = document.querySelectorAll('.category-card');
+            
+            cards.forEach(card => {
+                const category = card.dataset.category;
+                
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                } else if (category === filter) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.opacity = '0.3';
+                    card.style.transform = 'scale(0.95)';
+                }
+            });
+
+            // Animação suave
+            setTimeout(() => {
+                cards.forEach(card => {
+                    if (!card.style.opacity || card.style.opacity === '1') {
+                        card.style.transform = 'scale(1)';
+                    }
+                });
+            }, 150);
+        }
+
+        function toggleCard(card) {
+            const subcategories = card.querySelector('.subcategories');
+            const isExpanded = card.classList.contains('expanded');
+            
+            // Fechar todos os outros cartões
+            document.querySelectorAll('.category-card').forEach(otherCard => {
+                if (otherCard !== card) {
+                    otherCard.classList.remove('expanded');
+                    const otherSubs = otherCard.querySelector('.subcategories');
+                    if (otherSubs) {
+                        otherSubs.classList.remove('visible');
+                    }
+                }
+            });
+
+            // Toggle do cartão atual
+            if (isExpanded) {
+                card.classList.remove('expanded');
+                subcategories.classList.remove('visible');
+            } else {
+                card.classList.add('expanded');
+                subcategories.classList.add('visible');
+                
+                // Scroll suave para o cartão
+                card.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }
+        }
+
+        function openModal(title, content) {
+            const modal = document.getElementById('detailModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = `
+                <h2>${title}</h2>
+                <div>${content}</div>
+            `;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function startTutorial() {
+            const overlay = document.getElementById('tutorialOverlay');
+            overlay.style.display = 'flex';
+            tutorialActive = true;
+        }
+
+        function closeTutorial() {
+            const overlay = document.getElementById('tutorialOverlay');
+            overlay.style.display = 'none';
+            tutorialActive = false;
+        }
+
+        // Adicionando interatividade aos subcategory cards
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.querySelectorAll('.subcategory').forEach(sub => {
+                    sub.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const title = this.querySelector('.subcategory-title').textContent;
+                        const description = this.childNodes[1].textContent;
+                        const examples = this.querySelector('.examples').textContent;
+                        
+                        openModal(title, `
+                            <p><strong>Descrição:</strong> ${description}</p>
+                            <p><strong>Exemplos:</strong> ${examples}</p>
+                            <p><strong>Impacto:</strong> Este tipo de capacitismo pode causar isolamento social, baixa autoestima e limitação de oportunidades para pessoas com deficiência.</p>
+                            <p><strong>Como identificar:</strong> Observe se há padrões de exclusão, linguagem inadequada ou atitudes paternalistas.</p>
+                            <p><strong>Alternativas inclusivas:</strong> Trate a pessoa com deficiência como qualquer outra pessoa, respeitando sua autonomia e oferecendo ajuda apenas quando solicitado.</p>
+                        `);
+                    });
+                });
+            }, 500);
+        });
+
+        // Acessibilidade - navegação por teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeTutorial();
+            }
+        });
+
+        // Responsividade - ajuste automático no resize
+        window.addEventListener('resize', function() {
+            // Reajustar layout se necessário
+            const cards = document.querySelectorAll('.category-card.expanded');
+            cards.forEach(card => {
+                card.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            });
+        });
+    </script>
+
+</body></html>

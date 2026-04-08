@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo de Cartas: Linguagem — Certo ou Errado?</title>
+<style>
+:root {
+  --azul-esc: #1E3A5F;
+  --azul: #2563EB;
+  --azul-cl: #DBEAFE;
+  --amarelo: #F59E0B;
+  --amarelo-cl: #FEF3C7;
+  --verde: #166534;
+  --verde-cl: #DCFCE7;
+  --verde-vivo: #16A34A;
+  --vermelho: #991B1B;
+  --vermelho-cl: #FEE2E2;
+  --vermelho-vivo: #DC2626;
+  --cinza: #6B7280;
+  --cinza-cl: #F3F4F6;
+  --borda: #E5E7EB;
+  --branco: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, var(--azul-esc) 0%, #1d4ed8 100%);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ===== TELA INICIAL ===== */
+#tela-inicio {
+  background: var(--branco);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+}
+
+.header-jogo {
+  background: linear-gradient(135deg, var(--azul-esc) 0%, var(--azul) 100%);
+  color: var(--branco);
+  padding: 40px 32px 32px;
+  text-align: center;
+  position: relative;
+}
+
+.header-jogo .modulo-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.header-jogo h1 {
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.header-jogo p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.inicio-corpo {
+  padding: 32px;
+}
+
+.objetivo-box {
+  background: var(--amarelo-cl);
+  border-left: 4px solid var(--amarelo);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.objetivo-box p {
+  font-size: 0.92rem;
+  color: #78350F;
+  line-height: 1.5;
+}
+
+.instrucoes h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--azul-esc);
+  margin-bottom: 12px;
+}
+
+.instrucoes ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.instrucoes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.instrucoes li .icone {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--azul-cl);
+  color: var(--azul-esc);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.info-jogo {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.info-item {
+  flex: 1;
+  min-width: 100px;
+  background: var(--cinza-cl);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.info-item .val {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--azul-esc);
+  display: block;
+}
+
+.info-item .lab {
+  font-size: 0.75rem;
+  color: var(--cinza);
+  font-weight: 500;
+}
+
+.btn-iniciar {
+  width: 100%;
+  background: linear-gradient(135deg, var(--azul-esc), var(--azul));
+  color: var(--branco);
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+}
+
+.btn-iniciar:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* ===== TELA DE JOGO ===== */
+#tela-jogo {
+  display: none;
+}
+
+/* Placar */
+.placar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  color: var(--branco);
+}
+
+.placar .acertos {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #4ADE80;
+}
+
+.placar .erros {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #F87171;
+}
+
+.placar .sep {
+  color: rgba(255,255,255,0.3);
+}
+
+.placar .progresso-texto {
+  margin-left: auto;
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+/* Barra de progresso */
+.barra-prog {
+  background: rgba(255,255,255,0.2);
+  border-radius: 6px;
+  height: 8px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.barra-fill {
+  height: 100%;
+  background: var(--amarelo);
+  border-radius: 6px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* Carta */
+.carta-container {
+  perspective: 1000px;
+  margin-bottom: 24px;
+}
+
+.carta {
+  background: var(--branco);
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.carta.saindo {
+  transform: scale(0.95) translateY(-10px);
+  opacity: 0;
+}
+
+.carta .num-carta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cinza);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.carta .texto-carta {
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+  font-weight: 700;
+  color: var(--azul-esc);
+  line-height: 1.3;
+}
+
+
+/* Botões de classificação */
+.botoes-classificar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.btn-class {
+  padding: 16px 12px;
+  border-radius: 14px;
+  border: 2.5px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-inclusiva {
+  background: var(--verde-cl);
+  border-color: var(--verde-vivo);
+  color: var(--verde);
+}
+
+.btn-inclusiva:hover {
+  background: #BBF7D0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(22,163,74,0.3);
+}
+
+.btn-capacitista {
+  background: var(--vermelho-cl);
+  border-color: var(--vermelho-vivo);
+  color: var(--vermelho);
+}
+
+.btn-capacitista:hover {
+  background: #FECACA;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(220,38,38,0.3);
+}
+
+.btn-class:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== MODAL FEEDBACK ===== */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay.visivel {
+  display: flex;
+}
+
+.modal {
+  background: var(--branco);
+  border-radius: 20px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  animation: entrar 0.25s ease-out;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: scale(0.93) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  padding: 28px 28px 20px;
+  text-align: center;
+}
+
+.modal-header.correto {
+  background: linear-gradient(135deg, var(--verde-cl), #BBF7D0);
+}
+
+.modal-header.errado {
+  background: linear-gradient(135deg, var(--vermelho-cl), #FECACA);
+}
+
+.modal-icone {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.modal-titulo {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.modal-header.correto .modal-titulo { color: var(--verde); }
+.modal-header.errado .modal-titulo { color: var(--vermelho); }
+
+.modal-expressao {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.modal-header.correto .modal-expressao { color: #166534; }
+.modal-header.errado .modal-expressao { color: #7F1D1D; }
+
+.modal-corpo {
+  padding: 20px 28px 28px;
+}
+
+.explicacao {
+  font-size: 0.9rem;
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.box-alternativa {
+  background: #F0FDF4;
+  border-left: 3px solid var(--verde-vivo);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.box-alternativa .lab {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--verde);
+  margin-bottom: 4px;
+}
+
+.box-alternativa .val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.box-nuance {
+  background: var(--amarelo-cl);
+  border-left: 3px solid var(--amarelo);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.box-nuance .lab {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #92400E;
+  margin-bottom: 4px;
+}
+
+.box-nuance .val {
+  font-size: 0.87rem;
+  color: #78350F;
+  line-height: 1.5;
+}
+
+.btn-continuar {
+  width: 100%;
+  background: linear-gradient(135deg, var(--azul-esc), var(--azul));
+  color: var(--branco);
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-continuar:hover { opacity: 0.9; }
+
+/* ===== TELA DE RESULTADO ===== */
+#tela-resultado {
+  display: none;
+  background: var(--branco);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+}
+
+.resultado-header {
+  padding: 40px 32px 28px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--azul-esc), var(--azul));
+  color: var(--branco);
+}
+
+.resultado-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+}
+
+.resultado-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.resultado-header p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.resultado-corpo {
+  padding: 32px;
+}
+
+.resultado-placar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.resultado-item {
+  flex: 1;
+  text-align: center;
+  padding: 18px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--borda);
+}
+
+.resultado-item .num {
+  font-size: 2rem;
+  font-weight: 800;
+  display: block;
+}
+
+.resultado-item .txt {
+  font-size: 0.78rem;
+  color: var(--cinza);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.resultado-item.acertos .num { color: var(--verde-vivo); }
+.resultado-item.erros .num { color: var(--vermelho-vivo); }
+.resultado-item.pct .num { color: var(--azul); }
+
+.mensagem-resultado {
+  background: var(--cinza-cl);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 0.9rem;
+  color: #374151;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.btn-jogar-novamente {
+  width: 100%;
+  background: linear-gradient(135deg, var(--azul-esc), var(--azul));
+  color: var(--branco);
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-jogar-novamente:hover { opacity: 0.9; }
+
+/* Responsive */
+@media (max-width: 420px) {
+  body { padding: 12px; }
+  .botoes-classificar { grid-template-columns: 1fr; }
+  .inicio-corpo, .resultado-corpo { padding: 20px; }
+  .carta { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TELA INICIAL ===== -->
+<div class="wrapper">
+<div id="tela-inicio">
+  <div class="header-jogo">
+    <div class="modulo-tag">Módulo 1 · Atividade Interativa</div>
+    <h1>🃏 Linguagem: Certo ou Errado?</h1>
+    <p>Palavras que machucam e palavras que acolhem</p>
+  </div>
+  <div class="inicio-corpo">
+    <div class="objetivo-box">
+      <p>A linguagem é nossa primeira ferramenta de inclusão. Este jogo vai ajudar você a reconhecer expressões capacitistas e suas alternativas respeitosas — sem julgamento, só aprendizado.</p>
+    </div>
+
+    <div class="instrucoes">
+      <h3>Como jogar</h3>
+      <ul>
+        <li>
+          <span class="icone">1</span>
+          Leia a expressão ou frase que aparece na carta.
+        </li>
+        <li>
+          <span class="icone">2</span>
+          Clique em <strong>Linguagem Inclusiva</strong> ou <strong>Linguagem Capacitista</strong> para classificar.
+        </li>
+        <li>
+          <span class="icone">3</span>
+          Depois de cada resposta, você recebe uma explicação — seja acerto ou erro.
+        </li>
+        <li>
+          <span class="icone">4</span>
+          Complete todas as cartas para ver seu resultado final.
+        </li>
+      </ul>
+    </div>
+
+    <div class="info-jogo">
+      <div class="info-item">
+        <span class="val">20</span>
+        <span class="lab">Cartas</span>
+      </div>
+      <div class="info-item">
+        <span class="val">2</span>
+        <span class="lab">Categorias</span>
+      </div>
+      <div class="info-item">
+        <span class="val">~8 min</span>
+        <span class="lab">Duração</span>
+      </div>
+    </div>
+
+    <button class="btn-iniciar" onclick="iniciarJogo()">▶ Iniciar Jogo</button>
+  </div>
+</div>
+
+<!-- ===== TELA DE JOGO ===== -->
+<div id="tela-jogo">
+  <div class="placar">
+    <span>✅ <span id="cont-acertos" class="acertos">0</span></span>
+    <span class="sep">|</span>
+    <span>❌ <span id="cont-erros" class="erros">0</span></span>
+    <span class="progresso-texto" id="txt-progresso">Carta 1 de 20</span>
+  </div>
+
+  <div class="barra-prog">
+    <div class="barra-fill" id="barra-fill"></div>
+  </div>
+
+  <div class="carta-container">
+    <div class="carta" id="carta-atual">
+      <span class="num-carta" id="num-carta">Carta 1</span>
+      <div class="texto-carta" id="texto-carta"></div>
+    </div>
+  </div>
+
+  <div class="botoes-classificar">
+    <button class="btn-class btn-inclusiva" id="btn-inc" onclick="classificar('correto')">
+      ✅ Linguagem Inclusiva
+    </button>
+    <button class="btn-class btn-capacitista" id="btn-cap" onclick="classificar('incorreto')">
+      ⚠️ Linguagem Capacitista
+    </button>
+  </div>
+</div>
+
+<!-- ===== TELA DE RESULTADO ===== -->
+<div id="tela-resultado">
+  <div class="resultado-header">
+    <div class="resultado-emoji" id="res-emoji">🎉</div>
+    <h2 id="res-titulo">Muito bem!</h2>
+    <p id="res-subtitulo">Você completou o jogo</p>
+  </div>
+  <div class="resultado-corpo">
+    <div class="resultado-placar">
+      <div class="resultado-item acertos">
+        <span class="num" id="res-acertos">0</span>
+        <span class="txt">Acertos</span>
+      </div>
+      <div class="resultado-item erros">
+        <span class="num" id="res-erros">0</span>
+        <span class="txt">Erros</span>
+      </div>
+      <div class="resultado-item pct">
+        <span class="num" id="res-pct">0%</span>
+        <span class="txt">Aproveitamento</span>
+      </div>
+    </div>
+    <div class="mensagem-resultado" id="res-mensagem"></div>
+    <button class="btn-jogar-novamente" onclick="reiniciar()">🔄 Jogar Novamente</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== MODAL FEEDBACK ===== -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-header" id="modal-header">
+      <div class="modal-icone" id="modal-icone">✅</div>
+      <div class="modal-titulo" id="modal-titulo">Correto!</div>
+      <div class="modal-expressao" id="modal-expressao"></div>
+    </div>
+    <div class="modal-corpo">
+      <p class="explicacao" id="modal-explicacao"></p>
+      <div id="modal-alternativa"></div>
+      <div id="modal-nuance"></div>
+      <button class="btn-continuar" onclick="fecharModal()">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DADOS DAS CARTAS =====
+const todasCartas = [
+
+  // ---- LINGUAGEM INCLUSIVA ----
+  {
+    texto: "Pessoa com deficiência",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Esta é a terminologia oficial recomendada pela Convenção da ONU sobre os Direitos das Pessoas com Deficiência e pela Lei Brasileira de Inclusão (Lei nº 13.146/2015). A construção 'pessoa com' coloca o ser humano em primeiro lugar, reconhecendo a deficiência como uma de suas características — não a única.",
+    alternativa: "",
+    nuance: ""
+  },
+  {
+    texto: "Pessoa cega",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Expressão direta e respeitosa. Muitas pessoas cegas preferem esta forma por ser objetiva e não eufemística. A professora Gabriella explica na videoaula que a própria pessoa pode se referir a si mesma como 'cega' ou 'com deficiência visual' — o fundamental é respeitar a preferência de cada um.",
+    alternativa: "",
+    nuance: "💡 Atenção à nuance: 'Pessoa cega' e 'pessoa com deficiência visual' são ambas corretas e respeitosas. Algumas pessoas preferem uma, outras preferem outra. Quando possível, pergunte e respeite a preferência da própria pessoa."
+  },
+  {
+    texto: "Pessoa surda",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "A comunidade surda frequentemente se identifica desta forma, reconhecendo a surdez como uma diferença linguística e cultural. Há pessoas Surdas — com 'S' maiúsculo — que se identificam com a cultura e a língua de sinais como identidade central. Há também quem prefira 'pessoa com deficiência auditiva'.",
+    alternativa: "",
+    nuance: "💡 Atenção à nuance: Sempre que possível, pergunte como a pessoa prefere ser chamada. Essa escuta é em si um ato de respeito."
+  },
+  {
+    texto: "Pessoa que usa cadeira de rodas",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Descreve a situação de forma neutra e precisa. A cadeira de rodas é uma ferramenta de mobilidade — não uma prisão. Como a professora Gabriella explica: 'A cadeira de rodas é um recurso, da mesma forma que meus olhos castanhos são uma característica minha'.",
+    alternativa: "",
+    nuance: ""
+  },
+  {
+    texto: "Pessoa com Síndrome de Down",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Usa o nome correto da condição genética e coloca a pessoa em primeiro lugar. Evita termos históricos como 'mongolismo' ou 'mongoloide', que são discriminatórios e cientificamente incorretos.",
+    alternativa: "",
+    nuance: ""
+  },
+  {
+    texto: "Pessoa com deficiência intelectual",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Terminologia técnica atual, recomendada pela OMS e adotada na legislação brasileira. Substitui termos como 'retardado' e 'oligofrênico', que eram usados clinicamente no passado mas hoje são considerados ofensivos.",
+    alternativa: "",
+    nuance: ""
+  },
+  {
+    texto: "Pessoa autista",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Muitas pessoas no espectro autista preferem a linguagem identidade-primeiro ('pessoa autista'), pois reconhecem o autismo como parte integral de quem são, não como uma doença separável da identidade.",
+    alternativa: "",
+    nuance: "💡 Atenção à nuance: 'Pessoa autista' e 'pessoa com Transtorno do Espectro Autista (TEA)' são ambas usadas e aceitas. A Lei 12.764/2012 usa 'pessoa com TEA'. O mais importante é ouvir a preferência da pessoa."
+  },
+  {
+    texto: "Pessoa com transtorno mental",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Linguagem técnica que nomeia a condição sem estigmatizar quem a tem. É diferente de usar 'louco' ou 'maluco' como rótulo, que carregam carga pejorativa e reduzem a pessoa à condição.",
+    alternativa: "",
+    nuance: ""
+  },
+  {
+    texto: "Pessoa com deficiência física",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Expressão correta e respeitosa que nomeia a deficiência sem dramatizar ou vitimizar. É preferível a termos como 'aleijado', 'inválido' ou 'incapacitado', que carregam histórico de exclusão.",
+    alternativa: "",
+    nuance: ""
+  },
+  {
+    texto: "Pessoa com mobilidade reduzida",
+    categoria: "correto",
+    tipo: "Terminologia",
+    explicacao: "Termo inclusivo reconhecido pela Lei Brasileira de Inclusão. Abrange diversas situações — temporárias ou permanentes — que afetam a mobilidade de uma pessoa. É descritivo e neutro.",
+    alternativa: "",
+    nuance: ""
+  },
+
+  // ---- LINGUAGEM CAPACITISTA ----
+  {
+    texto: "Portador de deficiência",
+    categoria: "incorreto",
+    tipo: "Terminologia ultrapassada",
+    explicacao: "Como a professora Gabriella explica na videoaula: ninguém 'porta' nem 'carrega' deficiência. A palavra 'portador' sugere que a deficiência é algo temporário, externo, como uma mala. A deficiência é uma característica da pessoa — ela não a porta.",
+    alternativa: "Use: Pessoa com deficiência",
+    nuance: ""
+  },
+  {
+    texto: "Pessoa especial",
+    categoria: "incorreto",
+    tipo: "Eufemismo",
+    explicacao: "Parece gentil, mas é um eufemismo que evita nomear a deficiência diretamente e cria uma categoria à parte. Também infantiliza. Como a professora explica: todas as pessoas são únicas — 'especial' não descreve nada e não respeita a identidade de quem tem deficiência.",
+    alternativa: "Use: Pessoa com deficiência",
+    nuance: ""
+  },
+  {
+    texto: "Deficiente",
+    categoria: "incorreto",
+    tipo: "Substantivo pejorativo",
+    explicacao: "Quando usado como substantivo — 'o deficiente', 'os deficientes' — reduz a pessoa inteiramente à sua deficiência. A pessoa não É a deficiência: ela TEM uma deficiência. A diferença gramatical é importante porque reflete como enxergamos o outro.",
+    alternativa: "Use: Pessoa com deficiência",
+    nuance: ""
+  },
+  {
+    texto: "Preso à cadeira de rodas",
+    categoria: "incorreto",
+    tipo: "Linguagem dramática",
+    explicacao: "A palavra 'preso' transforma uma ferramenta de liberdade em uma imagem de sofrimento e aprisionamento. A cadeira de rodas garante mobilidade e autonomia — é o oposto de uma prisão. Esta linguagem projeta uma tragédia que a pessoa pode não vivenciar.",
+    alternativa: "Use: Pessoa que usa cadeira de rodas",
+    nuance: ""
+  },
+  {
+    texto: "Aleijado",
+    categoria: "incorreto",
+    tipo: "Expressão ofensiva",
+    explicacao: "Termo histórico usado para desumanizar e marginalizar pessoas com deficiência física. Além de ofensivo, é vago e impreciso. Seu uso carrega séculos de exclusão.",
+    alternativa: "Use: Pessoa com deficiência física",
+    nuance: ""
+  },
+  {
+    texto: "Sofre de autismo",
+    categoria: "incorreto",
+    tipo: "Linguagem de sofrimento",
+    explicacao: "O verbo 'sofrer' implica que o autismo é necessariamente uma fonte de dor — o que não corresponde à experiência de muitas pessoas autistas. Essa linguagem impõe uma narrativa trágica que a pessoa pode rejeitar completamente.",
+    alternativa: "Use: Pessoa autista ou pessoa com TEA",
+    nuance: ""
+  },
+  {
+    texto: '"Dar uma de João sem braço"',
+    categoria: "incorreto",
+    tipo: "Expressão do cotidiano",
+    explicacao: "Expressão popular que usa deficiência física como sinônimo de incompetência, preguiça ou fuga de responsabilidade. Reforça, mesmo que sem intenção, o estereótipo de que pessoas com deficiência são incapazes.",
+    alternativa: "Use: Fingir que não pode fazer algo / esquivar-se de uma responsabilidade",
+    nuance: ""
+  },
+  {
+    texto: '"Isso é coisa de louco"',
+    categoria: "incorreto",
+    tipo: "Expressão do cotidiano",
+    explicacao: "Usa transtorno mental como sinônimo de absurdo, ilógico ou imprevisível. Estigmatiza pessoas com condições de saúde mental ao associar sua condição a comportamentos negativos ou incompreensíveis.",
+    alternativa: "Use: Isso é absurdo / não faz sentido / inacreditável",
+    nuance: ""
+  },
+  {
+    texto: '"Fingir demência"',
+    categoria: "incorreto",
+    tipo: "Expressão do cotidiano",
+    explicacao: "Usa demência — uma condição neurológica séria — como sinônimo de desonestidade ou fingimento. Associa a condição a algo negativo e reduce a experiência real de quem vive com demência.",
+    alternativa: "Use: Fazer de conta que não sabe / simular ignorância",
+    nuance: ""
+  },
+  {
+    texto: '"Surdo que não quer ouvir"',
+    categoria: "incorreto",
+    tipo: "Expressão do cotidiano",
+    explicacao: "Usa a surdez como metáfora para teimosa ou descaso intencional. Além de imprecisa — pessoas surdas não 'escolhem' não ouvir — associa uma característica da pessoa a uma atitude negativa.",
+    alternativa: "Use: Pessoa que não quer prestar atenção / ignorar deliberadamente",
+    nuance: ""
+  }
+];
+
+// ===== ESTADO DO JOGO =====
+let cartas = [];
+let indiceAtual = 0;
+let acertos = 0;
+let erros = 0;
+
+// ===== FUNÇÕES =====
+
+function embaralhar(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function iniciarJogo() {
+  cartas = embaralhar(todasCartas);
+  indiceAtual = 0;
+  acertos = 0;
+  erros = 0;
+
+  document.getElementById('tela-inicio').style.display = 'none';
+  document.getElementById('tela-resultado').style.display = 'none';
+  document.getElementById('tela-jogo').style.display = 'block';
+
+  mostrarCarta();
+}
+
+function mostrarCarta() {
+  const carta = cartas[indiceAtual];
+  const total = cartas.length;
+
+  document.getElementById('num-carta').textContent = `Carta ${indiceAtual + 1}`;
+  document.getElementById('texto-carta').textContent = carta.texto;
+  document.getElementById('txt-progresso').textContent = `Carta ${indiceAtual + 1} de ${total}`;
+  document.getElementById('cont-acertos').textContent = acertos;
+  document.getElementById('cont-erros').textContent = erros;
+
+  const pct = (indiceAtual / total) * 100;
+  document.getElementById('barra-fill').style.width = pct + '%';
+
+  // Habilitar botões
+  document.getElementById('btn-inc').disabled = false;
+  document.getElementById('btn-cap').disabled = false;
+
+  // Animação de entrada
+  const el = document.getElementById('carta-atual');
+  el.classList.remove('saindo');
+  el.style.opacity = '1';
+  el.style.transform = 'none';
+}
+
+function classificar(resposta) {
+  const carta = cartas[indiceAtual];
+  const acertou = resposta === carta.categoria;
+
+  if (acertou) acertos++;
+  else erros++;
+
+  // Desabilitar botões enquanto modal está aberto
+  document.getElementById('btn-inc').disabled = true;
+  document.getElementById('btn-cap').disabled = true;
+
+  // Mostrar feedback
+  exibirModal(carta, acertou);
+}
+
+function exibirModal(carta, acertou) {
+  const header = document.getElementById('modal-header');
+  const icone = document.getElementById('modal-icone');
+  const titulo = document.getElementById('modal-titulo');
+  const expressao = document.getElementById('modal-expressao');
+  const explicacao = document.getElementById('modal-explicacao');
+  const divAlt = document.getElementById('modal-alternativa');
+  const divNuance = document.getElementById('modal-nuance');
+
+  // Header
+  if (acertou) {
+    header.className = 'modal-header correto';
+    icone.textContent = '✅';
+    titulo.textContent = 'Correto!';
+  } else {
+    header.className = 'modal-header errado';
+    icone.textContent = '❌';
+    titulo.textContent = 'Não é bem assim…';
+  }
+
+  expressao.textContent = `"${carta.texto}"`;
+  explicacao.textContent = carta.explicacao;
+
+  // Alternativa
+  if (carta.alternativa) {
+    divAlt.innerHTML = `
+      <div class="box-alternativa">
+        <div class="lab">✨ Alternativa recomendada</div>
+        <div class="val">${carta.alternativa}</div>
+      </div>`;
+  } else {
+    divAlt.innerHTML = '';
+  }
+
+  // Nuance
+  if (carta.nuance) {
+    divNuance.innerHTML = `
+      <div class="box-nuance">
+        <div class="lab">Atenção</div>
+        <div class="val">${carta.nuance}</div>
+      </div>`;
+  } else {
+    divNuance.innerHTML = '';
+  }
+
+  document.getElementById('overlay').classList.add('visivel');
+}
+
+function fecharModal() {
+  document.getElementById('overlay').classList.remove('visivel');
+  indiceAtual++;
+
+  if (indiceAtual >= cartas.length) {
+    mostrarResultado();
+  } else {
+    // Animação de saída da carta atual
+    const el = document.getElementById('carta-atual');
+    el.classList.add('saindo');
+    setTimeout(() => {
+      el.classList.remove('saindo');
+      mostrarCarta();
+    }, 280);
+  }
+}
+
+function mostrarResultado() {
+  document.getElementById('tela-jogo').style.display = 'none';
+  document.getElementById('tela-resultado').style.display = 'block';
+
+  const total = cartas.length;
+  const pct = Math.round((acertos / total) * 100);
+
+  document.getElementById('res-acertos').textContent = acertos;
+  document.getElementById('res-erros').textContent = erros;
+  document.getElementById('res-pct').textContent = pct + '%';
+
+  let emoji, titulo, subtitulo, mensagem;
+
+  if (pct === 100) {
+    emoji = '🏆';
+    titulo = 'Perfeito!';
+    subtitulo = 'Você acertou todas as cartas!';
+    mensagem = 'Você demonstrou plena consciência sobre linguagem inclusiva. Esse conhecimento é uma ferramenta poderosa — use-o para criar espaços mais respeitosos no dia a dia.';
+  } else if (pct >= 80) {
+    emoji = '⭐';
+    titulo = 'Muito bem!';
+    subtitulo = `${pct}% de aproveitamento`;
+    mensagem = 'Você já tem uma boa base sobre linguagem inclusiva. Reveja as explicações das cartas que errou — cada nuance que você aprende faz diferença real na vida de pessoas com deficiência.';
+  } else if (pct >= 60) {
+    emoji = '💡';
+    titulo = 'Bom começo!';
+    subtitulo = `${pct}% de aproveitamento`;
+    mensagem = 'Você está no caminho certo. A linguagem inclusiva tem muitos detalhes que a gente aprende com o tempo. Jogar novamente pode ajudar a fixar os conceitos.';
+  } else {
+    emoji = '📚';
+    titulo = 'Continue aprendendo!';
+    subtitulo = `${pct}% de aproveitamento`;
+    mensagem = 'Não se preocupe com os erros — eles fazem parte do aprendizado. Reveja a Videoaula 2 e jogue novamente. A linguagem inclusiva é uma prática que se desenvolve com atenção e tempo.';
+  }
+
+  document.getElementById('res-emoji').textContent = emoji;
+  document.getElementById('res-titulo').textContent = titulo;
+  document.getElementById('res-subtitulo').textContent = subtitulo;
+  document.getElementById('res-mensagem').textContent = mensagem;
+}
+
+function reiniciar() {
+  document.getElementById('tela-resultado').style.display = 'none';
+  document.getElementById('tela-inicio').style.display = 'block';
+}
+</script>
+</body>
+</html>
